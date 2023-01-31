@@ -6,7 +6,7 @@
 
 - You can embed images and code (feel free to hit edit on this page to see syntax, but *dont save changes*)
 
-  - **You will need to use some basic markdown and html syntax to embed code, images, gifs, etc.**
+  - **You will need to use some basic markdown and html syntax to embed code, images, gifs, etc.** *No videos*
 
 - *We highly encourage you to use an external markdown editor before copying over into the wiki*
 
