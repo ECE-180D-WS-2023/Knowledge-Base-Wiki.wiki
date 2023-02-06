@@ -89,6 +89,7 @@ This section outlines some of the potential solutions proposed for these attacks
 ![aa_brain](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_brain.png)
 
 By examining these case studies, it is clear that sensor security is an important factor to keep in mind when engineering devices. 
+
 Common solutions include:
 * Sensor shielding
 * Detection mechanisms for filtering concerning behavior
