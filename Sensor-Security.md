@@ -97,7 +97,7 @@ Common solutions include (Source 6):
 * Randomization: if components behave somewhat randomly, attackers cannot exploit their 
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
 
-In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Keeping these solutions in mind and incorporating them at the initial stages of design can help to build a stronger foundation of security at the ground level. This has potential to make all the difference in improving security trends as a whole in the industry. 
+In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Keeping these solutions in mind and incorporating them at the initial stages of design can help to build a stronger foundation of security at the ground level. This has potential to make all the difference in improving trends as a whole in the industry. 
 
 # Sources
 Apple Watch Sensors: 
