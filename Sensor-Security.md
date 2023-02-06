@@ -3,7 +3,7 @@
 ### By Anna Anderson
 
 # Introduction
-Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and plenty of others under the hood. The functionality of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand. This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
+Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and plenty of others under the hood. **The functionality of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand.** This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
 
 ![aa_sensor_diag](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_sensor_diag.png)
 
@@ -11,7 +11,7 @@ A recent trend in technology is an increased focus on the Internet of Things (Io
 
 ![aa_apple_watch](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_apple_watch.png)
 
-While all of this might be swell for users, we as engineers need to keep in mind the security concerns that come with sensor loaded devices like the Apple Watch and should account for them in our work. This is an issue not just impacting the personal device industry, but also medical devices, cars, and so much more. We will be diving into a few examples of sensor attacks as well as their corresponding solutions. But first, let us get familiar with some security foundations.
+**While all of this might be swell for users, we as engineers need to keep in mind the security concerns that come with sensor loaded devices like the Apple Watch and should account for them in our work.** This is an issue not just impacting the personal device industry, but also medical devices, cars, and so much more. We will be diving into a few examples of sensor attacks as well as their corresponding solutions. But first, let us get familiar with some security foundations.
 
 # Contents
 1. Foundations of Security
@@ -22,15 +22,15 @@ While all of this might be swell for users, we as engineers need to keep in mind
 # Foundations of Security
 In a perfect world, we would be able to use our devices with the following guarantees:
 
-* Confidentiality: Only those who are authorized may access specific information and permissions in a device
-* Integrity: Device services and information are consistent across user accesses
-* Availability: The user is always able to use device services and their access is not blocked
+* **Confidentiality:** Only those who are authorized may access specific information and permissions in a device
+* **Integrity:** Device services and information are consistent across user accesses
+* **Availability:** The user is always able to use device services and their access is not blocked
 
-Unfortunately, we do not live in a perfect world. Not only are there device and network faults and inconsistencies, there is also the presence of adversaries who intentionally work to take away these guarantees through attacks. Whether they are after sensitive information, denial of service, interference with a device, adversaries are constantly at odds with users and ultimately the engineers who are supposed to be responsible for making security guarantees. There are countless ways that a device can be attacked, and there are new ones popping up every day as technology advances. Defending against security threats comes with tradeoffs in cost, performance, and latency, and can often be overlooked because of this. In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing.
+Unfortunately, we do not live in a perfect world. Not only are there device and network faults and inconsistencies, there is also the presence of adversaries who intentionally work to take away these guarantees through attacks. **Whether they are after sensitive information, denial of service, interference with a device, adversaries are constantly at odds with users and ultimately the engineers who are supposed to be responsible for making security guarantees. **There are countless ways that a device can be attacked, and there are new ones popping up every day as technology advances. Defending against security threats comes with tradeoffs in cost, performance, and latency, and can often be overlooked because of this.** In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing.**
 
 # Sensor Attack Examples
 
-Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values.
+Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. **Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values.**
 
 ## DolphinAttack: A Voice Control System Attack
 
