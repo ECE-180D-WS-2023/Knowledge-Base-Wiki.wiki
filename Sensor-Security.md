@@ -1,0 +1,110 @@
+# Sensor Security
+## Sensor Security Vulnerabilities & Defense Strategies
+### By Anna Anderson
+
+# Introduction
+Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and plenty of others under the hood. The functionality of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand. This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
+
+![aa_sensor_diag](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_sensor_diag.png)
+
+A recent trend in technology is an increased focus on the Internet of Things (IoT). In short IoT devices are user centered and meant to live in a harmonious networked ecosystem with one another. One example can be seen in the popular Apple watch, a smartwatch, which pairs perfectly with other Apple devices. One of the benefits, or drawbacks depending on who you ask, is the sheer amount of personal data that can be collected via the device’s many onboard sensors. A user can monitor their step count, heart rate, and even blood oxygen level with just one compact device. This is all bundled into a package with a host of apps as well as a user-friendly interface paired with the world’s friendliest voice control system, “Siri”.
+
+![aa_apple_watch](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_apple_watch.png)
+
+While all of this might be swell for users, we as engineers need to keep in mind the security concerns that come with sensor loaded devices like the Apple Watch and should account for them in our work. This is an issue not just impacting the personal device industry, but also medical devices, cars, and so much more. We will be diving into a few examples of sensor attacks as well as their corresponding solutions. But first, let us get familiar with some security foundations.
+
+# Contents
+1. Foundations of Security
+2. Sensor Attack Examples
+3. Defense Strategies & Solutions
+4. Conclusion: Designing with Security in Mind
+
+# Foundations of Security
+In a perfect world, we would be able to use our devices with the following guarantees:
+
+* Confidentiality: Only those who are authorized may access specific information and permissions in a device
+* Integrity: Device services and information are consistent across user accesses
+* Availability: The user is always able to use device services and their access is not blocked
+
+Unfortunately, we do not live in a perfect world. Not only are there device and network faults and inconsistencies, there is also the presence of adversaries who intentionally work to take away these guarantees through attacks. Whether they are after sensitive information, denial of service, interference with a device, adversaries are constantly at odds with users and ultimately the engineers who are supposed to be responsible for making security guarantees. There are countless ways that a device can be attacked, and there are new ones popping up every day as technology advances. Defending against security threats comes with tradeoffs in cost, performance, and latency, and can often be overlooked because of this. In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing.
+
+# Sensor Attack Examples
+
+Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values.
+
+## DolphinAttack: A Voice Control System Attack
+
+![aa_dolphin](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_dolphin.png)
+
+DolphinAttack is an attack on voice controlled systems such as Siri and Alexa by modulating commands to inaudible frequencies so that a victim’s device may be activated without their knowledge. 
+This can be utilized by adversaries to:
+* Turn a phone on airplane mode (Denial of Service)
+* Visit nefarious websites
+* Spy via the victim’s camera or microphone
+* Send false information from a text or call
+It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
+Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies.
+
+## Medical Pump Attack
+
+![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
+
+Another example of a sensor attack was done on a medical infusion pump that utilizes IR sensors to verify the dosage transmitted to the patient. The drop sensor works by measuring the amount of time that the IR receiver cannot detect the IR emitter as a drop of medicine passes between them, and equates this information to the proper dose. 
+Attackers can force this system to go into an inoperable saturation region by utilizing an additional emitter shining at a different angle than the original. This makes it so that the receiver will not properly detect the drops, as seen in the figure below.
+
+![aa_irsensor](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_irsensor.png)
+
+Having the device in saturation allows the attacker to manipulate the amount of medicine given to the patient by under or over dosing because in this mote, the sensor ignores legitimate inputs.
+
+## Car PKES Attack
+
+![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car.png)
+
+An additional sensor attack involves the car industry and the commonly used technology “Passive Keyless Entry & Start” (PKES). This technology allows drivers to unlock and start their vehicles by just having a key fob in the vicinity of the car that they don’t need to take out of their pocket or wherever they store it. 
+
+![aa_car2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car2.png)
+
+PKES systems work via LF RFID tags which utilize short range communication. This means that the key needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car. Researchers found this system is vulnerable to relay attacks, which are commonly implemented against communication systems. Essentially, the attacker can place a long range UHF (ultra high frequency) transceiver device in close proximity to the car, which then relays protocol messages between the key and car without the key being in close distance range. This enables attackers to unlock and start the car with the owner far enough away to not be aware. 
+
+# Defense Strategies & Solutions
+This section outlines some of the potential solutions proposed for these attacks
+
+## DolphinAttack
+
+Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
+Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
+
+## Medical Pump Attack
+
+Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
+Hardware Solution: Detect oversaturation devices
+
+## Car PKES Attack
+
+Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
+Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges.
+
+# Conclusion: Designing with Security in Mind
+
+![aa_brain](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_brain.png)
+
+By examining these case studies, it is clear that sensor security is an important factor to keep in mind when engineering devices. 
+Common solutions include:
+* Sensor shielding
+* Detection mechanisms for filtering concerning behavior
+* Randomization: if components behave somewhat randomly, attackers cannot exploit their 
+* Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
+In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. 
+
+# Sources
+https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
+
+https://acmccs.github.io/papers/p103-zhangAemb.pdf 
+
+https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
+
+https://eprint.iacr.org/2010/332.pdf 
+
+https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
+ 
+https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
