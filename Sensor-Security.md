@@ -43,7 +43,7 @@ This can be utilized by adversaries to:
 * Spy via the victim’s camera or microphone
 * Send false information from a text or call
 It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
-Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies.
+Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies. They found success in activation and recognition across a multitude of devices and voice recognition systems
 
 ## Medical Pump Attack
 
@@ -71,18 +71,18 @@ This section outlines some of the potential solutions proposed for these attacks
 
 ## DolphinAttack
 
-Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
-Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
+* Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
+* Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
 
 ## Medical Pump Attack
 
-Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
-Hardware Solution: Detect oversaturation devices
+* Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
+* Hardware Solution: Detect oversaturation devices
 
 ## Car PKES Attack
 
-Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
-Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges.
+* Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
+* Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges
 
 # Conclusion: Designing with Security in Mind
 
@@ -98,14 +98,20 @@ Common solutions include:
 In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. 
 
 # Sources
-https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
+Apple Watch Sensors: 
 
-https://acmccs.github.io/papers/p103-zhangAemb.pdf 
+* https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
 
-https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
+Research Papers:
 
-https://eprint.iacr.org/2010/332.pdf 
+* DolphinAttack: https://acmccs.github.io/papers/p103-zhangAemb.pdf 
 
-https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
- 
-https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
+* Medical Infusion Pump Attack: https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
+
+* Car PKES AttacK: https://eprint.iacr.org/2010/332.pdf 
+
+Security Principles: Secure Computer Systems Course Resources
+
+* https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
+*  
+* https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
