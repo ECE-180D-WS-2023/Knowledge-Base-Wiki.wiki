@@ -7,9 +7,10 @@ Sensors are all around us in the modern world. Just think about it, the device y
 
 ![aa_sensor_diag](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_sensor_diag.png)
 
-A recent trend in technology is an increased focus on the Internet of Things (IoT). In short IoT devices are user centered and meant to live in a harmonious networked ecosystem with one another. One example can be seen in the popular Apple watch, a smartwatch, which pairs perfectly with other Apple devices. One of the benefits, or drawbacks depending on who you ask, is the sheer amount of personal data that can be collected via the device’s many onboard sensors. A user can monitor their step count, heart rate, and even blood oxygen level with just one compact device. This is all bundled into a package with a host of apps as well as a user-friendly interface paired with the world’s friendliest voice control system, “Siri”.
+A recent trend in technology is an increased focus on the Internet of Things (IoT). In short IoT devices are user centered and meant to live in a harmonious networked ecosystem with one another. One example can be seen in the popular Apple watch, a smartwatch, which pairs perfectly with other Apple devices. One of the benefits, or drawbacks depending on who you ask, is the sheer amount of personal data that can be collected via the device’s many onboard sensors. A user can monitor their step count, heart rate, and even blood oxygen level with just one compact device (Source 1). This is all bundled into a package with a host of apps as well as a user-friendly interface paired with the world’s friendliest voice control system, “Siri” (Source 1).
 
 ![aa_apple_watch](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_apple_watch.png)
+(Source 1)
 
 **While all of this might be swell for users, we as engineers need to keep in mind the security concerns that come with sensor loaded devices like the Apple Watch and should account for them in our work.** This is an issue not just impacting the personal device industry, but also medical devices, cars, and so much more. We will be diving into a few examples of sensor attacks as well as their corresponding solutions. But first, let us get familiar with some security foundations.
 
@@ -20,19 +21,19 @@ A recent trend in technology is an increased focus on the Internet of Things (Io
 4. Conclusion: Designing with Security in Mind
 
 # Foundations of Security
-In a perfect world, we would be able to use our devices with the following guarantees:
+In a perfect world, we would be able to use our devices with the following guarantees (Source 5):
 
 * **Confidentiality:** Only those who are authorized may access specific information and permissions in a device
 * **Integrity:** Device services and information are consistent across user accesses
 * **Availability:** The user is always able to use device services and their access is not blocked
 
-Unfortunately, we do not live in a perfect world. Not only are there device and network faults and inconsistencies, there is also the presence of adversaries who intentionally work to take away these guarantees through attacks. **Whether they are after sensitive information, denial of service, interference with a device, adversaries are constantly at odds with users and ultimately the engineers who are supposed to be responsible for making security guarantees. **There are countless ways that a device can be attacked, and there are new ones popping up every day as technology advances. Defending against security threats comes with tradeoffs in cost, performance, and latency, and can often be overlooked because of this.** In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing.**
+Unfortunately, we do not live in a perfect world. Not only are there device and network faults and inconsistencies, there is also the presence of adversaries who intentionally work to take away these guarantees through attacks (Source 5). **Whether they are after sensitive information, denial of service, interference with a device, adversaries are constantly at odds with users and ultimately the engineers who are supposed to be responsible for making security guarantees (Source 5). **There are countless ways that a device can be attacked, and there are new ones popping up every day as technology advances. Defending against security threats comes with tradeoffs in cost, performance, and latency, and can often be overlooked because of this.** In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing (Source 5).**
 
 # Sensor Attack Examples
 
-Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. **Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values.**
+Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. **Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values (Source 6).**
 
-## DolphinAttack: A Voice Control System Attack
+## DolphinAttack: A Voice Control System Attack (Source 2)
 
 ![aa_dolphin](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_dolphin.png)
 
@@ -45,7 +46,7 @@ This can be utilized by adversaries to:
 It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
 Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies. They found success in activation and recognition across a multitude of devices and voice recognition systems
 
-## Medical Pump Attack
+## Medical Pump Attack (Source 3)
 
 ![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
 
@@ -56,7 +57,7 @@ Attackers can force this system to go into an inoperable saturation region by ut
 
 Having the device in saturation allows the attacker to manipulate the amount of medicine given to the patient by under or over dosing because in this mote, the sensor ignores legitimate inputs.
 
-## Car PKES Attack
+## Car PKES Attack (Source 4)
 
 ![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car.png)
 
@@ -69,17 +70,17 @@ PKES systems work via LF RFID tags which utilize short range communication. This
 # Defense Strategies & Solutions
 This section outlines some of the potential solutions proposed for these attacks
 
-## DolphinAttack
+## DolphinAttack (Source 2)
 
 * Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
 * Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
 
-## Medical Pump Attack
+## Medical Pump Attack (Source 3)
 
 * Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
 * Hardware Solution: Detect oversaturation devices
 
-## Car PKES Attack
+## Car PKES Attack (Source 4)
 
 * Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
 * Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges
@@ -90,13 +91,13 @@ This section outlines some of the potential solutions proposed for these attacks
 
 By examining these case studies, it is clear that sensor security is an important factor to keep in mind when engineering devices. 
 
-Common solutions include:
+Common solutions include (Source 6):
 * Sensor shielding
 * Detection mechanisms for filtering concerning behavior
 * Randomization: if components behave somewhat randomly, attackers cannot exploit their 
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
 
-In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. 
+In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Keeping these solutions in mind and incorporating them at the initial stages of design can help to build a stronger foundation of security at the ground level. This has potential to make all the difference in improving security trends as a whole in the industry. 
 
 # Sources
 Apple Watch Sensors: 
@@ -109,7 +110,7 @@ Research Papers:
 
 3. Medical Infusion Pump Attack: https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
 
-4. Car PKES AttacK: https://eprint.iacr.org/2010/332.pdf 
+4. Car PKES Attack: https://eprint.iacr.org/2010/332.pdf 
 
 Security Principles: Secure Computer Systems Course Resources
 
