@@ -101,17 +101,18 @@ In the past, security has been overlooked when priorities are focused on perform
 # Sources
 Apple Watch Sensors: 
 
-* https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
+1. https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
 
 Research Papers:
 
-* DolphinAttack: https://acmccs.github.io/papers/p103-zhangAemb.pdf 
+2. DolphinAttack: https://acmccs.github.io/papers/p103-zhangAemb.pdf 
 
-* Medical Infusion Pump Attack: https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
+3. Medical Infusion Pump Attack: https://www.usenix.org/system/files/conference/woot16/woot16-paper-park_0.pdf 
 
-* Car PKES AttacK: https://eprint.iacr.org/2010/332.pdf 
+4. Car PKES AttacK: https://eprint.iacr.org/2010/332.pdf 
 
 Security Principles: Secure Computer Systems Course Resources
 
-* Security Principles: https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
-* Sensor Security: https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
+5. Security Principles: https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
+
+6. Sensor Security: https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
