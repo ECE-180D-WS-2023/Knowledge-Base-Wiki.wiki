@@ -94,6 +94,7 @@ Common solutions include:
 * Detection mechanisms for filtering concerning behavior
 * Randomization: if components behave somewhat randomly, attackers cannot exploit their 
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
+
 In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. 
 
 # Sources
