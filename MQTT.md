@@ -8,7 +8,7 @@ Andy Stanford-Clark and Arlen Nipper created MQTT in 1999, which was originally 
 
 The MQTT architecture runs on a publish and subscribe (pub/sub) system. Unlike the traditional model in which a client directly communicates with a server, the pub/sub model separates the client that sends a message (the publisher) from other clients that receives the message (the subscriber). Instead, clients connect to a server, the broker, that handles receiving and sending communications to clients. Publishers and subscribers are clients. A client is any device that can use MQTT over TCP/IP, like a microcontroller or a computer. 
 
-Once connected to a broker, clients can publish messages. These messages have a payload, which is the data to transmit, and a topic that interested clients can subscribe to. Topics are strings that are hierarchically structured with the slash (\) character as delimiters, similar to folder structures in a computer file system. For example, “UCLA/HSSEAS/ECE/113” or “United States/California/Westwood”. Once a message is published and read, the broker processes it according to the Quality of Service (QoS) level indicated. 
+Once connected to a broker, clients can publish messages. These messages have a payload, which is the data to transmit, and a topic that interested clients can subscribe to. Topics are strings that are hierarchically structured with the slash (/) character as delimiters, similar to folder structures in a computer file system. For example, “UCLA/HSSEAS/ECE/113” or “United States/California/Westwood”. Once a message is published and read, the broker processes it according to the Quality of Service (QoS) level indicated. 
 
 In order to receive messages, clients can subscribe to various topics, and once subscribed, can start receiving messages directed to those topics. 
 
@@ -27,13 +27,13 @@ The general flow for creating an MQTT client and using it is as follows:
 5. Publish as needed
 6. Disconnect from the broker at session end
 
-A client instance can be constructed using the Client() function. If needed, you can set a last will message, which will be sent to the broker if the connection between the client and the broker is ever lost without calling the disconnect() function.
+A client instance can be constructed using the `Client()` function. If needed, you can set a last will message, which will be sent to the broker if the connection between the client and the broker is ever lost without calling the `disconnect()` function.
 
-connect() or connectasync() connects the client to the broker. connectasync() is used to delay the connection until loop_start() is called. The relevant argument these functions take is the hostname or IP address of the broker. Use disconnect() to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
+`connect()` or `connectasync()` connects the client to the broker. `connectasync()` is used to delay the connection until `loop_start()` is called. The relevant argument these functions take is the hostname or IP address of the broker. Use disconnect() to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
 
-loop_start() and loop_stop() are used to process all incoming and outgoing network data.
+`loop_start()` and `loop_stop()` are used to process all incoming and outgoing network data.
 
-Of course, in order to publish and subscribe, you would use publish(topic, payload, qos) and subscribe(topic, qos).
+Of course, in order to publish and subscribe, you would use `publish(topic, payload, qos)` and `subscribe(topic, qos)`.
 
 topic is the topic to publish or subscribe to.
 
@@ -64,19 +64,19 @@ DATA = ""
 # 0. define callbacks - functions that run when events happen.
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, rc):
-print("Connection returned result: " + str(rc))
-client.subscribe("kfc/chicken", qos=1)
-client.subscribe("kfc/soda", qos=1)
+    print("Connection returned result: " + str(rc))
+    client.subscribe("kfc/chicken", qos=1)
+    client.subscribe("kfc/soda", qos=1)
 
 # The callback of the client when it disconnects.
 def on_disconnect(client, userdata, rc):
-if rc != 0:
-print(’Unexpected Disconnect’)
-else:
-print(’Expected Disconnect’)
+    if rc != 0:
+        print(’Unexpected Disconnect’)
+    else:
+        print(’Expected Disconnect’)
 
 def on_message(client, userdata, message):
-if (message.topic == "kfc/chicken"):
+    if (message.topic == "kfc/chicken"):
 	print("yummm " + str(message.payload))
 	RECEIVED_DATA = True
 	DATA = "message.payload"
@@ -95,15 +95,15 @@ client.loop_start()
 
 while True: # perhaps add a stopping condition using some break or something.
 
-# start game logic
+    # start game logic
 
-while (not RECEIVED_DATA):
-	# update game
-	pass
+        while (not RECEIVED_DATA):
+	    # update game
+	    pass
 
-# more game logic
-RECEIVED_DATA = True
-DATA = "message.payload"
+    # more game logic
+    RECEIVED_DATA = True
+    DATA = "message.payload"
 
 client.loop_stop()
 client.disconnect()
