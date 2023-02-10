@@ -336,6 +336,7 @@ Note that the `echo = FALSE` parameter was added to the code chunk to prevent pr
 
 
 # Sources and Links
+Below is a list of resources that this wiki has allude to or has based information from:
 * https://www.gnu.org/
 * https://www.r-project.org/about.html
 * https://rmarkdown.rstudio.com/authoring_basics.html
