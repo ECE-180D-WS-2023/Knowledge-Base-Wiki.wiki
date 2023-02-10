@@ -1,15 +1,13 @@
----
-title: "R Intro"
-author: "Terry Hu"
-date: '2023'
-output:
-  pdf_document: default
-  html_document: default
----
-
 # Introduction to R
 
-This guide is here to help myself quickly catch up with R syntax and how to use R Studio, as well as help others learn the language.
+This guide is here to help myself quickly catch up with R syntax and how to use R Studio, now known as Posit, as well as help others learn the language.
+
+## History
+R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available as a Free Software under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. R is designed as a statistical programming language, so it is not as versatile as general purpose languages such as Python or C++, but may be much more effective at statistical applications such as the handling of large datasets and storage, operations on arrays and matrices, data analysis and data visualization. 
+
+Furthermore,
+
+You can read more about the GNU Project [here](https://www.gnu.org/) or about the R Project [here](https://www.r-project.org/about.html). 
 
 ## Some key ideas behind R Syntax
 * R is __case sensitive__
@@ -331,3 +329,8 @@ plot(pressure)
 ```
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
+### Sources and Links
+https://www.gnu.org/
+https://www.r-project.org/about.html
