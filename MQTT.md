@@ -13,6 +13,7 @@ Once connected to a broker, clients can publish messages. These messages have a 
 In order to receive messages, clients can subscribe to various topics, and once subscribed, can start receiving messages directed to those topics. 
 
 ![Figure 1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/mqtt.png)
+        Figure 1. Example of an MQTT system
 
 As Figure 1 shows, the smoke alarm is one client that publishes to the “SMOKE SENSOR” topic, which phone 1 and 2 are subscribed to, and the sprinklers are another client that subscribes to the “SPRINKLER SYSTEM” topic, which phone 2 publishes to.
 
@@ -53,6 +54,7 @@ For most purposes in this class, a QoS level of 1, with code to handle duplicate
 For this class, most game state machines can be represented as follows:
 
 ![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/flow.png)
+        Figure 2. MQTT Game Flow
 
 Example pseudocode:
 ```
@@ -108,4 +110,18 @@ while True: # perhaps add a stopping condition using some break or something.
 client.loop_stop()
 client.disconnect()
 ```
+
+# Sources
+
+https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+
+https://www.hivemq.com/blog/mqtt-essentials-part-1-introducing-mqtt/
+
+https://ably.com/topic/mqtt
+
+https://www.paessler.com/it-explained/mqtt
+
+https://github.com/eclipse/paho.mqtt.python
+
+https://www.integrasources.com/blog/mqtt-protocol-iot-devices/ (Figure 1)
 
