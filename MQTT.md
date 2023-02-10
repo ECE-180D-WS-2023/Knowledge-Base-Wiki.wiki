@@ -29,7 +29,7 @@ The general flow for creating an MQTT client and using it is as follows:
 
 A client instance can be constructed using the `Client()` function. If needed, you can set a last will message, which will be sent to the broker if the connection between the client and the broker is ever lost without calling the `disconnect()` function.
 
-`connect()` or `connectasync()` connects the client to the broker. `connectasync()` is used to delay the connection until `loop_start()` is called. The relevant argument these functions take is the hostname or IP address of the broker. Use disconnect() to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
+`connect()` or `connectasync()` connects the client to the broker. `connectasync()` is used to delay the connection until `loop_start()` is called. The relevant argument these functions take is the hostname or IP address of the broker. Use `disconnect()` to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
 
 `loop_start()` and `loop_stop()` are used to process all incoming and outgoing network data.
 
