@@ -336,7 +336,7 @@ Note that the `echo = FALSE` parameter was added to the code chunk to prevent pr
 
 
 # Sources and Links
-https://www.gnu.org/
-https://www.r-project.org/about.html
-https://rmarkdown.rstudio.com/authoring_basics.html
-https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
+* https://www.gnu.org/
+* https://www.r-project.org/about.html
+* https://rmarkdown.rstudio.com/authoring_basics.html
+* https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
