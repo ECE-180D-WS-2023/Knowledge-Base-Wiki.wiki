@@ -1,11 +1,15 @@
 # Introduction to R
 
-This guide is here to help myself quickly catch up with R syntax and how to use R Studio, now known as Posit, as well as help others learn the language.
+This guide is here to help students quickly catch up with R syntax and how to use RStudio, now known as Posit, as well as help others learn the language.
 
 ## History
 R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available as a Free Software under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. R is designed as a statistical programming language, so it is not as versatile as general purpose languages such as Python or C++, but may be much more effective at statistical applications such as the handling of large datasets and storage, operations on arrays and matrices, data analysis and data visualization. 
 
-Furthermore,
+Furthermore, R is well documented and has a large number of packages which can be added to extend the functionalities. R also allows users to write their own functions which largely increases the flexibility of the language. For advance programmers, R allows code written in C/C++ to be called and for the objects in R to be manipulated by the C/C++ code. 
+
+One of the most common environments to run R is RStudio, which is now know as Posit; RStudio will be the IDE for which this wiki uses (but feel free to use other environments as well). 
+
+
 
 You can read more about the GNU Project [here](https://www.gnu.org/) or about the R Project [here](https://www.r-project.org/about.html). 
 
