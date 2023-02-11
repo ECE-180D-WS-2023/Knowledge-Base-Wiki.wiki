@@ -21,7 +21,9 @@ Below is a short list of R syntax that users of other languages may need to take
 * R can also be space sensitive
 
 # R data structures
+R, like many other programming languages, have data structures. The main types of data structures in R are: vectors, matrices, arrays, lists and data frames. The first three are similar, but only differ in their dimensionality. Vectors are usually 1-D, matrices 2-D, and array of n-D. Below we can have a look at these data structures and and how to use them. Unlike other many programming languages, the type of data structure need not be declared in front of the variable assignment (though you can), but rather R interprets the data structure often through the parameters passed in. 
 
+Below are some of the basic data structures in R and how to use and declare them. 
 
 
 ## Vectors
@@ -63,6 +65,7 @@ print(x)
 ```{r}
 cars<-list("Taycan", 911L, "A45S", TRUE)
 ```
+In this example, the list consists of two strings ("Taycan" and "A45S") a integer (911) and a boolean (TRUE).
 * You can store a list inside a list
 * Just like everything else, yo should use assignment operator to create list
 * To see the structure of a list use `str()` function
@@ -76,8 +79,7 @@ print(porsche)
 ```
 
 ## Dates and Time in R
-* By default R uses YYYY-MM-DD
-* Below are some functions that have to do with date and time
+Often when working with data, time and dates are important. By default, R uses YYYY-MM-DD. Below are some functions that have to do with date and time:
 1. `today()`
 2. `now()`
 3. `ymd("string)`, `mdy("string")`, `dmy("string")` to convert to date
@@ -90,6 +92,7 @@ library("lubridate")
 print(today("GMT"))
 print(now("GMT"))
 ```
+In the code above, we can see the use of the package "lubridate," which contains many of the listed functions used to manipulate time and date. You can install packages with the function or command 
 ## Boolean and Logical Operators
 * AND (& or &&)
 * OR (| or ||)
