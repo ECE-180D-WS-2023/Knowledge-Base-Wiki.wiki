@@ -67,7 +67,7 @@ cars<-list("Taycan", 911L, "A45S", TRUE)
 ```
 In this example, the list consists of two strings ("Taycan" and "A45S") a integer (911) and a boolean (TRUE).
 * You can store a list inside a list
-* Just like everything else, yo should use assignment operator to create list
+* Just like everything else, you should use assignment operator to create list
 * To see the structure of a list use `str()` function
 ```{r}
 str (cars)
@@ -92,8 +92,11 @@ library("lubridate")
 print(today("GMT"))
 print(now("GMT"))
 ```
-In the code above, we can see the use of the package "lubridate," which contains many of the listed functions used to manipulate time and date. You can install packages with the function or command 
+In the code above, we can see the use of the package "lubridate," which contains many of the listed functions used to manipulate time and date. You can install packages with the function or command `install.packages`
+
 ## Boolean and Logical Operators
+When attempting to work with data, boolean and logical operators can help the user compare data. Below is a list of commonly used boolean operators in R. Some points to take note of are that both `&` and `&&` can stand for the AND operation and that though `<-` is the assignment operator, the EQUALS operation still uses `==`.
+
 * AND (& or &&)
 * OR (| or ||)
 * NOT (!)
