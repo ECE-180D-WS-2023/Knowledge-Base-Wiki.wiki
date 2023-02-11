@@ -44,11 +44,13 @@ Below are some of the basic data structures in R and how to use and declare them
 x<-c(2L,3L,5L)
 print(x)
 ```
+The above codes declares a vector `x` that contains three integers. 
 * To create vectors that contain strings, you must add __" "__ around the string
 ```{r}
 x<-c("Amber","Anin","Kit")
 print(x)
 ```
+The above codes declares a vector `x` that contains three strings. 
 * To find vector length, there is function `length(vector)`
 * To find vector type, there is function `typeof(vector)`
 
@@ -58,6 +60,7 @@ x<-c(1,2,3)
 names(x)<-c("a","b","c")
 print(x)
 ```
+The above code renames the elements in vector `x`.
 
 ## Lists
 * Lists can contain elements of __different data types__
@@ -72,6 +75,7 @@ In this example, the list consists of two strings ("Taycan" and "A45S") a intege
 ```{r}
 str (cars)
 ```
+The above code will return the elements types in list `cars`.
 * To rename a list, you can use _=_ 
 ```{r}
 porsche <-list('Taycan' =1,'911'=2)
