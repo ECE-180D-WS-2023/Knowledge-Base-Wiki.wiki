@@ -37,20 +37,56 @@ Take three jumper wires and connect Vcc, ground, and input ports to a breadboard
 ![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_4.png)
 
 Relay → Arduino
+
 Ground → Gnd
+
 Vcc → 5 v
+
 Input → any number 2-13. In this case 10 was used. 
 
 
 Now take your LED. This can be inserted into the breadboard or connected using jumper wires. The shorter end of the LED needs to be grounded and the longer side has to be connected to the normally closed (NC) port on the relay. 
 
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_5.png)
+![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_5.png){: .center-image }
 
 Taking your external power supply, connect the negative side to ground on the breadboard and positive to  common contact (COM). Both the led and power supply ground can be connected to the same row used by the relay on the breadboard. As described above, we can determine the functionality of the relay by setting either NC or normally open (NO) to be the high level trigger. In this case we will be using NC.
 
+### Some Code
+```
+#define relayPin 10 // can define your own pin used 
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+
+}
+
+void loop() {
+    digitalWrite(relayPin, LOW); 
+    delay(10000); // how long you want it to stay in that position 1000=1 second
+    digitalWrite(relayPin, HIGH);
+    delay(10000);
+}
+```
+
+
+When setting the relayPin to low, there is 0V being sent to the relay keeping the light off. After 10 seconds, the arduino programs the pin to high (5v) making the LED turn on for 10 seconds. This will keep repeating until the user disconnects. 
+
+This code can be expanded upon as relays come with multiple channels and can be used to control many devices at once. There are also many different types of relays. In this example an electromechanical relay was used. Other types include Solid-State, reed, and hybrids of electromagnets and semiconductor materials. 
 
 
 
- 
+### Further Applications
+
+Relay modules offer many advantages. One of the largest advantages is the simplicity of using them. They can be controlled easily with just a coil voltage, as opposed to alternate approaches, such as having a complicated circuit with a mosfet and gate driver acting as a switch. Alternate benefit of the cost effective nature of this solution, making it good for high quality industrial applications. Some downsides of the relay is that switching speeds are slower compared  to a mosfet based approach. Hence, the relay can not be used for an application such as a BLDC motor driver, where high switching speeds are  required  to drive the motor. Another disadvantage is the excessive sizing of this device. 
+
+Overall relays are best fit for applications where simplicity/ cost effectiveness is desired in non-fast switching applications. Relay modules play a crucial role in many control and automation systems due to their reliability, durability, and versatility. They provide an electrically isolated and controlled means for switching high voltage or high power circuits. With the advancements in technology and the growing demand for automation and control systems, relay modules are likely to play an even more important role in the future.
+
+
+### Sources 
+
+- “4 Channel 5V Relay Module.” Wiki, http://wiki.sunfounder.cc/index.php?title=4_Channel_5V_Relay_Module. 
+- “5V Single-Channel Relay Module.” Components101, https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet.
+- Dickinson, Ryan. “How Does a Relay Work? Learn Relay Basics: MRO Electric.” MRO Electric Blog, 28 Apr. 2022, https://www.mroelectric.com/blog/how-does-a-relay-work/. 
+
 
 
