@@ -107,11 +107,13 @@ When attempting to work with data, boolean and logical operators can help the us
 
 
 ## Other Basic Functions and Structures
-* Data frames are 2-D arrays like spreadsheets, they can be created with the function _data.frame()_
+* Data frames are 2-D arrays like spreadsheets, they can be created with the function `_data.frame()_`
 ```{r}
 a <-data.frame(x=c(1,2,3), y=c(2,3,4))
 print(a)
 ```
+In this example above, a data frame `a` is created that consists of two vectors `x` and `y`.
+
 * `dir.create` creates new directory
 * `file.create("file_name")` creates new file
 * `file.copy("file_name", "destination")` 
