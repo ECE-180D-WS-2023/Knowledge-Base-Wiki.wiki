@@ -1,0 +1,301 @@
+# Vosk: Near-Realtime Offline Speech Recognition
+
+![Hero Image](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/afa_alexa_v_siri.png)
+
+Virtual assistants such as Siri, and Alexa have become an integral part of our daily lives. For example, users can make phone calls, send messages, play music, set reminders, and access information with just a few voice commands. In addition, voice assistants like Alexa have been used by some people with disabilities who have difficulty using a traditional touch interface [[1]](https://www.pbs.org/wgbh/nova/article/people-with-disabilities-use-ai-to-improve-their-lives/).
+
+These AI assistants rely on complex speech recognition algorithms to transcribe and interpret our speech and respond appropriately. However, the most fundamental task they must accomplish is detecting their 'wake word' and the following phrase to preprocess and send the relevant data to a cloud server [[2]](https://towardsdatascience.com/how-amazon-alexa-works-your-guide-to-natural-language-processing-ai-7506004709d3).
+
+Although these voice assistants are very impressive, they require an internet connection to process the complex instructions that are given to it. But what if you wanted to use speech recognition in an offline environment for your capstone project? Well..you're in luck! There is a ready-made solution for speech reconition that doesn't require much technical skill and works offline called **Vosk**. Although the accuracy for many of these models are not as good as the models used by the tech giant voice assistants, it is good enough to use for your capstone project.
+
+## What is vosk?
+
+Vosk is an open-source, free, and offline speech recognition toolkit that was forked from [CMU Sphinx](https://cmusphinx.github.io/). It has implementations in many languages including Andriod, C, IOS, and Python as well as language models in 16 different languages. For simplicity, we will be using the Python for this tutorial.
+
+| **Some Pros:** | **Some Cons:** |
+| :---: | :---: |
+| Simple to Use | Some words may not be in the model dictionary |
+| Low Latency | |
+| Good Accuracy | |
+
+## Install Vosk Python
+
+> **Note:** We recommend that you work in a virtual environment with [venv](https://realpython.com/python-virtual-environments-a-primer/) or [anaconda/miniconda](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). Don't forget to enter the virtual environment before beginning!
+
+You can install `vosk` using pip with the command:
+
+```bash
+pip install vosk 
+```
+
+If you wish to use a microphone instead of a prerecorded .wav file, then you will need to use `sounddevice` and `pyaudio` It is a requirement to continue with the tutorial, so we *highly* recommend installing it. Both packages can be installed with pip with the command:
+
+> **Note:** On Windows, with Python version 3.7 or greater, PyAudio cannot be installed with pip. You must use conda.
+
+```bash
+pip install sounddevice 
+pip install pyaudio
+```
+
+Or with conda with the command:
+
+```bash
+conda install PyAudio
+```
+
+## First Test with Example Code
+
+To verify the installation, clone the [vosk-api github repo](https://github.com/alphacep/vosk-api) and navigate to `./vosk-api/python/example`. To test real-time speech recognition, run the following command:
+
+```bash
+python test_microphone.py
+```
+
+You will notice that `vosk-model-small-en-us-0.15.zip` will download. This model works well for most cases that one would have to use. However, if you notice that the accuracy for the model is unacceptable, you can download larger models [online](https://alphacephei.com/vosk/models) and tradeoff speed for accuracy. If the larger model is still unacceptable, you can create and train your own model by following the instructions at the bottom of the [Models page](https://alphacephei.com/vosk/models) of the official documentation. We will leave this exercise to the reader
+
+## Making a Custom Speech Recogntion Script
+
+Now let's make a script that detects a set of key words. Create a new file with the editor of your choice in the directory of your choice. We recommend that you follow along step-by-step with the tutorial to understand the code more thuroughly, but if you are in a rush, the complete code is at the [bottom of the article.](#complete-code)
+
+We are first going to add our imports:
+
+```python
+import queue
+import sys
+import sounddevice as sd
+import json
+
+from vosk import Model, KaldiRecognizer, SetLogLevel
+```
+
+Next, we define a queue that will store the microphone data and the callback function that is  required for `sd.RawInputStream` that handles adding the microphone data to the queue.
+
+```python
+q = queue.Queue()
+
+def callback(indata, frames, time, status):
+    """
+    Check for invalid status and add the indata to the queue.
+    This is called (from a separate thread) for each audio block.
+    """
+    if status:
+        print(status, file=sys.stderr)
+    q.put(bytes(indata))
+```
+
+Now we will list our desired words. Make sure that all words in `special_words` are lowercase and are str type since the recognizer only outputs in lowercase. Define the words that you want to detect in the format:
+
+`DESIRED_WORD : COMMON_ERROR_LIST`
+
+`COMMON_ERROR_LIST` is found experimentally using the `test_microphone.py` from the Vosk github examples (see: [First Test with Example Code](#first-test-with-example-code)).
+
+```python
+special_words = {
+    "start" : ["stuart"],
+    "stop" : [],
+    "pause" : [],
+    "continue" : [],
+    "player" : [],
+    "one" : ["won"],
+    "two" : ["to", "too"],
+    "i'm excited" : ["i'm actually"],
+}
+```
+
+Now we will do some initialization. Silence Vosk's logging, initialize the Vosk model with the language of your choice. See [models](https://alphacephei.com/vosk/models) for the correct model name. Finally, we set up the first available microphone as our `SoundDevice`.
+
+```python
+# Turn off Vosk CLI logging feature (on by default)
+SetLogLevel(-1)
+
+# Initialize the Vosk Model 
+model = Model(lang="en-us")
+
+# Set up the sound device to the first available input
+device_info = sd.query_devices(None, "input")
+device = device_info["name"]
+samplerate = int(device_info["default_samplerate"])
+```
+
+Initialize the SoundDevice and call the callback function to add raw data to the queue. Then we will initialize the Kaldi recognizer. Kaldi is a format of a machine learning model that is specifically used for speech recognition. Luckily, vosk abstracts away all the hard stuff and the only 'machine learning' we need to do is initialize the recognizer with the model. 
+
+```python
+with sd.RawInputStream(samplerate=samplerate, blocksize = 8000, device=device,
+        dtype="int16", channels=1, callback=callback):
+    print("#" * 80)
+    print("Press Ctrl+C to stop the recording")
+    print("#" * 80)
+
+    # Initialize the KaldiRecognizer from vosk. 
+    # For more infor about Kaldi: http://kaldi-asr.org/
+    rec = KaldiRecognizer(model, samplerate)
+    prev_guess = ""
+```
+
+Now on to the meat of the script. Inside a `while True` loop, get the data from the front of the queue.
+
+```python
+# Get the top of the queue and pass through our recognizer
+data = q.get()
+```
+
+If our recognizer completed processing the phrase, it sets `rec.AcceptWaveform` to `True` and stores the result in `rec.Result`. Otherwise, we process the partial result from `rec.PartialResult`, which is json with the type `str`. Convert the str to a dict and look at the last word of the string. This is the most recent word that was spoken. We then check if the previous guess is different so we don't detect the same command over and over. Finally, we check the guess word against the special word dictionary keys and items.
+
+```python
+if rec.AcceptWaveform(data):
+    # print(f"VOSK thought you said: {rec.Result()}")
+    prev_guess = ""
+else:
+    # Get the partial result string in the format of a json file.
+    # Convert it to a json dict and get the value of "partial"
+    rtguess = rec.PartialResult()
+    rtguess = json.loads(rtguess)["partial"]
+
+    # Only take the most recently said word in phrase
+    if rtguess != "": 
+        rtguess = rtguess.split()[-1]
+
+    # Avoid recording multiple commands detected for the commands
+    if rtguess != prev_guess:
+        print(f"GUESS: {rtguess} PREV: {prev_guess}")
+
+        # Compare our real-time guess with our special words dict
+        for word, errs in special_words.items():
+            if rtguess == word or rtguess in errs:
+                print(f"COMMAND {word} DETECTED!")
+        prev_guess = rtguess
+```
+
+## Complete Code
+
+As promised, here is the code for you to copy-and-paste into your project!
+
+But, you know what's easier than having to copy and paste each revision of the code to this block, I will just attach my Github [here] *I didn't create a github repo for this yet, just a local repo. Will do it later :)*
+
+```python
+import queue
+import sys
+import sounddevice as sd
+import json
+
+from vosk import Model, KaldiRecognizer, SetLogLevel
+
+
+q = queue.Queue()
+
+def callback(indata, frames, time, status):
+    """
+    Check for invalid status and add the indata to the queue.
+    This is called (from a separate thread) for each audio block.
+    """
+    if status:
+        print(status, file=sys.stderr)
+    q.put(bytes(indata))
+
+
+try:
+    ####################################################################
+    # Define the words that you want to detect in the format:
+    # DESIRED_WORD : COMMON_ERROR_LIST
+    # COMMON_ERROR_LIST is found experimentally using test_microphone.py
+    #####################################################################
+    # Make sure that all words in special_words are lowercase
+    # and str type. The recognizer only outputs in lowercase
+    #####################################################################
+    special_words = {
+        "start" : ["stuart"],
+        "stop" : [],
+        "pause" : [],
+        "continue" : [],
+        "player" : [],
+        "one" : ["won"],
+        "two" : ["to", "too"],
+        "i'm excited" : ["i'm actually"],
+    }
+
+    # Turn off Vosk CLI logging feature (on by default)
+    SetLogLevel(-1)
+
+    # Initialize the Vosk Model 
+    model = Model(lang="en-us")
+
+    # Set up the sound device to the first available input
+    device_info = sd.query_devices(None, "input")
+    device = device_info["name"]
+    samplerate = int(device_info["default_samplerate"])
+
+    # Initialize the SoundDevice and call the callback function to add raw data to 
+    # the queue   
+    with sd.RawInputStream(samplerate=samplerate, blocksize = 8000, device=device,
+            dtype="int16", channels=1, callback=callback):
+        print("#" * 80)
+        print("Press Ctrl+C to stop the recording")
+        print("#" * 80)
+
+        # Initialize the KaldiRecognizer from vosk. 
+        # For more infor about Kaldi: http://kaldi-asr.org/
+        rec = KaldiRecognizer(model, samplerate)
+        prev_guess = ""
+
+        while True:
+            # Get the top of the queue and pass through our recognizer
+            data = q.get()
+            
+            # If our recognizer completed it's prediction for the given phrase
+            # it sets rec.AcceptWaveform to True and stores the result in 
+            # rec.Result
+            if rec.AcceptWaveform(data):
+                # print(f"VOSK thought you said: {rec.Result()}")
+                prev_guess = ""
+            else:
+                # Get the partial result string in the format of a json file.
+                # Convert it to a json dict and get the value of "partial"
+                rtguess = rec.PartialResult()
+                rtguess = json.loads(rtguess)["partial"]
+
+                # Only take the most recently said word in phrase
+                if rtguess != "": 
+                    rtguess = rtguess.split()[-1]
+
+                # Avoid recording multiple commands detected for the commands
+                if rtguess != prev_guess:
+                    print(f"GUESS: {rtguess} PREV: {prev_guess}")
+
+                    # Compare our real-time guess with our special words dict
+                    for word, errs in special_words.items():
+                        if rtguess == word or rtguess in errs:
+                            print(f"COMMAND {word} DETECTED!")
+                    prev_guess = rtguess
+
+# Exit nicely on Keyboard Interupt, else print exception name and message
+except KeyboardInterrupt:
+    print("\nDone")
+except Exception as e:
+    print(type(e).__name__ + ": " + str(e))
+```
+
+## Further Reading and Resources
+
+### Documentation
+
+- [vosk-api Github](https://github.com/alphacep/vosk-api)
+
+- [vosk-api Python Examples](https://github.com/alphacep/vosk-api/tree/master/python/example)
+
+- [Official Documentation](https://alphacephei.com/vosk/)
+
+- [Vosk Model Zoo](https://alphacephei.com/vosk/models)
+
+- [Kaldi Website](http://kaldi-asr.org/)
+
+### Tutorials
+
+- [Offline Speech Recognition Made Easy with Vosk](https://medium.com/analytics-vidhya/offline-speech-recognition-made-easy-with-vosk-c61f7b720215)
+
+- [Offline Speech Recognition with Vosk](https://anuran.works/post/blog/offline-speech-with-vosk/)
+
+- [Transcribe large audio files offline with Vosk](https://towardsdatascience.com/transcribe-large-audio-files-offline-with-vosk-a77ee8f7aa28)
+
+- [How to use vosk - 2 common examples](https://snyk.io/advisor/python/vosk/example)
+
+- [![Youtube Thumbnail](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/afa_youtube_vid.jpg)](https://www.youtube.com/watch?v=Itic1lFc4Gg&embeds_euri=https%3A%2F%2Fanuran.works%2F&feature=emb_imp_woyt)
