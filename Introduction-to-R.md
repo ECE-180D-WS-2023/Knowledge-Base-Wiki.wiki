@@ -14,6 +14,7 @@ One of the most common environments to run R is RStudio, which is now know as Po
 You can read more about the GNU Project [here](https://www.gnu.org/) or about the R Project [here](https://www.r-project.org/about.html). 
 
 ## Some key ideas behind R Syntax
+Below is a short list of R syntax that users of other languages may need to take notice of when using R. 
 * R is __case sensitive__
 * _Hastags_ (#) are used for comments
 * _<-_ is used for assignments
