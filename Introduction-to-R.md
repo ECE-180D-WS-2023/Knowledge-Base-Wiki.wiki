@@ -81,11 +81,11 @@ The above code will return the elements types in list `cars`.
 porsche <-list('Taycan' =1,'911'=2)
 print(porsche)
 ```
-
+The above code changes the elements in list `porsche`.
 ## Dates and Time in R
 Often when working with data, time and dates are important. By default, R uses YYYY-MM-DD. Below are some functions that have to do with date and time:
-1. `today()`
-2. `now()`
+1. `today()` returns today's date
+2. `now()` returns the current time
 3. `ymd("string)`, `mdy("string")`, `dmy("string")` to convert to date
 4. `as_date()` turns date-time to date
 5. `ymd_hms` gives hours, mins and secs
@@ -118,6 +118,7 @@ print(a)
 ```
 In this example above, a data frame `a` is created that consists of two vectors `x` and `y`.
 
+The following functions below have to deal with file and object manipulation.
 * `dir.create` creates new directory
 * `file.create("file_name")` creates new file
 * `file.copy("file_name", "destination")` 
@@ -126,9 +127,10 @@ In this example above, a data frame `a` is created that consists of two vectors 
 matrix <-matrix(c(3:8), nrow=2)
 print(matrix)
 ```
+The code above prints elements in matrix `matrix`.
 
 * `facet_wrap()` creates different plots for different elements
-* __`install.packages("package")`__
+* __`install.packages("package")`__ installs packages to diversify functionality
 * __`library("package")`__ loads package
 * usually you will need to install and load packages before being able to use them
 * tidyverse is one of the most useful R packages, you can use `tidyverse_update()` to update, tidyverse has the following core packages
@@ -219,7 +221,7 @@ penguins %>%
 
 
 ## GGPLOT2
-In this section, we will see some basic functions of ggplot2 and how to use it to come up with stunning visualizations of data.
+GGPLOT2 is one of the most widely used package and function to create visuals in R. There is extensive support which will allow the user to manipulate different parts of the visualization process to allow the user to create a graphs that help them tell the story they want to tell. In this section, we will see some basic functions of ggplot2 and how to use it to come up with stunning visualizations of data.
 
 
 Remember to install the package first with `install.packages("ggplot2")`
@@ -233,7 +235,7 @@ Create high quality visuals | __Facets__ - allows you to display subsets of data
 Combine data visualization and manipulation | __Labels and Annotations__
 
 
-Making Viz with ggplot2
+Making Viz (visuals) with ggplot2
 Usually we will also need to load the packages with the following code:
 
 ```{r, eval=FALSE}
