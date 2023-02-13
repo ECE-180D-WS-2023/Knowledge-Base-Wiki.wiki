@@ -95,7 +95,7 @@ By examining these case studies, it is clear that sensor security is an importan
 Common solutions include (Source 6):
 * Sensor shielding
 * Detection mechanisms for filtering concerning behavior
-* Randomization: if components behave somewhat randomly, attackers cannot exploit their 
+* Randomization: if components behave somewhat randomly, attackers cannot exploit their behavior
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
 
 In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Keeping these solutions in mind and incorporating them at the initial stages of design can help to build a stronger foundation of security at the ground level. This has potential to make all the difference in improving trends as a whole in the industry. 
