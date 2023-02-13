@@ -43,6 +43,7 @@ This can be utilized by adversaries to:
 * Visit nefarious websites
 * Spy via the victim’s camera or microphone
 * Send false information from a text or call
+
 It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
 Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies. They found success in activation and recognition across a multitude of devices and voice recognition systems
 
