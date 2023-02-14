@@ -1,3 +1,5 @@
+- Christian Ko
+
 ## What is MQTT?
 
 Message Queueing Telemetry Transport (MQTT) is a lightweight publish-subscribe protocol used for connecting devices over limited bandwidth or unreliable networks. Because it is lightweight, open, and simple, it is often used for M2M (machine-to-machine) and IoT (Internet of Things) communication. MQTT runs on TCP/IP protocol.
