@@ -129,13 +129,16 @@ Y = read(f, "Y");
 B = read(f, "B");
 imshow(Y);
 ```
-<p align="center">
-    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/blurry_image.png"
-    width="50%" height="50%">
-    Fig.1 Blurred Image
-</p>
 
-$$\textnormal{Fig.1}$$
+<div style="align: left; text-align:center;">
+    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/blurry_image.png" height="50%" width="50%" />
+    <div class="caption">Fig.1 blurry image Y</div>
+</div>
+
+.caption {
+    width: 200px;
+    text-align: center;
+}
 
 **Problem**. In this image deblurring problem, we are given a noisy and blurred image $Y$, which comes from a clear yet unknown image $x_{ex}$. We can model this transformation as $Y = Ax_{ex} + n$, where $A$ is a known blurring matrix and $n$ is unknown noise. 
 
@@ -162,11 +165,16 @@ for i=-6:2:0
   title(str);
 end
 ```
-<p align="center">
-    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/nonblurry_image.png" 
-    width="80%" height="80%">
-    <figcaption> Fig.2 Deblurred images </figcaption>
-</p>
+
+<div style="align: left; text-align:center;">
+    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/nonblurry_image.png" height="80%" width="80%" />
+    <div class="caption"> Fig.2 Deblurred images </div>
+</div>
+
+.caption {
+    width: 200px;
+    text-align: center;
+}
 
 **Analysis**. In the above code, we used Fast Fourier Transform and Inverse Fast Fourier Transform to help us deblur the image. This is out of the scope of this wiki. We notice that when $\lambda = 10^{-6}$, the deblurred image looks like a mosaic image. It's similar to "overfitting" in regression problems as this cost function disregards the variance of pixel differences. On the other hand, when $\lambda = 1$, the cost function penalizes any abrupt changes in neighboring pixel values, resulting in a "smoothed" image.
 
