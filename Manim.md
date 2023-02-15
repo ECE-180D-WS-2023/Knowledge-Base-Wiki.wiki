@@ -13,7 +13,7 @@ python animation library that we can use to make animations like this:
 
 <div align="center">
 
-![3b1b Signal Decomposition](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/3b1b.gif)
+![3b1b Signal Decomposition](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/3b1b-example.gif)
 [3b1b Signal Decomposition](https://youtu.be/spUNpyF58BY?t=131)
 
 </div>
