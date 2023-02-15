@@ -132,8 +132,8 @@ imshow(Y);
 <p align="center">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/blurry_image.png"
     width="50%" height="50%">
-    <figcaption> Fig.1 blurry image Y</figcaption>
 </p>
+$$\textnormal{Fig.1 blurry image Y}$$
 
 **Problem**. In this image deblurring problem, we are given a noisy and blurred image $Y$, which comes from a clear yet unknown image $x_{ex}$. We can model this transformation as $Y = Ax_{ex} + n$, where $A$ is a known blurring matrix and $n$ is unknown noise. 
 
