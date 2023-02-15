@@ -1,4 +1,3 @@
-# **Multi-objective least squares and applications**
 
 ## Introduction
 
@@ -29,7 +28,7 @@ $$ \textnormal{minimize} \quad J = \lambda_1||A_1x-b_1||^2 + ... + \lambda_n||A_
 
 In general, the coefficients $\lambda_1, ..., \lambda_n$ are positive values, and they express the relative importance of different objectives. An extreme example is $\lambda_1 = 1, \lambda_{2}, ..., \lambda_{n} = 0$, which simplifies this problem to a single-objective least squares problem.
 
-**Solution**. Assuming all $\lambda$s are all positive, we can slightly rewrite the objective.
+**Solution**. Assuming all $\lambda$ s are all positive, we can slightly rewrite the objective.
 
 $$ \begin{aligned}
 \textnormal{minimize} \quad J &= \lVert\sqrt{\lambda_{1}}A_1x-\sqrt{\lambda_1}b_1 \rVert^2 + ... + \lVert\sqrt{\lambda_{n}}A_nx-\sqrt{\lambda_n}b_n \rVert^2\\
