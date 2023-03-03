@@ -1,4 +1,7 @@
+
 ### **What are analog and digital signals?**
+
+***
 
 
 Analog and digital signals are two different forms of representing information or data. Analog signals are continuous waveform signals that can take on any value within a certain range. Analog signals are often used to represent continuous physical quantities such as sound, light, temperature, and pressure. For example, the human voice produces an analog signal in the form of sound waves.
@@ -21,8 +24,9 @@ conversion (ADC). The ADC samples the analog signal at regular intervals, quanti
 signal into a set of discrete levels, and then encodes the quantized signal into a digital
 representation in the form of a binary number.
 
-***
+
 ### **How does ADCs work?**
+***
 Analog-to-digital converters (ADCs) work by converting analog signals into digital
 signals. The process involves several steps:
 
@@ -47,8 +51,8 @@ and delta-sigma ADCs, among others. Each type of ADC has its own advantages and
 disadvantages, and the choice of ADC will depend on the specific requirements of the
 application.
 
-***
 ### What is a FLASH ADC and how does it work?
+***
 
 A flash ADC (flash analog-to-digital converter) is a type of ADC that uses a comparator
 array to perform analog-to-digital conversion. The architecture of a flash ADC is made
@@ -76,8 +80,8 @@ comparators, the output will be a 3-bit code. If the ADC has 16 comparators, the
 will be a 4-bit code, and so on.
 
 
-***
 ### What are some architectural tradeoffs?
+***
 
 ![image](https://user-images.githubusercontent.com/86812720/222606019-7e19c520-9977-4a83-adff-50b33571960e.png)
 
@@ -100,10 +104,26 @@ resolution. For SAR, pipelined, and sigma-delta ADCs, the die size increases
 proportionally with resolution, but the die size of an integrating converter remains
 largely unchanged. Additionally, an increase in die size also leads to an increase in cost.
 
-
-***
 ### Conclusion
+***
 
 There are multiple types of ADCs and among those Flash ADCs are commonly used in
 applications that require high-speed and high-resolution signal conversion because of
 its architecture and performance.
+
+### References
+***
+Understanding flash ADCS. Understanding Flash ADCs | Analog Devices. (n.d.). Retrieved
+February 10, 2023, from
+https://www.analog.com/en/technical-articles/understanding-flash-adcs.html
+
+Miguel Gudino Arrow Electronics Miguel Gudino is an electrical engineer that
+specializes in electronic passive components and computer organization. He believes
+t... Read more. (2022, October 13). Analog-to-digital converters: How does an ADC work?:
+Arrow.com. Arrow.com. Retrieved February 10, 2023, from
+https://www.arrow.com/en/research-and-events/articles/engineering-resource-basics-o
+f-analog-to-digital-converters
+
+Storr, W. (2022, June 14). Analogue to digital converter (ADC) basics. Basic Electronics
+Tutorials. Retrieved February 10, 2023, from
+https://www.electronics-tutorials.ws/combination/analogue-to-digital-converter.html
