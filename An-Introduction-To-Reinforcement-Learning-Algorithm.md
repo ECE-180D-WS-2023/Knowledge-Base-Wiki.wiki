@@ -20,6 +20,8 @@ There are some key and potential elements that are not shown in the picture.
 4. **Policy**: The policy is the mapping from states to actions that the agent takes. The policy defines the behavior of the agent in the environment and is updated over time as the agent receives feedback in the form of rewards.
 5. **Value Function**: the value function is an important component of reinforcement learning that provides the agent with a way to estimate the expected long-term reward of its actions and to guide its decision-making.
 6. **Model**: Optionally, the environment could be model-free, but different model-based environments have a significant impact on the performance of the reinforcement learning system.\
+With all the components in the RL, that is time to combine them together to solve the tasks in real life by RL algorithms.
+
 
 
 
@@ -28,3 +30,5 @@ There are some key and potential elements that are not shown in the picture.
 # **Challenges in Deep Reinforcement Learning:**
 
 # **Conclusion**
+
+# **Reference**
