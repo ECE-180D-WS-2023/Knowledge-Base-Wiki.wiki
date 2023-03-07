@@ -12,7 +12,8 @@ Before moving to the RL algorithms, let’s talk about what reinforcement learni
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.jpg" height="50%" width="50%" />
     <div class="caption">Fig.1  Documentary from Netflix for AlphaGo vs. Lee Sedol</div>
 </div>
-1. **Agent** : the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
+
+1. the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
 
 
 # **Why develop and research reinforcement learning algorithms?**
