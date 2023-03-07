@@ -13,8 +13,8 @@ Before moving to the RL algorithms, let’s talk about what reinforcement learni
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.png" height="50%" width="50%" />
     <div class="caption">Fig.2   The agent–environment interaction in a Markov decision process.</div>
 </div>
-> 
-1. **Agent**: the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
+> 1. **Agent**: the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
+
 2. **Environment**: the environment provides the state of the system, defines the actions that the agent can take, and provides a reward signal based on the agent's actions.
 3. **Reward Signal**: the reward signal is the key feedback mechanism in reinforcement learning that allows the agent to learn from experience and improve its policy over time.\
 There are some key and potential elements that are not shown in the picture.
