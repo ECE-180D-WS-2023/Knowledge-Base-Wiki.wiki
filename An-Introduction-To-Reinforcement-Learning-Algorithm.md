@@ -13,7 +13,7 @@ Before moving to the RL algorithms, let’s talk about what reinforcement learni
     <div class="caption">Fig.2   The agent–environment interaction in a Markov decision process.</div>
 </div>
 
-1. **Agent** the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
+1. **Agent** :the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
 
 
 # **Why develop and research reinforcement learning algorithms?**
