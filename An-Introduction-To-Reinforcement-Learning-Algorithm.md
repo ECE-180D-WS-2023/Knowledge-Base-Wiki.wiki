@@ -29,6 +29,12 @@ With all the components in the RL, that is time to combine them together to solv
 
 
 # **Why develop and research reinforcement learning algorithms?**
+## Model-free:
+
+### Policy Optimization 
+### Q-learning
+Trade-offs Between Policy Optimization and Q-Learning
+## Model-based:
 
 # **How deal with challenges in Deep Reinforcement Learning?**
 There are some problems and challenges with core algorithms in reinforcement learning that require our care and research.
