@@ -3,9 +3,7 @@ Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image1.jpg" height="50%" width="50%" />
     <div class="caption">Fig.1  Documentary from Netflix for AlphaGo vs. Lee Sedol</div>
-</div>
-\
-Not only Game AI, but also RL is widely applied in autonomous driving (Shalev-Shwartz et al., 2016), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms. 
+</div> Not only Game AI, but also RL is widely applied in autonomous driving (Shalev-Shwartz et al., 2016), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms. 
 
 
 # **What is reinforcement learning?**
@@ -16,7 +14,6 @@ Before moving to the RL algorithms, let’s talk about what reinforcement learni
 </div>
 
 1. **Agent**: the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
-
 2. **Environment**: the environment provides the state of the system, defines the actions that the agent can take, and provides a reward signal based on the agent's actions.
 3. **Reward Signal**: the reward signal is the key feedback mechanism in reinforcement learning that allows the agent to learn from experience and improve its policy over time.\
 There are some key and potential elements that are not shown in the picture.
