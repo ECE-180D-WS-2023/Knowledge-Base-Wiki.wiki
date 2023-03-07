@@ -31,9 +31,18 @@ With all the components in the RL, that is time to combine them together to solv
 # **Why develop and research reinforcement learning algorithms?**
 ## Model-free:
 
-### Policy Optimization 
-### Q-learning
-Trade-offs Between Policy Optimization and Q-Learning
+### Policy-based (On Policy)
+1. policy gradient
+2. PPO
+
+### Value-based (Off Policy)
+1. Q-learning
+2. Deep Q-Networks
+
+### Interpolating Between Policy Optimization and Q-Learning
+1. SAC
+2. DDPG
+
 ## Model-based:
 
 # **How deal with challenges in Deep Reinforcement Learning?**
