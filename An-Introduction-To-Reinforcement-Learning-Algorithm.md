@@ -30,7 +30,7 @@ With all the components in the RL, that is time to combine them together to solv
 
 # **Why develop and research reinforcement learning algorithms?**
 
-# **How deal with Challenges in Deep Reinforcement Learning?**
+# **How deal with challenges in Deep Reinforcement Learning?**
 
 # **Conclusion**
 
