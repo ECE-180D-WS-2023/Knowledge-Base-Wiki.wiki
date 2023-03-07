@@ -33,9 +33,11 @@ With all the components in the RL, that is time to combine them together to solv
 # **How deal with challenges in Deep Reinforcement Learning?**
 There are some problems and challenges with core algorithms in reinforcement learning that require our care and research.
 ## Does the RL algorithm converge?
+On the engineering side, Stability is the ability of the algorithm to converge to the optimal policy. The convergence progress is affected by hyperparameters. Consequently, tuning hyperparameters is the key point. However, it is very hard to devise stable RL algorithms since we cannot run hyperparameter sweeps in the real world. For example,  in certain settings for healthcare, tuning in an online RL setting could lead to safety concerns, as the agent's behavior may not be predictable. People could do more research here and develop more stable algorithms that are less sensitive to hyperparameters, which essentially makes RL a viable tool for real-world problems.
 ## How long does the RL algorithm take to converge?
+Simply, it depends on the sample complexity. The efficiency of RL algorithms is a big challenge. For example, if the RL algorithm is controlling a self-driving car system that could cause harm if not operated correctly, its failure to converge can pose a safety risk. The system may make decisions that endanger people or property. People need to design faster algorithms and develop better-modeled based RL algorithms in the future.
 ## After the RL algorithm converges, does it generalize?
-
+The topic of scaling and generalization is another direction challenge in RL. We need RL algorithms to effectively learn in problems with larger state and action spaces or more complex environments with the ability to make problems scalable. After that with a larger scale, we hopefully make the RL algorithms more generalization, which could transfer knowledge from one problem to another. Overall, addressing these challenges is crucial for the success of RL algorithms in real-world problems, although the real world is not so simple. 
 # **Conclusion**
 
 # **Reference**
