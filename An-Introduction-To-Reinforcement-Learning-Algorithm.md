@@ -5,9 +5,8 @@ Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo
     <div class="caption">Fig.1  Documentary from Netflix for AlphaGo vs. Lee Sedol</div>
 </div>
 Not only Game AI, but also RL is widely applied in autonomous driving(
- 
-), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms.
 [Shalev-Shwartz et al., 2016](https://arxiv.org/abs/1610.03295)
+), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms.
 
 # **What is reinforcement learning?**
 Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error.  By the Markov property, each state is independent of the other states, then we basically state the environment in form of a Markov decision process(MDP), so we can frame all RL tasks as MDPs. There are main components in reinforcement learning from the picture below:
