@@ -3,7 +3,7 @@ Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image1.jpg" height="50%" width="50%" />
     <div class="caption">Fig.1  Documentary from Netflix for AlphaGo vs. Lee Sedol</div>
-</div> 
+
 
 
 
