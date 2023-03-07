@@ -31,6 +31,10 @@ With all the components in the RL, that is time to combine them together to solv
 # **Why develop and research reinforcement learning algorithms?**
 
 # **How deal with challenges in Deep Reinforcement Learning?**
+There are some problems and challenges with core algorithms in reinforcement learning that require our care and research.
+## Does the RL algorithm converge?
+## How long does the RL algorithm take to converge?
+## After the RL algorithm converges, does it generalize?
 
 # **Conclusion**
 
