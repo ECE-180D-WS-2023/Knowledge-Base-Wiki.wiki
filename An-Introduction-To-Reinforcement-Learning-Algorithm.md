@@ -1,4 +1,4 @@
-> > > > > > > > # **Introduction**
+# **Introduction**
 Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo beat the human player Lee Sedol who is one of the strongest players in the history of Go.
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image1.jpg" height="50%" width="50%" />
