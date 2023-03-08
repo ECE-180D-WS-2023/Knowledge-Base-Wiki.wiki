@@ -9,7 +9,7 @@ Not only Game AI, but also RL is widely applied in autonomous driving (Shalev-Sh
 
 
 # **What is reinforcement learning?**
-Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error.  By the Markov property, each state is independent of the other states, then we basically set the environment in form of a Markov decision process(MDP), so we can frame all RL tasks as MDPs. There are main components in reinforcement learning from the picture below:
+Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error. The state refers to the environment of the system, which the agent uses to make decisions and take action. By the Markov property, each state is independent of the other states, then we basically set the environment in form of a Markov decision process(MDP), so we can frame all RL tasks as MDPs. There are main components in reinforcement learning from the picture below:
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.png" height="50%" width="50%" />
     <div class="caption">Fig.2   The agent–environment interaction in a Markov decision process</div>
