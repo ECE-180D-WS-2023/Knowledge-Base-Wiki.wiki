@@ -7,8 +7,8 @@ Machine/deep learning and artificial have had a massive impact on the developmen
 
 ### What is image processing? 
 Image processing is defined to be “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” (Simplilearn). The purpose of an image undergoing this process is to transform the image from its original form into a new form that can be digested and used by a software. Some of the ways that an image can be processed include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the image), recognition, (detecting object in an image), and retrieval (reverse search a database based on the image). In this tutorial, we will explain in detail some of the different basic image processing that can be done using Pythion’s OpenCV library. 
-
-## Tutorial 1: Changing Color Spaces
+## Tutorials:
+### Tutorial 1: Changing Color Spaces
 
 One of the most basic forms of image processing is changing color spaces. There are approximately 150 different color spaces included in the OpenCV library, but this tutorial will focus on the conversion from BGR, which is like RGB but with an inverse subpixel arrangement, to grayscale, which is essentially black and white. Lots of image processing software and algorithms require greyscale, as this removes some unnecessary complexities for the software. 
 Let's try the following code:
