@@ -1,4 +1,5 @@
 # Introduction to R
+By: Terry Hu
 
 This guide is here to help students quickly catch up with R syntax and how to use RStudio, now known as Posit, as well as help others learn the language.
 
