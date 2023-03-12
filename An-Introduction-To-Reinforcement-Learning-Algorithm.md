@@ -34,8 +34,10 @@ Through the RL topic, scientists and engineers develop algorithms to solve hard 
 Within the model-free approach, there are also value-based and policy-based methods. 
 
 ### Value-based
-Value-based RL aims to learn an optimal value function that represents the expected future reward under a particular policy. The optimal policy can then be derived from this value function by selecting actions that maximize the value function. Typically they use an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
+In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take.
 1. Q-learning
+Q-learning is a popular value-based RL algorithm developed by ([Watkins & Dayan, 1992](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf)) 
+that Q-learning aims to learn an optimal value function and doesn't store any explicit policy. The policy is here implicit and can be derived directly from the value function by selecting actions that maximize the value function. Typically Q-learning use an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
 2. Deep Q-Networks
 
 ### Policy-based
