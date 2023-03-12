@@ -36,6 +36,8 @@ Within the model-free approach, there are also value-based and policy-based meth
 ### Value-based
 In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take. There are some popular algorithms in the family of value-based RL algorithms, such as Q-learning, SARSA, Deep Q-Networks (DQN), and Hierarchical-DQN (h-DQN).
 1. Q-learning is a famous algorithm in the field of value-based RL algorithm, which was developed by [Watkins & Dayan (1992)](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf). The goal of Q-learning is to learn an optimal value function with the implicit policy by selecting actions that maximize the value function. This is achieved by creating a map of state-action pairs and using a quality function (Q-function) to estimate the value of each action in achieving future rewards. The Q-function is updated iteratively using the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations), which calculates the expected value of taking an action in a given state. \
+
+
 However, one of the disadvantages of Q-learning is that the learning process can become computationally expensive for the agent, particularly when dealing with large state and action spaces.
 2. Deep Q-Networks[(Mnih et al. 2015)](https://www.cs.toronto.edu/~vmnih/docs/dqn.pdf) use neural networks to approximate the action-value function and address the scalability issue when the size of the action-value function is infeasible to compute. 
 
