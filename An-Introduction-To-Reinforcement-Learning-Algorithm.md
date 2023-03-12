@@ -36,7 +36,7 @@ Within the model-free approach, there are also value-based and policy-based meth
 ### Value-based
 In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take.
 1. Q-learning
-Q-learning is a popular value-based RL algorithm developed by ([Watkins & Dayan, 1992](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf)) The algorithm aims to learn an optimal value function and doesn't store any explicit policy. The policy is here implicit and can be derived directly from the value function by selecting actions that maximize the value function. Typically it uses an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
+Q-learning is a popular value-based RL algorithm developed by ([Watkins & Dayan, 1992](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf)). The algorithm aims to learn an optimal value function and doesn't store any explicit policy. The policy is here implicit and can be derived directly from the value function by selecting actions that maximize the value function. Typically it uses an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
 2. Deep Q-Networks
 
 ### Policy-based
