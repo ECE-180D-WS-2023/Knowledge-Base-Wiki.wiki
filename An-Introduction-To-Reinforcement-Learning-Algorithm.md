@@ -34,8 +34,8 @@ Through the RL topic, scientists and engineers develop algorithms to solve hard 
 Within the model-free approach, there are also value-based and policy-based methods. 
 
 ### Value-based
-In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take.
-1. Q-learning is a popular algorithm in the field of value-based RL algorithm, which was developed by [Watkins & Dayan (1992)](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf). This algorithm aims to learn an optimal value function without storing any explicit policy. Instead, the policy is implicit and can be derived directly from the value function by selecting actions that maximize its value. The algorithm typically uses an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
+In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take. There are some popular algorithms in the family of value-based RL algorithms, such as Q-learning, SARSA, and Deep Q-Networks (DQN).
+1. Q-learning is a famous algorithm in the field of value-based RL algorithm, which was developed by [Watkins & Dayan (1992)](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf). The goal of Q-learning is to learn an optimal value function without explicitly storing a policy. Instead, the policy is derived implicitly by selecting actions that maximize the value function. This is achieved by creating a map of state-action pairs and using a quality function (Q-function) to estimate the value of each action in achieving future rewards. The Q-function is updated iteratively using the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations), which calculates the expected value of taking an action in a given state and following the optimal policy thereafter. Since the updated policy of Q-learning is different from the action policy, it is considered an off-policy algorithm.
 2. Deep Q-Networks
 
 ### Policy-based
