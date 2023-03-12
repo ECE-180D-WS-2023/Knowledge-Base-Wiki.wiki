@@ -1,5 +1,5 @@
 # **Introduction**
-Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo beat the human player Lee Sedol who is one of the strongest players in the history of Go.
+Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo beat the human player Lee Sedol, one of the strongest players in the history of Go.
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image1.jpg" height="50%" width="50%" />
     <div class="caption">Fig.1  Documentary from Netflix for AlphaGo vs. Lee Sedol</div>
@@ -9,7 +9,7 @@ Not only Game AI, but also RL is widely applied in autonomous driving (Shalev-Sh
 
 
 # **What is reinforcement learning?**
-Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error. The state refers to the environment of the system, which the agent uses to make decisions and take action. By the Markov property, each state is independent of the other states, then we basically set the environment in form of a Markov decision process(MDP), so we can frame all RL tasks as MDPs. There are main components in reinforcement learning from the picture below:
+Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error. The state refers to the environment of the system, which the agent uses to make decisions and take action. By the Markov property, each state is independent of the other states, then we basically set the environment in the form of a Markov decision process(MDP), so we can frame all RL tasks as MDPs. There are main components in reinforcement learning from the picture below:
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.png" height="50%" width="50%" />
     <div class="caption">Fig.2   The agent–environment interaction in a Markov decision process</div>
@@ -27,17 +27,20 @@ With all the components in the RL, that is time to combine them together to solv
 
 
 
-
 # **Why develop and research reinforcement learning algorithms?**
+Through the RL topic, scientists and engineers develop algorithms to solve hard problems for humans. Here's an overview of some algorithms in modern RL which can be broadly categorized into model-free and model-based approaches.
+
 ## Model-free:
+Within the model-free approach, there are also value-based and policy-based methods. 
 
-### Policy-based (On Policy)
-1. policy gradient
-2. PPO
-
-### Value-based (Off Policy)
+### Value-based
+Value-based RL aims to learn an optimal value function that represents the expected future reward under a particular policy. The optimal policy can then be derived from this value function by selecting actions that maximize the value function. Typically they use an objective function based on the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations)
 1. Q-learning
 2. Deep Q-Networks
+
+### Policy-based
+1. policy gradient
+2. PPO
 
 ### Interpolating Between Policy Optimization and Q-Learning
 1. SAC
@@ -48,7 +51,7 @@ With all the components in the RL, that is time to combine them together to solv
 # **How deal with challenges in Deep Reinforcement Learning?**
 There are some problems and challenges with core algorithms in reinforcement learning that require our care and research.
 ## Does the RL algorithm converge?
-On the engineering side, Stability is the ability of the algorithm to converge to the optimal policy. The convergence progress is affected by hyperparameters. Consequently, tuning hyperparameters is the key point. However, it is very hard to devise stable RL algorithms since we cannot run hyperparameter sweeps in the real world. For example,  in certain settings for healthcare, tuning in an online RL setting could lead to safety concerns, as the agent's behavior may not be predictable. People could do more research here and develop more stable algorithms that are less sensitive to hyperparameters, which essentially makes RL a viable tool for real-world problems.
+On the engineering side, Stability is the ability of the algorithm to converge to the optimal policy. The convergence progress is affected by hyperparameters. Consequently, tuning hyperparameters is the key point. However, it is very hard to devise stable RL algorithms since we cannot run hyperparameter sweeps in the real world. For example,  in certain settings for healthcare, tuning in an online RL setting could lead to safety concerns, as the agent's behavior may not be predictable. People could do more research here and develop more stable algorithms that are less sensitive to hyperparameters, making RL a viable tool for real-world problems.
 ## How long does the RL algorithm take to converge?
 Simply, it depends on the sample complexity. The efficiency of RL algorithms is a big challenge. For example, if the RL algorithm is controlling a self-driving car system that could cause harm if not operated correctly, its failure to converge can pose a safety risk. The system may make decisions that endanger people or property. People need to design faster algorithms and develop better-modeled based RL algorithms in the future.
 ## After the RL algorithm converges, does it generalize?
