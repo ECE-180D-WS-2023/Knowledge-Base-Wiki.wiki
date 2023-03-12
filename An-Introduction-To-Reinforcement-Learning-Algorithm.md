@@ -40,7 +40,7 @@ However, one of the disadvantages of Q-learning is that the learning process can
 2. Deep Q-Networks use neural networks to approximate the action-value function and address the scalability issue when the size of the action-value function is infeasible to compute. There are two innovative mechanisms of DQN: **Experience Replay** and **Periodically Updated Target**. On the one hand, the Experience Replay aims to store all the episode steps in one replay memory. During Q-learning updates, samples are drawn at random from the replay memory and thus one sample could be used multiple times, this method improves sample complexity and removes correlations in the observation sequences. On the other hand, Periodically Updated Target aims that the Q-Network is optimized towards target Network that is periodically updated. The Q-Network is cloned and kept frozen optimization target network for every k step (k is a hyperparameter for the frequency of updating the target network ). This modification makes the learning process more stable as it overcomes short-term oscillations[(Mnih et al. 2015)](https://www.cs.toronto.edu/~vmnih/docs/dqn.pdf).
 
 ### Policy-based
-Unlike value-based methods, Policy-based RL algorithms aim to learn an optimal policy directly by maximizing the expected cumulative reward without computing the value function.
+Unlike value-based methods, Policy-based RL algorithms aim to learn an optimal policy directly by maximizing the expected cumulative reward without computing the value function. There are a couple of policy optimization methods like policy gradient, Asynchronous Advantage Actor-Critic(A2C/A3C), and Proximal Policy Optimization(PPO).
 1. policy gradient
 2. PPO
 
