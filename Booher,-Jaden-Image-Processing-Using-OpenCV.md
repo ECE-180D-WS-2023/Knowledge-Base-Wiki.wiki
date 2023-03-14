@@ -80,6 +80,10 @@ Here, you can see how the image on the right is blurred but is still recognizabl
 
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_5.PNG" width="600"> 
 
+Here is the smoothing done again, but with a 7x7 filter. Notice how it is more blurred than the 5x5:
+
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_8.PNG" width="600"> 
+
 ### Tutorial 4: Interactive Foreground Extraction
 
 Have you ever wanted to remove the background of the image but don’t know how to use photoshop? Using interactive foreground extraction will remove the focus of an image using the GrabCut algorithm. This algorithm draws a rectangle around the foreground region, then iterating and segmenting the image until the final, focused image is presented. One of the fascinating aspects of this algorithm is that it can be fine tuned using a “mask,” which allows the user to directly specify the foreground and background. Additionally, this algorithm leverages “strokes,” which allows the user to tell the algorithm if it correctly identified the foreground and background after each iteration, to further finetune the results. 
