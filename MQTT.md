@@ -1,14 +1,17 @@
-- Christian Ko
+Christian Ko
 
 ## What is MQTT?
 
-Message Queueing Telemetry Transport (MQTT) is a lightweight publish-subscribe protocol used for connecting devices over limited bandwidth or unreliable networks. Because it is lightweight, open, and simple, it is often used for M2M (machine-to-machine) and IoT (Internet of Things) communication. MQTT runs on TCP/IP protocol.
+
+Message Queueing Telemetry Transport (MQTT) is a lightweight protocol used for connecting devices over limited bandwidth or unreliable networks. Because it is lightweight, open, and simple, it is often used for M2M (machine-to-machine) and IoT (Internet of Things) communication. MQTT runs on TCP/IP protocol, which is a communications standard protocol that enables programs and devices to exchange data as packets over a network, like the internet.
 
 Andy Stanford-Clark and Arlen Nipper created MQTT in 1999, which was originally intended to control oil pipelines remotely via satellite. It was designed for minimal battery loss and bandwidth. MQTT was later standardized under OASIS, an organization that focuses on adoption of open standards. 
 
+I will give a game-based example on MQTT implementation later on in this tutorial.
+
 ## How does it work?
 
-The MQTT architecture runs on a publish and subscribe (pub/sub) system. Unlike the traditional model in which a client directly communicates with a server, the pub/sub model separates the client that sends a message (the publisher) from other clients that receives the message (the subscriber). Instead, clients connect to a server, the broker, that handles receiving and sending communications to clients. Publishers and subscribers are clients. A client is any device that can use MQTT over TCP/IP, like a microcontroller or a computer. 
+The MQTT architecture runs on a publish and subscribe (pub/sub) system. Unlike the traditional model in which a client directly communicates with a server, the pub/sub model separates the client that sends a message (the publisher) from other clients that receives the message (the subscriber). Instead, clients connect to a server, the broker, that handles receiving and sending communications. Publishers and subscribers are clients, which is any device that can use MQTT over TCP/IP, like a microcontroller or a computer. 
 
 Once connected to a broker, clients can publish messages. These messages have a payload, which is the data to transmit, and a topic that interested clients can subscribe to. Topics are strings that are hierarchically structured with the slash (/) character as delimiters, similar to folder structures in a computer file system. For example, “UCLA/HSSEAS/ECE/113” or “United States/California/Westwood”. Once a message is published and read, the broker processes it according to the Quality of Service (QoS) level indicated. 
 
@@ -30,17 +33,19 @@ The general flow for creating an MQTT client and using it is as follows:
 5. Publish as needed
 6. Disconnect from the broker at session end
 
+This tutorial will use the Eclipse Paho MQTT Python client library.
+
 A client instance can be constructed using the `Client()` function. If needed, you can set a last will message, which will be sent to the broker if the connection between the client and the broker is ever lost without calling the `disconnect()` function.
 
-`connect()` or `connectasync()` connects the client to the broker. `connectasync()` is used to delay the connection until `loop_start()` is called. The relevant argument these functions take is the hostname or IP address of the broker. Use `disconnect()` to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
+Functions `connect()` or `connectasync()` connect the client to the broker. `connectasync()` is used to delay the connection until `loop_start()` is called. The relevant argument these functions take is the hostname or IP address of the broker. Use `disconnect()` to end the connection to the broker cleanly, although any queued messages will not be sent if the connection ends. 
 
-`loop_start()` and `loop_stop()` are used to process all incoming and outgoing network data.
+Functions `loop_start()` and `loop_stop()` are used to process all incoming and outgoing network data.
 
 Of course, in order to publish and subscribe, you would use `publish(topic, payload, qos)` and `subscribe(topic, qos)`.
 
-topic is the topic to publish or subscribe to.
+The *topic* parameter is the topic to publish or subscribe to.
 
-payload is the message to be sent. It should be a string, but if an int or float is passed here, it will be converted to a string automatically. QoS is 0, 1, or 2, with 0 being the default value.
+The *payload* parameter is the message to be sent. It should be a string, but if an int or float is passed here, it will be converted to a string automatically. QoS is 0, 1, or 2, with 0 being the default value.
 
 QoS Levels:
 
@@ -50,15 +55,18 @@ QoS Levels:
 
 2 - The message will be sent exactly once.
 
-For most purposes in this class, a QoS level of 1, with code to handle duplicate messages is sufficient, as QoS 0 can mean lost messages, while QoS 2 takes too long.
+For most purposes in this class, a QoS (Quality of Service) level of 1, with code to handle duplicate messages is sufficient, as QoS level 0 can mean lost messages, while QoS level 2 takes too much time.
 
 
-For this class, most game state machines can be represented as follows:
+For games communications, most game state machines can be represented as follows:
 
 ![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/flow.png)
         Figure 2. MQTT Game Flow
 
-Example pseudocode:
+<span style="color:blue">Walk through this figure in detail in words. You could have a whole section on a high-level game implementation.</span>
+
+Example in python3:
+
 ```
 import paho.mqtt.client as mqtt
 
@@ -130,6 +138,4 @@ https://www.integrasources.com/blog/mqtt-protocol-iot-devices/ (Figure 1)
 
 ***
 
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Screen%20Shot%202023-02-09%20at%2011.44.10%20PM.png)
-
-Word Count (02-09)
+Word Count: 
