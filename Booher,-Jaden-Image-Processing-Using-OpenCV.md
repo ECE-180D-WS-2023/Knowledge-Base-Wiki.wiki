@@ -116,3 +116,10 @@ Though there are a couple of issues with her hair, changing the mask will make t
 
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_7.PNG" width="600">
 
+### Conclusion
+In conclusion, image processing is a powerful tool that allows us to manipulate and analyze digital images. In this tutorial, we explored various techniques that can be used to enhance images, including changing color spaces, analyzing histograms of color channels, image smoothing, and interactive foreground extraction.
+By changing color spaces, we can transform images into different representations, such as grayscale or HSV, which can help us identify features and patterns in the image. Analyzing the histograms of color channels can help us understand the distribution of colors in an image and adjust the contrast and brightness to enhance the image. Image smoothing techniques, such as Gaussian blur and median filtering, can be used to remove noise and improve image quality. Interactive foreground extraction allows us to isolate specific objects or regions in an image and extract them for further analysis.
+These techniques are just a small sample of the many tools available in image processing, and with further exploration, one can create stunning and informative images that can be used in a wide range of applications.
+
+WC: 1151
+
