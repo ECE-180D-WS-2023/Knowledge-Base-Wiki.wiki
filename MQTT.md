@@ -17,8 +17,10 @@ Once connected to a broker, clients can publish messages. These messages have a 
 
 In order to receive messages, clients can subscribe to various topics, and once subscribed, can start receiving messages directed to those topics. 
 
-![Figure 1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/mqtt.png)
-        Figure 1. Example of an MQTT system
+| ![Figure 1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/mqtt.png) |
+|:--:| 
+| Figure 1. Example of an MQTT system |
+        
 
 As Figure 1 shows, the smoke alarm is one client that publishes to the “SMOKE SENSOR” topic, which phone 1 and 2 are subscribed to, and the sprinklers are another client that subscribes to the “SPRINKLER SYSTEM” topic, which phone 2 publishes to.
 
@@ -60,8 +62,9 @@ For most purposes in this class, a QoS (Quality of Service) level of 1, with cod
 
 For games communications, most game state machines can be represented as follows:
 
-![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/flow.png)
-        Figure 2. MQTT Game Flow
+| ![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/flow.png) |
+|:--:| 
+| Figure 2. MQTT Game Flow |
 
 <span style="color:blue">Walk through this figure in detail in words. You could have a whole section on a high-level game implementation.</span>
 
