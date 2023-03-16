@@ -5,9 +5,8 @@
 # Contents
 1. Introduction
 2. Foundations of Security
-3. Sensor Attack Examples
-4. Defense Strategies & Solutions
-5. Conclusion: Designing with Security in Mind
+3. Sensor Attacks & Solutions
+4. Conclusion: Designing with Security in Mind
 
 # Introduction
 Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and many other sensors monitoring the status of different functionalities under the hood. **The functionality of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand.** This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
@@ -48,6 +47,11 @@ This can be utilized by adversaries to:
 It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
 Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies. They found success in activation and recognition across a multitude of devices and voice recognition systems
 
+### DolphinAttack Solutions (Source 2)
+
+* Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
+* Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
+
 ## Medical Pump Attack (Source 3)
 
 ![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
@@ -59,6 +63,11 @@ Attackers can force this system to go into an inoperable saturation region by ut
 
 Having the device in saturation allows the attacker to manipulate the amount of medicine given to the patient by under or over dosing because in this mode, the sensor ignores legitimate inputs.
 
+### Medical Pump Attack Solutions (Source 3)
+
+* Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
+* Hardware Solution: Detect oversaturation devices
+
 ## Car PKES Attack (Source 4)
 
 ![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car.png)
@@ -69,20 +78,7 @@ An additional sensor attack involves the car industry and the commonly used tech
 
 PKES systems work via LF RFID tags which utilize short range communication. This means that the key needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car. Researchers found this system is vulnerable to relay attacks, which are commonly implemented against communication systems. Essentially, the attacker can place a long range UHF (ultra high frequency) transceiver device in close proximity to the car, which then relays protocol messages between the key and car without the key being in close distance range. This enables attackers to unlock and start the car with the owner far enough away to not be aware. 
 
-# Defense Strategies & Solutions
-This section outlines some of the potential solutions proposed for these attacks
-
-## DolphinAttack (Source 2)
-
-* Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
-* Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
-
-## Medical Pump Attack (Source 3)
-
-* Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
-* Hardware Solution: Detect oversaturation devices
-
-## Car PKES Attack (Source 4)
+### Car PKES Attack Solutions (Source 4)
 
 * Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
 * Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges
