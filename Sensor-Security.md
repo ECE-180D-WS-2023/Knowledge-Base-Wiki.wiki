@@ -85,8 +85,6 @@ PKES systems work via LF RFID tags which utilize short range communication. This
 
 # Conclusion: Designing with Security in Mind
 
-![aa_brain](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_brain.png)
-
 By examining these case studies, it is clear that sensor security is an important factor to keep in mind when engineering devices. 
 
 Common solutions include (Source 6):
