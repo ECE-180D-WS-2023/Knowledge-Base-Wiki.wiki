@@ -28,7 +28,7 @@ In a perfect world, we would be able to use our devices with the following guara
 * **Integrity:** Device services and information are consistent across user accesses
 * **Availability:** The user is always able to use device services and their access is not blocked
 
-Unfortunately, we do not live in a perfect world. Not only are there device and network faults, there is also the presence of adversaries who intentionally diminish these principles through attacks (Source 5). Whether they are after sensitive information, denial of service, or interference with a device, adversaries are constantly at odds with users and ultimately the engineers responsible for implementing secure systems (Source 5). There are countless ways that a device can be attacked with new ones popping up every day as technology advances. **Defending against security threats can often be overlooked because it comes with tradeoffs in cost, performance, and latency.** In this article we will be focusing specifically on a few examples of sensor security attacks, but keep in mind that this topic is far reaching and touches every area in computing (Source 5).
+Unfortunately, we do not live in a perfect world. Not only are there device and network faults, there is also the presence of adversaries who intentionally diminish these principles through attacks (Source 5). Whether they are after sensitive information, denial of service, or interference with a device, adversaries are constantly at odds with users and ultimately the engineers responsible for implementing secure systems (Source 5). There are countless ways that a device can be attacked with new ones popping up every day as technology advances. **Defending against security threats can often be overlooked because it comes with tradeoffs in cost, performance, and latency.** In this article we will focus on a few examples of sensor security attacks, but this topic is far reaching and touches every area in computing (Source 5).
 
 # Sensor Attack Examples
 
@@ -52,7 +52,7 @@ Researchers utilized text-to-speech applications to concatenate valid wake comma
 
 ![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
 
-Another example of a sensor attack was done on a medical infusion pump that utilizes IR sensors to verify the dosage transmitted to the patient. The drop sensor works by measuring the amount of time that the IR receiver cannot detect the IR emitter as a drop of medicine passes between them, and equates this information to the proper dose. 
+Medical infusion pumps that utilize IR sensors to verify the dosage transmitted to the patient. The drop sensor works by measuring the amount of time that the IR receiver cannot detect the IR emitter as a drop of medicine passes between them, and equates this information to the proper dose. 
 Attackers can force this system to go into an inoperable saturation region by utilizing an additional emitter shining at a different angle than the original. This makes it so that the receiver will not properly detect the drops, as seen in the figure below.
 
 ![aa_irsensor](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_irsensor.png)
