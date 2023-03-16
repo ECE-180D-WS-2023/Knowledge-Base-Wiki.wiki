@@ -25,3 +25,21 @@ Fan-Out Wafer Level Packaging (FOWLP) is one of the Wafer-Level Packaging types.
 <Conclusion>
 In conclusion, the semiconductor industry plays a crucial role in supporting advancements in technology such as AI, autonomous cars, and communication technologies. The importance of packaging in this industry has increased as the need for more components and functionality in smaller spaces has grown. Companies such as TSMC have made great strides in this field by incorporating FOWLP technologies into their products. With the advantages of improved signal integrity, the ability to perform reliability and testing processes at the wafer level, and reduced energy waste and costs, it is clear that packaging will continue to play a critical role in the semiconductor industry for years to come.
 
+
+<Works Cited>
+
+Timings, Jessica. “6 crucial steps in semiconductor manufacturing.” ASML, 6 Oct. 2000,
+https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
+
+Semiconductor Packaging Explained | ‘All about Semiconductors’ by Samsung Electronics. uploaded by Samsung Semiconductor, Nov 15, 2022
+https://www.youtube.com/watch?v=7gg2eVVayA4
+
+“What is a System on Chip (SoC) ?” anysilicon, 
+https://anysilicon.com/what-is-a-system-on-chip-soc/#:~:text=One%20of%20the%20main%20motivators,space%20occupied%20by%20large%20systems. Accessed 9 Feb. 2023
+
+Lim, Sung Kyu . “Physical Design for 3D Systems on Package” ResearchGate, June. 2005
+https://www.researchgate.net/publication/264591143_Physical_Design_for_3D_System_on_Package
+
+“Benefits of Wafer-Level Packaging for Board Designers” Cadence System Analysis,
+https://resources.system-analysis.cadence.com/blog/msa2020-benefits-of-wafer-level-packaging-for-board-designers. Accessed 10 Feb. 2023
+
