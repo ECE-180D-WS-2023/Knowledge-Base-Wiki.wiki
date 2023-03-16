@@ -1,5 +1,5 @@
 
-<Introduction>
+# <Introduction>
 Over the past several decades, engineers have been at the forefront of innovation, working to bring forth cutting-edge technologies such as AI, autonomous vehicles, and smartphones. These advanced products are heavily reliant on semiconductors, which play a critical role in powering the complex computations required for their operation. Without high-quality chips, these systems would not function optimally and fail to deliver their intended results.  In other words, the semiconductor industry is the fundamental industry that can help engineers accomplish their goals. Then, how is the semiconductor made and what is the packaging? Samsung and ASML, semiconductor manufacturing companies, introduced the eight main steps of making semiconductors from the sand.
 
 <img width="555" alt="Screen Shot 2023-03-15 at 11 31 26 PM" src="https://user-images.githubusercontent.com/76974257/225533818-26dc96ae-372f-41a0-8275-8e6f72a71cb6.png">
@@ -7,6 +7,7 @@ Over the past several decades, engineers have been at the forefront of innovatio
 <Fig 1. Semiconductor Manufacturing Process>
 The first step in the semiconductor manufacturing process is the extraction of the ingot, a large circular pillar made of silicon which is the main ingredient of semiconductors due to its electrical properties. The ingot is then sliced into wafers, which will be given a protective layer of SiO2. Next, tiny circuits are drawn on the wafers at a scale of nanometers and the material is ionized to enhance its electrical properties. These wafers are then cut into even smaller chips. The final step in the process is packaging, which serves to protect the chip from external damage, check its electrical performance, and meet dimensional requirements (Timings, 2021).
 
+# 
 Why packaging has become so important nowadays?
 Packaging has become increasingly important in recent times due to advancements in technology. With the development of complex computations and larger batteries, there is a growing need for more components in products. For example, companies have started to explore innovative methods of chip stacking and arrangement, in order to save space and reduce energy waste. In the 1970s, the traditional single-die packaging method, which consisted of a single die in a package, was widely used. However, as society demanded more functionality in smaller spaces, engineers developed the System on Chip (SoC) technology. This innovative solution embeds the entire system on a single chip and has become a widely adopted method in the industry, such as Qualcomm Snapdragon. SoC not only reduces the space required for the system but also reduces energy waste and costs.
 
@@ -22,11 +23,12 @@ With numerous companies competing to develop cutting-edge packaging technologies
 <Fig 3. Comparison of traditional packaging and Wafer-Level Packaging>
 Fan-Out Wafer Level Packaging (FOWLP) is one of the Wafer-Level Packaging types. 	
 
-<Conclusion>
+# <Conclusion>
 In conclusion, the semiconductor industry plays a crucial role in supporting advancements in technology such as AI, autonomous cars, and communication technologies. The importance of packaging in this industry has increased as the need for more components and functionality in smaller spaces has grown. Companies such as TSMC have made great strides in this field by incorporating FOWLP technologies into their products. With the advantages of improved signal integrity, the ability to perform reliability and testing processes at the wafer level, and reduced energy waste and costs, it is clear that packaging will continue to play a critical role in the semiconductor industry for years to come.
 
 
-<Works Cited>
+
+# <Works Cited>
 
 Timings, Jessica. “6 crucial steps in semiconductor manufacturing.” ASML, 6 Oct. 2000,
 https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps
