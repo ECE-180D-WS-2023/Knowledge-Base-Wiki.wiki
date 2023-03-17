@@ -37,51 +37,48 @@ Because sensors can be affected by external stimuli, an attacker does not necess
 
 ![aa_dolphin](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_dolphin.png)
 
-DolphinAttack is an attack on voice controlled systems such as Siri and Alexa by modulating commands to inaudible frequencies so that a victim’s device may be activated without their knowledge. 
+DolphinAttack is an attack on voice controlled systems (e.g. Siri and Alexa) performed by modulating commands to inaudible frequencies so that a victim’s device may be activated without their knowledge. 
 This can be utilized by adversaries to:
 * Turn a phone on airplane mode (Denial of Service)
 * Visit nefarious websites
 * Spy via the victim’s camera or microphone
 * Send false information from a text or call
 
-It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in these devices) to take in input beyond the typical frequency range and be registered as a valid command. 
+It works by exploiting the nonlinear properties of the amplifiers in MEMs microphones (utilized in voice control systems) to take in input beyond the typical frequency range and be filtered as a valid command. 
 Researchers utilized text-to-speech applications to concatenate valid wake commands like “Hey siri”, as  well as instructional commands. These commands were then transmitted with ultrasonic carriers to achieve inaudible frequencies. They found success in activation and recognition across a multitude of devices and voice recognition systems
 
 ### DolphinAttack Solutions (Source 2)
 
-* Hardware Solution: enhance microphones to suppress signals in the inaudible frequency range
-* Software solution: Use machine learning classifiers to detect DolphinAttack patterns (such as an unnatural voice command that is produced utilizing text to speech) that can raise alarm of nefarious activity.
+Defenses against DolphinAttack have been developed in both hardware and software. One solution is to enhance the microphones themselves to suppress signals in the inaudible frequency range. This enhancement in materials has a cost tradeoff. On the other hand, machine learning classifiers can be used to detect adversarial patterns (such as the synthetic voice qualities associated with text-to-speech applications). Detection can catalyze an alert to the use of suspicious activity but it is computationally costly.
 
 ## Medical Pump Attack (Source 3)
 
 ![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
 
-Medical infusion pumps that utilize IR sensors to verify the dosage transmitted to the patient. The drop sensor works by measuring the amount of time that the IR receiver cannot detect the IR emitter as a drop of medicine passes between them, and equates this information to the proper dose. 
-Attackers can force this system to go into an inoperable saturation region by utilizing an additional emitter shining at a different angle than the original. This makes it so that the receiver will not properly detect the drops, as seen in the figure below.
+Medical infusion pumps that utilize IR sensors to verify the dosage transmitted to the patient. The dropper works by measuring the amount of time that the IR receiver cannot detect the IR emitter as medicine passes between them, and it translates this information to get the proper dosage. 
+Attackers can force the system to go into an inoperable saturation region by utilizing an additional emitter shining at the receiver from a different angle than the original. The receiver does not properly detect the drops due to this extra stimulus, as seen in the figure below.
 
 ![aa_irsensor](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_irsensor.png)
 
-Having the device in saturation allows the attacker to manipulate the amount of medicine given to the patient by under or over dosing because in this mode, the sensor ignores legitimate inputs.
+Forcing the device into saturation allows the attacker to manipulate the amount of medicine given to the patient (under or over-dosing) because the sensor ignores legitimate inputs.
 
 ### Medical Pump Attack Solutions (Source 3)
 
-* Altered Design Solution: Shield the IR emitter and receiver so that no external stimuli may be detected by the sensor
-* Hardware Solution: Detect oversaturation devices
+The physical design of the device can be altered to include shielding around the original IR emitter and receiver so that no additional stimuli may be detected by the sensor. An alternative solution would be to detect saturation either through hardware or software processing and send a notification to the user.
 
 ## Car PKES Attack (Source 4)
 
 ![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car.png)
 
-An additional sensor attack involves the car industry and the commonly used technology “Passive Keyless Entry & Start” (PKES). This technology allows drivers to unlock and start their vehicles by just having a key fob in the vicinity of the car that they don’t need to take out of their pocket or wherever they store it. 
+Many cars today utilize “Passive Keyless Entry & Start” (PKES). This technology allows drivers to unlock and start their vehicles just by having a key fob in the vicinity of the car. This way they do not need to get to their key if their hands are full. 
 
 ![aa_car2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car2.png)
 
-PKES systems work via LF RFID tags which utilize short range communication. This means that the key needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car. Researchers found this system is vulnerable to relay attacks, which are commonly implemented against communication systems. Essentially, the attacker can place a long range UHF (ultra high frequency) transceiver device in close proximity to the car, which then relays protocol messages between the key and car without the key being in close distance range. This enables attackers to unlock and start the car with the owner far enough away to not be aware. 
+PKES systems work via low frequency radio identification (LF RFID) tags which utilize short range communication. Naturally, the key fob needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car. Researchers found that the system is vulnerable to relay attacks, which are commonly implemented against other communication systems. Essentially, the attacker can place a long range ultra high frequency (UHF) transceiver in close proximity to the car, which then relays protocol messages between the key and car beyond the bounds of the intended distance range for communication. This enables attackers to unlock and start the car when the owner is far away and unaware. 
 
 ### Car PKES Attack Solutions (Source 4)
 
-* Hardware Solution: Add a switch for users to turn PKES on and off on their key fobs
-* Additional Hardware Solution: Shield the key with a faraday cage that prevents communication out of the range of PKES LD RFID distance ranges
+Two hardware solutions have been proposed for this attack. The first is to add a switch for user to turn PKES on and off on their key fobs. This can however defeat the purpose of the functionality in the case that the user's hands are full. An alternative solution is to shield the key with a faraday cage that prevents communication out of the distance range of LF RFID. This solution is more robust but can be more costly in materials.
 
 # Conclusion: Designing with Security in Mind
 
