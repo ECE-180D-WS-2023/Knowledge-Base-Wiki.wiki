@@ -55,7 +55,7 @@ Model-based algorithms learn a model of the environment and use it to make decis
 
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ALex_image4.png" height="50%" width="50%" />
-    <div class="caption">Fig.4 A non-exhaustive taxonomy of RL algorithms that mentioned in this article</div>
+    <div class="caption">Fig.4 A non-exhaustive taxonomy of RL algorithms that mentioned above</div>
 
 <div>
 
