@@ -95,7 +95,7 @@ In the past, security has been overlooked when priorities are focused on perform
 # Sources
 Apple Watch Sensors: 
 
-1. https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos 
+1. Apple, “Your Apple Watch,” Apple Support. [Online]. Available: https://support.apple.com/guide/watch/your-apple-watch-apd2054d0d5b/watchos. [Accessed: 18-Mar-2023]. 
 
 Research Papers:
 
