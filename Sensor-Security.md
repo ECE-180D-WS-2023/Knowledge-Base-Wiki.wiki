@@ -9,7 +9,7 @@
 4. Conclusion: Designing with Security in Mind
 
 # Introduction
-Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and many other sensors monitoring the status of different functionalities under the hood. **The functionality of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand.** This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
+Sensors are all around us in the modern world. Just think about it, the device you are reading this on right now likely has a camera, a microphone, and many other sensors monitoring the status of different functionalities under the hood. **The purpose of a sensor in an electronic system is to take an environmental analog stimulus and convert it into something we can digitally understand.** This allows for external signals to be sampled in order for data to be stored, converted, or otherwise processed. This data is then used for various tasks such as transmitting vocal audio across a network.
 
 ![aa_sensor_diag](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_sensor_diag.png)
 
@@ -27,11 +27,11 @@ In a perfect world, we would be able to use our devices with the following guara
 * **Integrity:** Device services and information are consistent across user accesses
 * **Availability:** The user is always able to use device services and their access is not blocked
 
-Unfortunately, we do not live in a perfect world. Not only are there device and network faults, there is also the presence of adversaries who intentionally diminish these principles through attacks [5]. Whether they are after sensitive information, denial of service, or interference with a device, adversaries are constantly at odds with users and ultimately the engineers responsible for implementing secure systems (Source 5). There are countless ways that a device can be attacked with new ones popping up every day as technology advances. **Defending against security threats can often be overlooked because it comes with tradeoffs in cost, performance, and latency.** In this article we will focus on a few examples of sensor security attacks, but this topic is far reaching and touches every area in computing [5].
+Unfortunately, we do not live in a perfect world. Not only are there device and network faults, there is also the presence of adversaries who intentionally diminish these principles through attacks [5]. Whether they are after sensitive information, denial of service, or interference with a device, adversaries are constantly at odds with users and ultimately the engineers responsible for implementing secure systems [5]. There are countless ways that a device can be attacked with new ones popping up every day as technology advances. **Defending against security threats can often be overlooked because it comes with tradeoffs in cost, performance, and latency.** In this article we will focus on a few examples of sensor security attacks, but this topic is far reaching and touches every area in computing [5].
 
 # Sensor Attack Examples
 
-Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. **Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values (Source 6).**
+Because sensors can be affected by external stimuli, an attacker does not necessarily need to touch or be in close proximity to the device they are targeting. **Common attack strategies include fabricating stimuli that cause sensors to read incorrect or out of bound values [6].**
 
 ## DolphinAttack: A Voice Control System Attack 
 
@@ -55,7 +55,7 @@ Defenses against DolphinAttack have been developed in both hardware and software
 
 ![aa_ir](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_ir.png)
 
-Medical infusion pumps that utilize IR sensors to verify the dosage transmitted to the patient [3]. The dropper works by measuring the amount of time that the IR receiver cannot detect the IR emitter as medicine passes between them, and it translates this information to get the proper dosage [3]. 
+Medical infusion pumps utilize IR sensors to verify the dosage transmitted to the patient [3]. The dropper works by measuring the amount of time that the IR receiver cannot detect the IR emitter as medicine passes between them, and it translates this information to get the proper dosage [3]. 
 Attackers can force the system to go into an inoperable saturation region by utilizing an additional emitter shining at the receiver from a different angle than the original [3]. The receiver does not properly detect the drops due to this extra stimulus, as seen in the figure below [3].
 
 ![aa_irsensor](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_irsensor.png)
@@ -75,8 +75,9 @@ Many cars today utilize “Passive Keyless Entry & Start” (PKES) [4]. This tec
 PKES systems work via low frequency radio identification (LF RFID) tags which utilize short range communication [4]. Naturally, the key fob needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car [4]. Researchers found that the system is vulnerable to relay attacks, which are commonly implemented against other communication systems as shown in the figure below [7].
 
 ![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/96391493374de36b864a4a79ca5f52bcb5eef584/Images/relay.jpg)
+[7]
 
-Essentially, the attacker can place a long range ultra high frequency (UHF) transceiver in close proximity to the car, which then relays protocol messages between the key and car beyond the bounds of the intended distance range for communication [4]. This enables attackers to unlock and start the car when the owner is far away and unaware. 
+Essentially, the attacker can place a long range ultra high frequency (UHF) transceiver in close proximity to the car, which then relays protocol messages between the key and car beyond the bounds of the intended distance for communication [4]. This enables attackers to unlock and start the car when the owner is far away and unaware. 
 
 ### Car PKES Attack Solutions
 
@@ -92,7 +93,7 @@ Common solutions include [6]:
 * Randomization: if components behave somewhat randomly, attackers cannot exploit their behavior
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
 
-In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Keeping these solutions in mind and incorporating them at the initial stages of design can help to build a stronger foundation of security at the ground level. This has potential to make all the difference in improving trends and safety for all users. 
+In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Incorporating security features in early design stages can help to build a stronger foundation at the ground level. This has potential to make all the difference in improving security trends and safety for all users. 
 
 # Sources
 **Apple Watch Sensors:**
