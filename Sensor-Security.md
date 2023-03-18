@@ -35,7 +35,7 @@ Because sensors can be affected by external stimuli, an attacker does not necess
 
 ## DolphinAttack: A Voice Control System Attack 
 
-![aa_dolphin](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_dolphin.png)
+![aa_dolphin](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/216dfe45ad8f970d385f1e00befe3ddc1fba3e4c/Images/updated_dolphin_attack.jpg)
 
 DolphinAttack is an attack on voice controlled systems (e.g. Siri and Alexa) performed by modulating commands to inaudible frequencies so that a victim’s device may be activated without their knowledge [2]. 
 This can be utilized by adversaries to [2]:
@@ -68,13 +68,15 @@ The physical design of the device can be altered to include shielding around the
 
 ## Car PKES Attack 
 
-![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car.png)
-
 Many cars today utilize “Passive Keyless Entry & Start” (PKES) [4]. This technology allows drivers to unlock and start their vehicles just by having a key fob in the vicinity of the car. This way they do not need to get to their key if their hands are full. 
 
 ![aa_car2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/fae745a429c62428a8f87405e304b1d3fa0eba46/Images/aa_car2.png)
 
-PKES systems work via low frequency radio identification (LF RFID) tags which utilize short range communication [4]. Naturally, the key fob needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car [4]. Researchers found that the system is vulnerable to relay attacks, which are commonly implemented against other communication systems [4]. Essentially, the attacker can place a long range ultra high frequency (UHF) transceiver in close proximity to the car, which then relays protocol messages between the key and car beyond the bounds of the intended distance range for communication [4]. This enables attackers to unlock and start the car when the owner is far away and unaware. 
+PKES systems work via low frequency radio identification (LF RFID) tags which utilize short range communication [4]. Naturally, the key fob needs to be in close proximity to the vehicle for this protocol to register communication. The figure above displays the protocol used to verify the key identity and unlock the car [4]. Researchers found that the system is vulnerable to relay attacks, which are commonly implemented against other communication systems as shown in the figure below [7].
+
+![aa_car](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/96391493374de36b864a4a79ca5f52bcb5eef584/Images/relay.jpg)
+
+Essentially, the attacker can place a long range ultra high frequency (UHF) transceiver in close proximity to the car, which then relays protocol messages between the key and car beyond the bounds of the intended distance range for communication [4]. This enables attackers to unlock and start the car when the owner is far away and unaware. 
 
 ### Car PKES Attack Solutions
 
@@ -105,8 +107,10 @@ In the past, security has been overlooked when priorities are focused on perform
 
 4. A. Francillon, "Relay Attacks on Passive Keyless Entry and Start Systems in Modern Cars", *ETH Zurich*, 2010, Available: https://eprint.iacr.org/2010/332.pdf 
 
-**Security Principles: Secure Computer Systems Course Resources**
+**Security Principles**
 
 5. N. Sehatbakhsh, "Secure Computing Systems: Introduction", *UCLA*, 2023, Available: https://drive.google.com/file/d/1UwTrjnr20MoTDV9UQiDzcskq1AqJxTfJ/view
 
 6. N. Sehatbakhsh, "Secure Computing Systems: CPS & Sensor Security", *UCLA*, 2023, Available: https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
+
+7. Chipkin, "How safe is your car?", *Chipkin*, 2019, Available: https://store.chipkin.com/articles/how-safe-is-your-car-only-7-out-of-237-cars-tested-could-not-be-hacked
