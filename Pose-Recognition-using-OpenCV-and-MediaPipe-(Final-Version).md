@@ -82,7 +82,7 @@ with open('coords.csv', mode='w', newline='') as f:
     csv_writer.writerow(landmarks)
 ```
 
-These block codes create a new CSV file, “coords.csv”, which has 2005 columns:
+These blocks of code create a new CSV file, “coords.csv”, which has 2005 columns:
 
 - 1 column for the Class name
 - 501*4 columns for the 501 landmarks of body (pose) and face:
