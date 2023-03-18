@@ -23,12 +23,12 @@ This tutorial will present how OpenCV and MediaPipe can be used to recognize dif
 # Steps to Follow
 
 1. Setting up OpenCV and MediaPipe
-2. Collecting Data, Training and Evaluating the ML model
+2. Collecting Data, Training, and Evaluating the ML model
 3. Classify the poses
 
 # 1. Setting up OpenCV and MediaPipe
 
-First we will need to install the dependencies:
+First, we will need to install the dependencies:
 
 ```python
 !pip install mediapipe opencv-python pandas scikit-learn
@@ -48,7 +48,7 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic = mp.solutions.holistic
 ```
 
-MediaPipe’s mp_drawing helps draw the landmarks while mp_holistic gives the landmark detections that will be needed to detect the pose.
+MediaPipe’s mp_drawing helps draw the landmarks, while mp_holistic gives the landmark detections that will be needed to detect the pose.
 
 ```python
 import csv
@@ -62,7 +62,7 @@ OS is used to work with files.
 
 Numpy is used to work with arrays, lists, and matrices.
 
-# 2. Collecting Data, Training and Evaluating the ML model
+# 2. Collecting Data, Training, and Evaluating the ML model
 
 ### 1. Collecting Data
 
@@ -82,11 +82,11 @@ with open('coords.csv', mode='w', newline='') as f:
     csv_writer.writerow(landmarks)
 ```
 
-These block codes create a new CSV file “coords.csv” which has 2005 columns:
+These block codes create a new CSV file, “coords.csv”, which has 2005 columns:
 
 - 1 column for the Class name
-- 501*4 columns for the 501 landmark’s of body (pose) and face:
-    - We multiply by 4 for the x, y, z coordinates and visibility (which means if a landmark is present in the frame or not: can take 0 or 1 values).
+- 501*4 columns for the 501 landmarks of body (pose) and face:
+    - We multiply by 4 for the x, y, z coordinates and visibility (which means if a landmark is present in the frame or not: can take 0 or 1 value).
 
 For those who are interested in knowing where those 501 landmarks come from, here is a breakdown:
 
@@ -100,7 +100,7 @@ For those who are interested in knowing where those 501 landmarks come from, her
     ![pose_tracking_full_body_landmarks](https://user-images.githubusercontent.com/74027562/225494330-971c0738-c0a8-419e-827a-a6f20f0f6862.png)
     
 
-“coords.csv” will allow to store all the landmarks collected, and will be used as an input to train the ML model.
+“coords.csv” will allow to store all the landmarks collected and will be used as input to train the ML model.
 
 ### Repeat n times
 
@@ -193,7 +193,7 @@ The final step is to extract those same landmarks, store them all in a continuou
 
 📝 The longer it takes you to close the window, the more data you can collect. It will take longer to train the data, but you will get more accurate results. 15 seconds of capturing will give acceptable results for the sake of this project.
 
-📝 Check Code 1 (Appendix) for full code.
+📝 Check Code 1 (Appendix) for the full code.
 
 ### 2. Training the ML model
 
@@ -210,7 +210,7 @@ X = df.drop('class', axis=1)
 y = df['class']
 ```
 
-Here X represents all the features from “coords.csv” excluding the Class name while y represents the class name.
+Here X represents all the features from “coords.csv” excluding the Class name, while y represents the class name.
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1234)
@@ -226,7 +226,7 @@ from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 ```
 
-These are the classification model dependancies.
+These are the classification model dependencies.
 
 - The make_pipeline function creates a ML pipeline.
 - The StandardScaler class normalizes the data.
@@ -245,7 +245,7 @@ pipelines = {
 }
 ```
 
-Here, we are creating four different pipelines (another way to look at it is we are creating four different machine Learning models).
+Here, we are creating four different pipelines (another way to look at it is we are creating four different Machine Learning models).
 
 ```python
 fit_models = {}
@@ -280,14 +280,14 @@ with open('body_language.pkl', 'wb') as f:
     pickle.dump(fit_models['rf'], f)
 ```
 
-We use the pickle library to save our best model. In my case rf has the highest accuracy score, and I save it here to the file “body_language.pkl”. If your other models have higher accuracy score, then change 'rf' to 'lr', 'rc', or 'gb'.
+We use the pickle library to save our best model. In my case, rf has the highest accuracy score, and I save it here to the file “body_language.pkl”. If your other models have higher accuracy scores, then change 'rf' to 'lr', 'rc', or 'gb'.
 
 ```python
 with open('body_language.pkl', 'rb') as f:
     model = pickle.load(f)
 ```
 
-Although you don’t have to save the model if you are running all the code above in one go, it is good practice to not waste computing power every time training the model if the data hasn’t changed.
+Although you don’t have to save the model if you are running all the code above in one go, it is good practice not to waste computing power every time training the model if the data hasn’t changed.
 
 # 3. Classify the poses
 
@@ -325,7 +325,7 @@ cv2.putText(image, body_language_class, coords,
 image = prob_viz(body_language_prob,["Happy","Sad","Wakanda Forever"],image,colors)
 ```
 
-This section grabs the ears coordinates and scales them to the screen size. We use those coordinates to display what class is detected close to your ear. We then draw a colored rectangle and fill it in with the most probable class.
+This section grabs the left ear coordinates and scales them to the screen size. We use those coordinates to display what class is detected close to your ear. We then draw a colored rectangle and fill it in with the most probable class.
 
 The prob_viz function is described below and represents another fun way to display the classes!
 
@@ -342,7 +342,7 @@ def prob_viz(res, actions, input_frame, colors):
 
 The function outputs all three classes (in my case “Happy”, “Sad”, and “Wakanda Forever”) to the video feed with their respective probabilities in an interactive way (the rectangle widens and shrinks depending on the probability of each class). Feel free to modify the colors :)
 
-📝 Check Code 2 (Appendix) for full code.
+📝 Check Code 2 (Appendix) for the full code.
 
 <ins>This is the final result:</ins>
 
