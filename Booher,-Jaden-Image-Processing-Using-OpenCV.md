@@ -1,16 +1,17 @@
 # Image Processing Tutorial Using OpenCV
 ## Jaden Booher
 ### Introduction
-Machine/deep learning and artificial intelligence have had a massive impact on the development of technology over the last decade. However, with the consistent development of computer vision, the capability for computers to identify and process an image, there is an expansive amount of use cases. From IoT to self-driving, to facial recognition and biometrics, image processing is at the core of these rapidly growing technologies.
+Machine/deep learning and artificial intelligence have had a massive impact on the development of technology over the last decade. However, with the consistent development of computer vision, the capability for computers to identify and process an image, there is an ever-expanding amount of use cases. From IoT to self-driving, to facial recognition and biometrics, image processing is at the core of these rapidly growing technologies. 
 
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_1.PNG" width="600">
+
 
 ### What is image processing? 
-Image processing is “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” (Simplilearn). The purpose is to transform the original image into a new form that can be digested and used by a software. Image processing examples include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the image), recognition, (detecting an object in an image), and retrieval (reverse search a database based on the image). In this tutorial, we will explain some of the basic image processing that can be done using Pythion’s OpenCV library.
+Image processing is “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” (Simplilearn). The purpose is to transform the original image into a new form that can be digested and used by a software. Image processing examples include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the image), recognition, (detecting an object in an image), and retrieval (reverse search a database based on the image). In this tutorial, we will explain some of the basic image processing that can be done using Python’s OpenCV library. 
+
 ## Tutorials:
 ### Tutorial 1: Changing Color Spaces
 
-One of the most basic forms of image processing is changing color spaces. There are approximately 150 different color spaces included in the OpenCV library, but this tutorial will focus on the conversion from BGR, which is like RGB but with an inverse subpixel arrangement, to grayscale, which is essentially black and white. Lots of image processing software and algorithms require greyscale, as this removes some unnecessary complexities for the software. 
+One of the most basic forms of image processing is changing color spaces. There are approximately 150 different color spaces included in the OpenCV library, but this tutorial will focus on the conversion from BGR, which is like RGB but with an inverse subpixel arrangement, to grayscale, also known as black and white. Lots of image processing software and algorithms require greyscale, as this removes unnecessary complexities to allow for more accurate and efficient processing. 
 Let's try the following code:
 
 ```
@@ -28,9 +29,8 @@ As expected, we were able to convert the colored image to greyscale:
 
 ### Tutorial 2: Histogram of Color Channels 
 
-Another useful feature of OpenCV is the color channel histogram function. A histogram of color channel is a way to visualize how the colors in an image are distributed across different intensity levels. It works by creating a graph that shows the frequency of occurrence of different color values in an image.
-To create a histogram of color channels in OpenCV, you first need to split the image into its color channels (red, green, and blue). Then, for each color channel, you count the number of pixels that have a particular color value. This is done by creating a histogram, which is a graph that shows the frequency of occurrence of different color values in an image.
-Color channel Histograms can be used in image processing and computer vision to analyze pixel value distribution, adjust brightness and contrast, segment regions or objects, and recognize objects based on color or texture. They provide valuable insights into the composition of images and can help develop more effective image processing algorithms. Here, we will show how to create a color histogram using OpenCV and the matplotlib library.
+Another useful feature of OpenCV is the color channel histogram function. A histogram of color channels is a way to visualize how the colors in an image are distributed across different intensity levels. It works by creating a graph that shows the frequency of occurrence of different color values in an image.
+Color channel histograms can be used in image processing to analyze pixel value distribution, adjust brightness and contrast, segment regions or objects, and recognize objects based on color or texture. They provide valuable insights into the composition of images and can help develop more effective image processing algorithms. Here, we will show how to create a color histogram using OpenCV and the matplotlib library:
 
 ```
 import cv2
@@ -54,8 +54,8 @@ As you can see below, the color channel histogram uses colored lines to graph th
 
 ### Tutorial 3: Image Smoothing
 
-Image smoothing, also known as image blurring, is a technique used in image processing to reduce noise and sharpness in an image. The purpose of image smoothing is to make an image more visually appealing and easier to analyze by removing unwanted details and emphasizing important features. It is commonly used in computer vision, where it can help improve the accuracy of image recognition algorithms. 
-For example, we will apply 2 different filters to the image of the ducklings below. These filters work by averaging the pixel values in the neighborhood of each pixel, resulting in a smoother image with fewer high-frequency components.  Different-sized kernels will result in different extents of blurring. Here, we will use OpenCV and matplotlib to apply a 5x5 filter, which will select the middle pixel and average it with the pixels all around it in a 5x5 pixel area:
+A third way to use OpenCV for image processing is image smoothing, a.k.a. image blurring, which is a technique used in image processing to reduce noise and sharpness in an image. This noise is removed because it often provides no valuable information and can sometimes lead to image processing and storage issues. Overall, image smoothing’s purpose is to make pictures more visually appealing and easier to analyze by removing unwanted details and emphasizing important features.
+For example, the picture of the ducklings below has an excessive amount of noise due to the complexities of their feathers sticking out. Here, we will apply 2 different filters to the image of the ducklings below. These filters work by averaging the pixel values in the neighborhood of each pixel, resulting in a smoother image with fewer high-frequency components. Different-sized kernels will result in different extents of blurring. Here, we will use OpenCV and matplotlib to apply a 5x5 filter, which will select the middle pixel and average it with the pixels all around it in a 5x5 pixel area:
 
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_4.PNG" width="200"> 
 
@@ -117,9 +117,9 @@ Though there are a couple of issues with her hair, changing the mask will make t
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/JB_7.PNG" width="600">
 
 ### Conclusion
-In conclusion, image processing is a powerful tool that allows us to manipulate and analyze digital images. In this tutorial, we explored various techniques that can be used to enhance images, including changing color spaces, analyzing histograms of color channels, image smoothing, and interactive foreground extraction.
-By changing color spaces, we can transform images into different representations, such as grayscale or HSV, which can help us identify features and patterns in the image. Analyzing the histograms of color channels can help us understand the distribution of colors in an image and adjust the contrast and brightness to enhance the image. Image smoothing techniques, such as Gaussian blur and median filtering, can be used to remove noise and improve image quality. Interactive foreground extraction allows us to isolate specific objects or regions in an image and extract them for further analysis.
-These techniques are just a small sample of the many tools available in image processing, and with further exploration, one can create stunning and informative images that can be used in a wide range of applications.
+In conclusion, image processing is a powerful tool that allows us to manipulate and analyze digital images. In this tutorial, we learned an array of techniques such as changing color spaces, analyzing histograms of color channels, smoothing images, and interactive foreground extraction.
+Changing color spaces allows us to change the color space of an image to remove unnecessary complexities to allow for more accurate and efficient processing. Analyzing the histograms of color channels is important for identifying pixel value distribution, adjusting brightness and contrast, and recognizing images based on their color and texture. Image smoothing or image blurring is essential for removing noise, improving image quality, and lowering the storage size of an image. Finally, interactive foreground extraction provides us the ability to extract specific objects or regions of an image to isolate them for further analysis. 
+These techniques are just a small sample of the many tools available in image processing and under the OpenCV library, and with further exploration, one can create stunning and informative images that can be used in a wide range of applications and IoT.
 
 WC: 1151
 
