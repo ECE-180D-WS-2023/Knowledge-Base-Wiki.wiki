@@ -54,8 +54,8 @@ Unlike value-based methods, Policy-based RL algorithms aim to learn an optimal p
 Model-based algorithms learn a model of the environment and use it to make decisions. The model-based algorithms could use the learned model to simulate potential outcomes, then select the action that leads to the best outcome. This approach has the potential to achieve higher sample efficiency than model-free methods but requires accurate modeling of the environment. Consequently, researchers have to do fine-tuning a specific model while dealing with a specific problem.
 
 <div style="align: center; text-align:center;">
-    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ALex_image4.png" height="50%" width="50%" />
-    <div class="caption">Fig.4 A non-exhaustive taxonomy of RL algorithms that mentioned above</div>
+    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ALex_image4.png" height="70%" width="70%" />
+    <div class="caption">Fig.4 A non-exhaustive taxonomy of RL algorithms mentioned above</div>
 
 <div>
 
