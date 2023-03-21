@@ -66,8 +66,6 @@ For games communications, most game state machines can be represented as follows
 |:--:| 
 | Figure 2. MQTT Game Flow |
 
-<span style="color:blue">Walk through this figure in detail in words. You could have a whole section on a high-level game implementation.</span>
-
 Example in python3:
 
 ```
@@ -123,6 +121,10 @@ while True: # perhaps add a stopping condition using some break or something.
 client.loop_stop()
 client.disconnect()
 ```
+
+Let's break this code block down a bit.
+
+We first create variables that let the while loop run as long as communication has not been established and data has not been sent or received.
 
 # Sources
 
