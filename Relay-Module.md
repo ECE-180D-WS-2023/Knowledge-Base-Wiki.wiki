@@ -2,7 +2,7 @@
 
 Relay modules are essential components in many control and automation systems that have the ability to switch on and off larger loads. In most laboratories, relays are used to control pumps and other timed equipment. Additionally, they are widely used in fields such as industrial control systems, home automation (lights, fans), automotive electronics (ignition, fuel pumps), and telecommunications, among others. 
 
-Relay modules have many advantages over traditional switches such as the ability to  isolate the electrical components. This is useful for applications where the circuits are connected to multiple paths. Relays can also handle high voltage and high current loads, making them ideal for use in power control applications. This tutorial will go over how relays work and how to implement then on an Arduino microcontroller. 
+Relay modules have many advantages over traditional switches such as the ability to  isolate the electrical components. This is useful for applications where the circuits are connected to multiple paths. Relays can also handle high voltage and high current loads, making them ideal for use in power control applications. This tutorial will go over how relays work and how to implement them on an Arduino microcontroller. 
 
 ### How the relay works
 
