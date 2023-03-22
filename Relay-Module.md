@@ -101,5 +101,7 @@ Relays are the ideal choice for applications that prioritize simplicity and cost
 - “5V Single-Channel Relay Module.” Components101, https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet.
 - Dickinson, Ryan. “How Does a Relay Work? Learn Relay Basics: MRO Electric.” MRO Electric Blog, 28 Apr. 2022, https://www.mroelectric.com/blog/how-does-a-relay-work/. 
 
+Word count: 953
+
 
 
