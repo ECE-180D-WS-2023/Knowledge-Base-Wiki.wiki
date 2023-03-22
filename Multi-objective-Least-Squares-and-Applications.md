@@ -2,20 +2,95 @@ Author: **Bruce Qu**
 
 ## Introduction
 
-This is an introductory article designed to introduce readers with some basic programming background to the multi-objective least squares problem. The Table of Contents:
+This is an introductory article designed to provide readers with some basic programming background to the multi-objective least squares problem. The Table of Contents:
 
+* Why would you care?
 * Preliminaries
 * Multi-objective least squares
 * Regularized data fitting
 * An interesting Application
 * Conclusion
 
+## Why would you care?
+
+Least squares problems, especially multi-objective least squares problems, are important in many fields of science, engineering, and data analysis. In this wiki article, we can also see that it can be applied to achieve noise reduction. Least squares can be used to filter out the noise and recover a signal that best represents the "ground-truth" data. Towards the end of this article, we will apply the multi-objective least squares concept to an image-deblurring task. Without further ado, let's dive right in!
+
 ## Preliminaries
 
-Before we start, you need to review some fundamental concepts that we will use later on.
+Before we start, we need to review some fundamental concepts that we will use later on.
 
-* Basic Linear Algebra
 * Least Squares
+
+## Least Squares
+
+In this section, we will briefly go over the least square problem, how we can solve this type of problem, and its solution.
+
+**Problem**. Given $A \in \mathbb{R}^{m\times n}$ and $B \in \mathbb{R}^{m}$, find a vector $x \in \mathbb{R}^n$ that minimizes
+
+$$||Ax-b||^2=\sum_{i=1}^{m}(\sum_{j=1}^{n}A_{ij}x_j-b_i)^2$$
+
+The term "least squares" comes from the summation of squares of a function $$\sum_{j=1}^{n}A_{ij}x_j-b_i$$
+
+**Example**. For example, let
+
+$$A = 
+\begin{bmatrix}
+2 & 0 \\
+-1 & 1 \\
+0 & 2 \\
+\end{bmatrix}, \quad b = 
+\begin{bmatrix}
+1 \\
+0 \\
+-1 \\
+\end{bmatrix}
+$$
+
+The least squares solution $\hat{x}$ minimizes
+$$f(x) = ||Ax-b||^2 = (2x_1-1)^2 + (-x_1 + x_2)^2 + (2x_2 + 1)^2$$
+
+To find $\hat{x}$, set the partial derivatives with respect to $x_1$ and $x_2$ to zero:
+
+$$\begin{align*}
+10x_1 - 2x_2 - 4 &= 0 \\
+-2x_1 + 10x_2 + 4 &= 0
+\end{align*}
+$$
+
+The solution is $(\hat{x}_1, \hat{x}_2) = (1/3, -1/3)$.
+
+**Summary**. In general, we formulate a least squares problem in the following format.
+
+Find any $\hat{x}$ that satisfies $||A\hat{x} - b|| \leq ||Ax-b||$ for all $x$
+
+$$\text{Find any } \hat{x} \enspace \text{that satisfies} \enspace ||A\hat{x} - b|| \leq ||Ax-b|| \enspace \text{for all} \enspace x$$
+
+To make it more compact, let $\hat{r} = A\hat{x} -b$ be the *residual* vector. A perfect solution for this problem will minimize $\hat{r}$ to 0. If $\hat{r} \neq 0$, then $\hat{x}$ is a least squares approximate solution of the set of equations.
+
+
+**Solution**. If we assume that $A$ has linearly independent columns, then the vector 
+
+$$\begin{align*}
+\hat{x} &= (A^TA)^{-1}A^Tb \\
+&= A^\dagger b
+\end{align*}$$
+
+Note that this is the unique solution of the least squares problem $\text{minimize} \enspace ||Ax-b||^2$
+
+**Proof**. There are many ways to prove that the previous answer is the correct solution to a general least squares problem. To accommodate readers who are not familiar with basic linear algebra, we will approach the solution from a calculus perspective.
+
+Keep in mind that we want to minimize the function $$f(x) = ||Ax-b||^2=\sum_{i=1}^{m}(\sum_{j=1}^{n}A_{ij}x_j-b_i)^2$$
+
+We can then take the partial derivative of $f$ with respect to $x_k$
+
+$$\frac{\partial{f}}{\partial{x_k}}(x) = 2\sum_{i=1}^{m}{A_{ik}}(\sum_{j=1}^{n}{A_{ij}x_j - b_i})= 2(A^T(Ax-b))_k$$
+
+We can apply this concept to every term in the gradient of $f$, which is defined as 
+$$\nabla f(x) = \left(\frac{\partial{f}}{\partial{x_1}}(x), \frac{\partial{f}}{\partial{x_2}}(x), \frac{\partial{f}}{\partial{x_3}}(x), ..., \frac{\partial{f}}{\partial{x_n}}(x)\right) = 2A^T(Ax-b)$$
+
+Solving $\nabla f(x) = 0$ gives us $\hat{x} = (A^TA)^{-1}Ab$
+
+Now, we are ready to investigate the Multi-objective least squares problem!
 
 ## Multi-objective least squares
 
@@ -58,12 +133,14 @@ $$\hat{x} = (\lambda_1A_1^TA_1+...+\lambda_kA_k^TA_k)^{-1}(\lambda_1A_1^Tb_1+...
 
 ## Regularized data fitting
 
-**Motivation**. In a simple linear (linear in parameters!) regression problem, we have data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$ and model
+**Motivation**. Regularized data fitting is a common example of multi-objective least squares problem. We can leverage the solution presented in the previous section to crack regularized data fitting.
+
+**Problem**. We have data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$ and model
  $$\hat{f}(x)=\theta_1f_1(x)+...+\theta_pf_p(x)$$
 
 If $\hat{f}_k(x)$ is a high-order polynomial of x, then a large $\theta_k$ will amplify the perturbations in $x$. This will result in a large variance in $\hat{f}(x)$, hence an overfitted model. We will later see how this is useful in image deblurring.
 
-**Problem**. Now, our problem becomes two-fold: 
+ Now, our problem becomes two-fold: 
 1) We want to fit the model $\hat{f}(x)$ to data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$, i.e. minimize the difference between our prediction and ground-truth.
 2) We want to keep $\theta_1, \theta_2, ..., \theta_p$ small to avoid over-fitting.
 
