@@ -1,12 +1,12 @@
 # Arduino - Relay 
 
-Relay modules are essential components in many control and automation systems that have the ability to switch on and off larger loads. In most laboratories, relays are used to control pumps and other timed equipment. Additionally, they are widely used in fields such as industrial control systems, home automation (lights, fans), automotive electronics (ignition, fuel pumps), and telecommunications, among others. 
+Relay modules are essential components in control and automation systems that have the ability to switch on and off larger loads. In most laboratories, relays are used to control pumps and other timed equipment. Additionally, they are widely used in fields such as industrial control systems, home automation (lights, fans), automotive electronics (ignition, fuel pumps), and telecommunications. 
 
-Relay modules have many advantages over traditional switches such as the ability to  isolate the electrical components. This is useful for applications where the circuits are connected to multiple paths. Relays can also handle high voltage and high current loads, making them ideal for use in power control applications. This tutorial will go over how relays work and how to implement them on an Arduino microcontroller. 
+Relay modules have many advantages over traditional switches, such as the ability to isolate electrical components. This is useful for applications where circuits are connected to multiple paths. Relays can also handle high voltage and high current loads, making them ideal for use in power control applications. This tutorial will explore the different types of relays, their functionalities, and how to implement one on an Arduino microcontroller. 
 
 ### How the relay works
 
-The basic structure of a relay module is comprised of an electromagnet, a spring-loaded armature (coil), and a set of normally open (NO) and normally closed (NC) contacts. The two inputs are low trigger and high trigger. The outputs are the open and closed contacts. 
+The basic structure of a relay module is comprised of an electromagnet, a spring-loaded armature (coil), and a set of normally open (NO) and normally closed (NC) contacts. The two inputs are low trigger and high trigger while the outputs are the open and closed contacts. 
 
 <p align="center">
   <img width=70% height=70% src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_1.png">
@@ -18,7 +18,7 @@ Detailed look into a relay. Note the coil and the armature used to energize and 
 
 
 
-When there is no voltage applied across the coil, the switch is open and the device is inactive. Once a sufficient voltage is applied across the coil, the switch closes and the device turns on. This is the case for a high level trigger that is normally open. The opposite is true for high level trigger in a normally closed case.  
+A relay determines how to switch on/off based on specific contacts being energized. For example, when there is no voltage applied across the coil, the switch is open and the device is inactive. Once a sufficient voltage is applied across the coil, the switch closes and the device turns on. This is the case for a high level trigger that is normally open. The opposite is true for high level trigger in a normally closed case.  
 
 Essentially, when the electromagnet is energized, the coil is attracted towards the electromagnet, causing the normally open (NO) contacts to close and the normally closed (NC) contacts to open. This can be seen in the image above. When the coil is energized, it moves the armature and makes contact with the moveable contact. The contact connects the load to the power source, thus switching the high voltage or high current circuit. When the electromagnet is de-energized, the spring-loaded coil returns to its original position, disconnecting the load from the power source.
 
@@ -61,7 +61,7 @@ Input → any number 2-13. In this case 10 was used.
 
 Now take your LED. This can be inserted into the breadboard or connected using jumper wires. The shorter end of the LED needs to be grounded (black wire on LED) and the longer side (red wire on LED) has to be connected to the normally closed (NC) port on the relay. 
 
-Taking your external power supply, connect the negative side to ground on the breadboard and positive to  common contact (COM). Both the led and power supply ground can be connected to the same row used by the relay on the breadboard. As described above, we can determine the functionality of the relay by setting either NC or normally open (NO) to be the high level trigger. In this case we will be using NC.
+Using an external power supply, connect the negative side to ground on the breadboard and positive to  common contact (COM). Both the led and power supply ground can be connected to the same row used by the relay on the breadboard. As described above, we can determine the functionality of the relay by setting either NC or normally open (NO) to be the high level trigger. In this case we will be using NC.
 
 ### Some Code
 ```
