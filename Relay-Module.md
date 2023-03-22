@@ -9,7 +9,7 @@ Relay modules have many advantages over traditional switches such as the ability
 The basic structure of a relay module is comprised of an electromagnet, a spring-loaded armature (coil), and a set of normally open (NO) and normally closed (NC) contacts. The two inputs are low trigger and high trigger. The outputs are the open and closed contacts. 
 
 <p align="center">
-  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_1.png">
+  <img width=70% height=70% src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_1.png">
 </p>
 
 <p align="center">
@@ -33,8 +33,9 @@ What is required to set up a flashing LED using a 1 channel relay module.
 5) Jumper wires
 
 <p align="center">
-  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_3.png">
+  <img width=70% height=70% src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_3.png">
 </p>
+
 <p align="center">
 A one channel relay. There are only one NC, CC, and NO ports. 
 </p>
@@ -46,7 +47,7 @@ A one channel relay. There are only one NC, CC, and NO ports.
 Take three jumper wires and connect Vcc, ground, and input ports to a breadboard. Using additional jumper wires follow the connections below. 
 
 <p align="center">
-  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_4.png">
+  <img width=70% height=70% src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_4.png">
 </p>
 
 Relay → Arduino
