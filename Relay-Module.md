@@ -8,7 +8,10 @@ Relay modules have many advantages over traditional switches such as the ability
 
 The basic structure of a relay module is comprised of an electromagnet, a spring-loaded armature (coil), and a set of normally open (NO) and normally closed (NC) contacts. The two inputs are low trigger and high trigger. The outputs are the open and closed contacts. 
 
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_1.png)
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_1.png">
+</p>
+
 Detailed look into a relay. Note the coil and the armature used to energize and de-energize. 
 
 
@@ -26,15 +29,19 @@ What is required to set up a flashing LED using a 1 channel relay module.
 4) A 5v External DC power supply
 5) Jumper wires
 
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_3.png">
+</p>
 
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_3.png)
 A one channel relay
 
 ### Wiring
 
 Take three jumper wires and connect Vcc, ground, and input ports to a breadboard. Using additional jumper wires follow the connections below. 
 
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_4.png)
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_4.png">
+</p>
 
 Relay → Arduino
 
@@ -46,10 +53,6 @@ Input → any number 2-13. In this case 10 was used.
 
 
 Now take your LED. This can be inserted into the breadboard or connected using jumper wires. The shorter end of the LED needs to be grounded and the longer side has to be connected to the normally closed (NC) port on the relay. 
-
-<p align="center">
-  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Naz_5.png">
-</p>
 
 Taking your external power supply, connect the negative side to ground on the breadboard and positive to  common contact (COM). Both the led and power supply ground can be connected to the same row used by the relay on the breadboard. As described above, we can determine the functionality of the relay by setting either NC or normally open (NO) to be the high level trigger. In this case we will be using NC.
 
