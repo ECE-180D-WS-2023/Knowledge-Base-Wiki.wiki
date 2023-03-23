@@ -8,7 +8,7 @@ Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo
 RL is not only used in games, but also it is widely applied in autonomous driving (Shalev-Shwartz et al., 2016), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms. 
 
 
-# ** Introduction to Reinforcement Learning**
+# **Introduction to Reinforcement Learning**
 Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error. The state refers to the environment of the system, which the agent uses to make decisions and take action. The Markov property implies that each state is independent of the other states. Therefore, we can set up the environment as a Markov decision process (MDP) and frame all RL tasks as MDPs. The main components of RL can be seen in Figure 1.
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.png" height="50%" width="50%" />
