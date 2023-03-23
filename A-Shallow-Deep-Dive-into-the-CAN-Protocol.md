@@ -10,7 +10,7 @@ You CAN do this!
 
 Controller Area Network or CAN is a network technology primarily used in embedded systems that provide fast communication amongst microcontrollers while being cost-effective. Notably, a network can function as a series of nodes and operate without a host computer [[1](#links)]. 
 
-*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network. With the way the CAN is implemented, industries such as automotive, medical, and defense did not have to spend most of their funding on network implementation. The automotive industry created the protocol to reduce wiring across the multiple instruments in a car. In the medical field, CAN is used for real-time control between Class III medical devices (devices that sustain or support life) and peripheral. [[6,7](#links)].
+*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network. With the way the CAN is implemented, industries such as automotive, medical, and defense did not have to spend most of their funding on network implementation. The automotive industry created the protocol to reduce wiring across the multiple instruments in a car. In the medical field, CAN is used for real-time control between Class III medical devices (devices that sustain or support life) and peripheral. [[6,7](#links)]. Finally, one of my coworkers was telling me that they used CAN for satellites in Boeing.
 
 Some characteristics of CAN [[2](#links)]:
 - ~~preserving foods~~
@@ -20,10 +20,9 @@ Some characteristics of CAN [[2](#links)]:
 - supports message priority
 - supports ID lengths of of 11-bits and 29-bits
 
-Some industries of where CAN is used:
-- automotive (where it began)
-- medical instruments
+Some other industries of where CAN is used:
 - manufacturing
+- railroads
 - elevators and escalators (where I use it for my job :nail_care:)
 
 Similar technologies to CAN [[4](#links)]:
