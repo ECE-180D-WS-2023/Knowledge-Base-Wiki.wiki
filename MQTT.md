@@ -129,7 +129,9 @@ client.disconnect()
 
 Let's break this code block down a bit.
 
-We first create variables that let the while loop run as long as communication has not been established and data has not been sent or received. In other words, once the MQTT client establishes a connection with the broker and starts the network loop, we initialize all game logic such as creating game objects, backgrounds, imports, etc. Then as long as a message isn't published to the topic the client is subscribed to, we stay in the inner while loop where we can continuously run functions like updating the game background. At the end, we reset these data variables and either exit the loop or continue with the next iteration until a conditional stop is achieved.
+We first create variables that let the while loop run as long as communication has not been established and data has not been sent or received. In other words, once the MQTT client establishes a connection with the broker and starts the network loop, we initialize all game logic such as creating game objects, backgrounds, imports, etc. 
+
+Then as long as a message isn't published to the topic the client is subscribed to, we stay in the inner while loop where we can continuously run functions like updating the game background. At the end, we reset these data variables and either exit the loop or continue with the next iteration until a conditional stop is achieved.
 
 
 ## Conclusion
