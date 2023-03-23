@@ -112,5 +112,5 @@ It is a technology that is used in many of the things we interact with and now y
 3. [TexasInstruments-1](https://www.ti.com/lit/an/sloa101b/sloa101b.pdf?ts=1675960976305&ref_url=https%253A%252F%252Fwww.google.com%252F)
 4. [TexasInstruments-2](https://www.ti.com/lit/an/slyt560/slyt560.pdf?ts=1676009390287&ref_url=https%253A%252F%252Fwww.google.com%252F#:~:text=Still%2C%20Ethernet%20can%20transport%20data,provid%2D%20ing%20much%20more%20bandwidth)
 5. [Adafruit](https://learn.adafruit.com/adafruit-feather-m4-can-express)
-6. [https://sterlingmedicaldevices.com/our-work/medical-device-projects/can-protocols/]
-7. [https://www.fda.gov/medical-devices/consumers-medical-devices/learn-if-medical-device-has-been-cleared-fda-marketing]
+6. [SterlingMedicalDevices](https://sterlingmedicaldevices.com/our-work/medical-device-projects/can-protocols/)
+7. [FDA](https://www.fda.gov/medical-devices/consumers-medical-devices/learn-if-medical-device-has-been-cleared-fda-marketing)
