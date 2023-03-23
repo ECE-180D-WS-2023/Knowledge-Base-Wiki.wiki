@@ -8,7 +8,7 @@ Reinforcement Learning(RL) was recently popularized after the AI program AlphaGo
 RL is not only used in games, but also it is widely applied in autonomous driving (Shalev-Shwartz et al., 2016), Robotics Tasks (S. Levine et al, 2015), Natural language processing (NLP)(Luketina et al, 2019), and so on. This wiki article will talk about the popular and classic RL algorithms as an introduction to RL algorithms. 
 
 
-# **What is reinforcement learning?**
+# ** Introduction to Reinforcement Learning**
 Before moving to the RL algorithms, let’s talk about what reinforcement learning is. RL is about how intelligent agents ought to make sequential actions in an unknown environment through trial and error. The state refers to the environment of the system, which the agent uses to make decisions and take action. The Markov property implies that each state is independent of the other states. Therefore, we can set up the environment as a Markov decision process (MDP) and frame all RL tasks as MDPs. The main components of RL can be seen in Figure 1.
 <div style="align: center; text-align:center;">
     <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Alex_image2.png" height="50%" width="50%" />
@@ -17,17 +17,13 @@ Before moving to the RL algorithms, let’s talk about what reinforcement learni
 
 1. **Agent**: the agent is the main player in reinforcement learning and is responsible for making decisions and learning from experience in the environment.
 2. **Environment**: the environment provides the state of the system, defines the actions that the agent can take, and provides a reward signal based on the agent's actions.
-3. **Reward Signal**: the reward signal is the key feedback mechanism in reinforcement learning that allows the agent to learn from experience and improve its policy over time.\
-There are some key and potential elements that are not shown in the picture.
-
+3. **Reward Signal**: the reward signal is the key feedback mechanism in reinforcement learning that allows the agent to learn from experience and improve its policy over time.
 4. **Policy**: The policy is the mapping from states to actions that the agent takes. The policy defines the behavior of the agent in the environment and is updated over time as the agent receives feedback in the form of rewards.
 5. **Value Function**: the value function is an important component of reinforcement learning that provides the agent with a way to estimate the expected long-term reward of its actions and to guide its decision-making.
 6. **Model**: Optionally, the environment could be model-free, but different model-based environments have a significant impact on the performance of the reinforcement learning system.\
 With all the components in the RL, that is time to combine them together to solve the tasks in real life by RL algorithms.
 
-
-
-# **Why develop and research reinforcement learning algorithms?**
+# **Introduction To Reinforcement Learning Algorithms**
 Through the RL topic, scientists and engineers develop algorithms to solve hard problems for humans. Here's an overview of some algorithms in modern RL which can be broadly categorized into model-free and model-based approaches.
 
 ## Model-free:
@@ -37,7 +33,7 @@ Within the model-free approach, there are also value-based and policy-based meth
 In value-based RL, the agent learns to estimate the value of different states and uses this information to choose the best action to take. There are some popular algorithms in the family of value-based RL algorithms, such as Q-learning, Deep Q-Networks (DQN), and Hierarchical-DQN (h-DQN).
 1. Q-learning: Q-learning is a famous algorithm in the field of value-based RL algorithm, which was developed by [Watkins & Dayan (1992)](https://link.springer.com/content/pdf/10.1007/BF00992698.pdf). The goal of Q-learning is to learn an optimal value function with the implicit policy by selecting actions that maximize the value function. This is achieved by creating a map of state-action pairs and using a quality function (Q-function) to estimate the value of each action in achieving future rewards. The Q-function is updated iteratively using the [Bellman equation](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html#bellman-equations), which calculates the expected value of taking an action in a given state. \
 However, one of the disadvantages of Q-learning is that the learning process can become computationally expensive for the agent, particularly when dealing with large state and action spaces.
-2. DQN: Deep Q-Networks use neural networks to approximate the action-value function and address the scalability issue when the size of the action-value function is infeasible to compute. There are two innovative mechanisms of DQN: **Experience Replay** and **Periodically Updated Target**. On the one hand, the Experience Replay aims to store all the episode steps in one replay memory. During Q-learning updates, samples are drawn at random from the replay memory and thus one sample could be used multiple times, this method improves sample complexity and removes correlations in the observation sequences. On the other hand, Periodically Updated Target aims that the Q-Network is optimized towards target Network that is periodically updated. The Q-Network is cloned and kept frozen optimization target network for every k step (k is a hyperparameter for the frequency of updating the target network ). This modification makes the learning process more stable as it overcomes short-term oscillations[(Mnih et al. 2015)](https://www.cs.toronto.edu/~vmnih/docs/dqn.pdf).
+2. DQN: Deep Q-Networks use neural networks to approximate the action-value function and address the scalability issue when the size of the action-value function is infeasible to compute. There are two innovative mechanisms of DQN: **Experience Replay** and **Periodically Updated Target**. On the one hand, the Experience Replay aims to store all the episode steps in one replay memory. During Q-learning updates, samples are drawn at random from the replay memory and thus one sample could be used multiple times, this method improves sample complexity and removes correlations in the observation sequences. On the other hand, Periodically Updated Target aims that the Q-Network is optimized towards target-Network that is periodically updated. The Q-Network is cloned and kept frozen optimization target network for every k step (k is a hyperparameter for the frequency of updating the target network ). This modification makes the learning process more stable as it overcomes short-term oscillations[(Mnih et al. 2015)](https://www.cs.toronto.edu/~vmnih/docs/dqn.pdf).
 
 ### Policy-based
 Unlike value-based methods, Policy-based RL algorithms aim to learn an optimal policy directly by maximizing the expected cumulative reward without computing the value function. There are a couple of policy optimization methods like policy gradient, Asynchronous Advantage Actor-Critic(A2C/A3C), and Proximal Policy Optimization(PPO).
@@ -54,12 +50,12 @@ Unlike value-based methods, Policy-based RL algorithms aim to learn an optimal p
 Model-based algorithms learn a model of the environment and use it to make decisions. The model-based algorithms could use the learned model to simulate potential outcomes, then select the action that leads to the best outcome. This approach has the potential to achieve higher sample efficiency than model-free methods but requires accurate modeling of the environment. Consequently, researchers have to do fine-tuning a specific model while dealing with a specific problem.
 
 <div style="align: center; text-align:center;">
-    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ALex_image4.png" height="70%" width="70%" />
+    <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ALex_image4.png" height="80%" width="80%" />
     <div class="caption">Fig.4 A non-exhaustive taxonomy of RL algorithms mentioned above</div>
 
 <div>
 
-# **How deal with challenges in Deep Reinforcement Learning?**
+# **Challenges in Deep Reinforcement Learning**
 There are some problems and challenges with core algorithms in reinforcement learning that require our care and research.
 ## Does the RL algorithm converge?
 On the engineering side, Stability is the ability of the algorithm to converge to the optimal policy. The convergence progress is affected by hyperparameters. Consequently, tuning hyperparameters is the key point. However, it is very hard to devise stable RL algorithms since we cannot run hyperparameter sweeps in the real world. For example,  in certain settings for healthcare, tuning in an online RL setting could lead to safety concerns, as the agent's behavior may not be predictable. People could do more research here and develop more stable algorithms that are less sensitive to hyperparameters, making RL a viable tool for real-world problems.
