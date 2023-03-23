@@ -94,6 +94,14 @@ Really, all we need to focus on as users are:
         A good rule of thumb to follow is that 1Mb/s can reach 40 meters while 125kb/s can reach 500 meters.
     </p>
 
+*Ethernet and CAN - For Thoroughness*
+
+As an aside, I believe its important to compare similar technologies to get a better sense when one is advantageous over the other in context.
+
+Both ethernet and CAN are packetized systems with bidirectional sending of information.
+
+Where they differ are in the speeds in which you can send data. Ethernet is good for mid-bandwidth (12.5 to 112.5 MB/s) applications, meaning it can transport over a 100 times faster [[4](#links)]. However, Ethernet nodes cost per node is higher than CAN - CAN is the effective cheaper option when it comes to applications that don't need a lot of bandwidth.
+
 ## A Simple Walkthrough: CAN we make a :video_game:
 
 *walkthrough of game example*
