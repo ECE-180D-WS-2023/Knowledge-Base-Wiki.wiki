@@ -124,7 +124,7 @@ client.disconnect()
 
 Let's break this code block down a bit.
 
-We first create variables that let the while loop run as long as communication has not been established and data has not been sent or received.
+We first create variables that let the while loop run as long as communication has not been established and data has not been sent or received. So once the mqtt client establishes a connection with the broker and starts the network loop, 
 
 # Sources
 
