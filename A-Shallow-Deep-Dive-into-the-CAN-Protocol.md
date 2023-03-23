@@ -10,7 +10,7 @@ You CAN do this!
 
 Controller Area Network or CAN is a network technology primarily used in embedded systems that provide fast communication amongst microcontrollers while being cost-effective. Notably, a network can function as a series of nodes and operate without a host computer [[1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]. 
 
-*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network.
+*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network. With the way the CAN is implemented, industries such as automotive, medical, and defense did not have to spend most of their funding on network implementation. The automotive industry created the protocol to reduce wiring across the multiple instruments in a car. In the medical field, CAN is used for real-time control between Class III medical devices (devices that sustain or support life) and peripheral. [6](#links)
 
 Some characteristics of CAN [[2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]:
 - ~~preserving foods~~
