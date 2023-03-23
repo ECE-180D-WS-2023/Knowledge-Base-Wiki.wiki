@@ -8,11 +8,11 @@ You CAN do this!
 
 ## What is CAN
 
-Controller Area Network or CAN is a network technology primarily used in embedded systems that provide fast communication amongst microcontrollers while being cost-effective. Notably, a network can function as a series of nodes and operate without a host computer [[1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]. 
+Controller Area Network or CAN is a network technology primarily used in embedded systems that provide fast communication amongst microcontrollers while being cost-effective. Notably, a network can function as a series of nodes and operate without a host computer [[1](#links)]. 
 
-*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network. With the way the CAN is implemented, industries such as automotive, medical, and defense did not have to spend most of their funding on network implementation. The automotive industry created the protocol to reduce wiring across the multiple instruments in a car. In the medical field, CAN is used for real-time control between Class III medical devices (devices that sustain or support life) and peripheral. [6](#links)
+*Ok, but what does that mean!?* It means that there isn't a central computer delegating tasks and controlling how messages are sent or received. Like some cryptocurrencies, a CAN bus is a decentralized network that is able to send messages efficiently across its network. With the way the CAN is implemented, industries such as automotive, medical, and defense did not have to spend most of their funding on network implementation. The automotive industry created the protocol to reduce wiring across the multiple instruments in a car. In the medical field, CAN is used for real-time control between Class III medical devices (devices that sustain or support life) and peripheral. [[6,7](#links)].
 
-Some characteristics of CAN [[2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]:
+Some characteristics of CAN [[2](#links)]:
 - ~~preserving foods~~
 - needs only two wires to communicate
 - operates at data rates up to 1 Mb/s
@@ -26,7 +26,7 @@ Some industries of where CAN is used:
 - manufacturing
 - elevators and escalators (where I use it for my job :nail_care:)
 
-Similar technologies to CAN [[4](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]:
+Similar technologies to CAN [[4](#links)]:
 - ~~electric can-opener~~
 - ethernet w/ TCP/IP (expensive :thumbsdown:)
 - FPD-link
@@ -37,15 +37,15 @@ Similar technologies to CAN [[4](https://github.com/ECE-180D-WS-2023/Knowledge-B
 
 As mentioned earlier, a network using CAN only needs two wires to operate:
 
-<img width="1440" alt="image" src="https://user-images.githubusercontent.com/66290894/218182132-b87afaed-96fc-472a-818d-404dfaf79e87.png"> [[1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]
+<img width="1440" alt="image" src="https://user-images.githubusercontent.com/66290894/218182132-b87afaed-96fc-472a-818d-404dfaf79e87.png"> [[1](#links)]
 
 This significantly reduces the wires needed to connect the network, and is why it was and still is popular in the automobile industry. The motivation behind the CAN protocol was to reduce costs by reducing the use of copper wire:
 
-![image](https://user-images.githubusercontent.com/66290894/218182038-5c71639b-a748-4b06-8a9f-f547c59a5874.png) [[2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]
+![image](https://user-images.githubusercontent.com/66290894/218182038-5c71639b-a748-4b06-8a9f-f547c59a5874.png) [[2](#links)]
 
 We can break down a node into three parts:
 
-<img width="770" alt="image" src="https://user-images.githubusercontent.com/66290894/218181390-546e2749-774b-40f2-89ee-fbb928902026.png"> [[1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]
+<img width="770" alt="image" src="https://user-images.githubusercontent.com/66290894/218181390-546e2749-774b-40f2-89ee-fbb928902026.png"> [[1](#links)]
 
 1. Microprocessor
    <p>
@@ -59,7 +59,7 @@ We can break down a node into three parts:
    <p>
       The tranceiver converts the data from the bus to a format that the CAN controller can understand. It also converts the message from the controller to a format the bus accepts. 
    </p>
-[[1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/can-protocol_warren-pagsuguiron.md#links)]
+[[1](#links)]
 
 ### Software Principles
 
@@ -112,3 +112,5 @@ It is a technology that is used in many of the things we interact with and now y
 3. [TexasInstruments-1](https://www.ti.com/lit/an/sloa101b/sloa101b.pdf?ts=1675960976305&ref_url=https%253A%252F%252Fwww.google.com%252F)
 4. [TexasInstruments-2](https://www.ti.com/lit/an/slyt560/slyt560.pdf?ts=1676009390287&ref_url=https%253A%252F%252Fwww.google.com%252F#:~:text=Still%2C%20Ethernet%20can%20transport%20data,provid%2D%20ing%20much%20more%20bandwidth)
 5. [Adafruit](https://learn.adafruit.com/adafruit-feather-m4-can-express)
+6. [https://sterlingmedicaldevices.com/our-work/medical-device-projects/can-protocols/]
+7. [https://www.fda.gov/medical-devices/consumers-medical-devices/learn-if-medical-device-has-been-cleared-fda-marketing]
