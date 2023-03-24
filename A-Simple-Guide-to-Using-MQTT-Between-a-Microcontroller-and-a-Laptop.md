@@ -20,3 +20,11 @@ There are several ways to establish wireless communications, but this article wi
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/publish-subscribe.png" width="800">
 </p>
 
+In the above diagram, three components can be seen: publisher, subject, and subscriber. Using these three components, the flow of MQTT is described as follows:
+
+1. Publishers create their own unique and specific subjects, also known as topics. These subjects will serve as the label for their data.
+2. Publishers then send their data labeled with a subject/topic into an MQTT broker which is an intermediary between a publisher and a subscriber.
+3. The MQTT broker sends the data to the specific subscriber that is subscribed to the subject/topic created by the publisher.
+Subscriber receives data from publisher.
+
+This is a high-level description of how MQTT works. The major component of MQTT is the broker which allows the publisher and subscriber to communicate to each other. The MQTT broker takes the messages published by the publisher, filters these messages according to their subjects/topics, and then proceeds to send them to the subscribers (Chaurasia, 2020).
