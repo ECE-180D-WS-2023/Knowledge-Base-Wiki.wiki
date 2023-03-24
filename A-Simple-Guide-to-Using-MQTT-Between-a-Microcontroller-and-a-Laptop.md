@@ -1,8 +1,8 @@
-# Introduction
+## Introduction
 
 A microcontroller is an integrated circuit designed to act as the brain of an embedded system. Currently, there are several types of microcontroller in the market, but the main focus of this article is a microcontroller called ESP32. The ESP32 is being extensively used by roboticists, students, and engineers in this era due to its ability to connect and exchange data with other sensors or software over the internet. This structure of connection is what is called the Internet of Things (IoT). This process is very important but intricate to develop, and this article covers a tutorial of the most basic form of IoT which is connecting a microcontroller to a laptop.
 
-# Wired vs. Wireless Communication
+## Wired vs. Wireless Communication
 
 So, how do you send data from a microcontroller to a laptop and vice versa?
 
