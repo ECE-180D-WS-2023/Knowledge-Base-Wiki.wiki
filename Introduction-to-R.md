@@ -353,6 +353,7 @@ Note that the `echo = FALSE` parameter was added to the code chunk to prevent pr
 
 # Conclusion
 
+This guide outlines the basic syntax of R, and applications when this language is useful. By following this guide, the user should be able to understand data structures in R, manipulate data and export the results visually. The guide also covers R Markdown, which can be used to create aesthetically pleasing reports transcribing the code and the results. Further reading is available through some of the links attached, and a plethora of other learning resources can be found at the R website and the links attached. 
 
 
 # Sources and Links
