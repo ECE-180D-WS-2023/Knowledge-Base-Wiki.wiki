@@ -1,13 +1,14 @@
-Introduction
+# Introduction
+
 Machine learning is a technology which involves the development of algorithms and statistical models that enable the machine to learn from past data. The goal of machine learning is to identify patterns and relationships in data. Machine learning is a rapidly growing field and has been used for a variety of tasks including image recognition, speech recognition, natural language processing, fraud detection, medical diagnosis etc. Machine learning can be used to train computer vision models to recognize and classify objects in images, such as detecting faces. Facial recognition is a biometric identification technology that uses the unique features of an individual’s face to identify them, most facial recognition systems work by comparing facial impressions with a database of known faces. In this article we’ll use powerful tools, such as K-Means and PCA to do the facial recognition.
 
-Method 1: K-Means Clustering
+# Method 1: K-Means Clustering
 
 Unsupervised learning is a type of machine learning technique in which the model is trained on a dataset without any specific supervision or labeled data. In other words, the goal of unsupervised learning is to identify patterns, structures, or relationships within the data, without any prior knowledge or information about the data. K-Means clustering algorithm is an unsupervised machine learning method which can identify clusters of objects in a set. There are many different types of clustering methods, but K-means is the most easily understood method. This algorithm first divides the data into K groups, randomly selects K objects as the initial cluster centers, and then calculates the distance between each object and each seed cluster center, assigning each object to the cluster center closest to it. After iterations, the cluster centers and the objects assigned to them represent a cluster. Typically, the algorithm continues iterating until the cluster centroids no longer move or until a maximum number of iterations is reached.
 [[https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_1.jpg|alt=octocat]]
 
 
-Method 2: PCA (Principal component analysis)
+# Method 2: PCA (Principal component analysis)
 Principal Component Analysis (PCA) is a mathematical technique used for reducing the dimensionality of a dataset. It transforms a set of correlated variables into a new set of uncorrelated variables, called principal components, in order to capture the most important features of the data in a smaller dimension. Principal components are linear combinations of the original variables and can have no more dimensions than the original data. The result of this transformation is a new set of observations that retain the key features of the original data, but are expressed in a lower dimension for easier analysis. These new variables are uncorrelated, which makes them ideal for presenting the characteristics of the data in a simplified form.
 
 PCA application in facial recognition
@@ -20,15 +21,12 @@ We extract the images from the dataset and each image is 64 by 64 image with pix
  
 In this example, we apply PCA analysis to the entire data and print out the 30 most relevant features to the original data. We can see that the image with the most relevant variance of 26.88% is an image of a blurred human face. In face recognition systems, PCA is used to convert a face image into a low-dimensional representation called an eigenface. Eigenfaces capture the most important features of the face, such as the shape of the eyes, nose, mouth, and other facial features, and discard less important information, such as texture and illumination. When a new face image is presented for recognition, the system first converts it into the eigenface space and compares it with the eigenfaces of known faces. The recognition process involves finding the closest match between the new face image and the known faces. The face image that is closest to the new image is considered to be the recognized face. PCA is an effective face recognition technique because it reduces the dimensionality of the data while preserving the important features of the face, making the recognition process more efficient and accurate.
 
+# The combination of PCA and K-means
 
+Now we combine PCA and K-Means. After putting all images to K-means model, we can get ten clusters. By compared the sum of absolute value of pixels in each image, we can find that each image in each cluster has many similarities with other images in the same group.
 
-The combination of PCA and K-means
+# Conclusion
 
-
-
-Now we combine PCA and K-Means. In this code, we normalize the data, then put it through the PCA transformation, and finally use the K-Means model. Finally we can get ten clusters. By eye, we can find that each image in each cluster has many similarities with other images in the same group.
- 
-Conclusion
 In summary, Principal Component Analysis (PCA) and K-Means are two techniques commonly used in facial recognition systems. PCA can reduce the dimensionality of a face image and retain important features, and can convert a high-dimensional face image into a low-dimensional representation called eigenface, which captures the most important features of a face. k-Means is used to cluster similar faces and perform the actual recognition process. k-Means is used to group similar faces into clusters, with each cluster representing a separate face class. When a new face image is presented for recognition, the system compares it with the eigenfaces of known faces and assigns it to the category that matches the closest.
 In summary, the combination of PCA and K-Means provides an effective and efficient solution for face recognition. the dimensionality reduction provided by PCA helps to reduce the complexity of the recognition process, while the clustering provided by K-Means helps to group similar faces and perform the actual recognition.
 
