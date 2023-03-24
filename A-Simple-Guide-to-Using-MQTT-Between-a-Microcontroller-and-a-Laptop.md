@@ -138,7 +138,7 @@ def on_message(client, userdata, message):
 
 ### Running Code
 
-After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and antivate conda environment that you created during the setup. This can be done by executing the following commands **(macOS)**:
+After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and antivate conda environment that you created during the setup. This can be done by executing the following commands in your terminal **(macOS)**:
 
 ```
 $ cd [path to MQTT_Basic directory]
@@ -148,7 +148,7 @@ $ python3 mqtt_laptop_subscriber.py
 
 ## Expected Output
 
-Once each respective code is uploaded or executed. The integer 1 should be received on the laptop side. An example output is below:
+Once each respective code is uploaded or executed. The integer 1 should be received on the laptop side. An example output on terminal can be seen below:
 
 ```
 Received message 1 on topic test/topic with QoS 1  
