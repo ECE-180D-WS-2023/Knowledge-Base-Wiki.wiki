@@ -74,7 +74,7 @@ The MQTT code tutorial will be divided into two sections, the ESP32 side and the
 <br>
 [Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
 
-## Instructions for ESP32
+## ESP32 Side
 
 ### Enter your WiFi credentials (lines 7 to 8)
 
@@ -112,3 +112,42 @@ client.loop();
 ```
 
 Upload this full code to your ESP32 using the Arduino IDE.
+
+## Laptop Side
+
+### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 41 and 12).
+
+```
+// const char *mqtt_broker = "test.mosquitto.org";
+const char *mqtt_broker = "mqtt.eclipseprojects.io";
+```
+
+_Note:_ If one broker does not connect, try the other.
+
+### Enter your topic/subject (line 16)
+
+```
+client.subscribe("test/topic", qos=1)
+...
+client.connect_async('mqtt.eclipseprojects.io')
+```
+
+### Receiving Messages
+
+The function on_message() is used as the default message callback. This means that we receive any data from the topic we subscribed using this function. The most important parameter here that we use is the object **message**. It contains several flags in which you can access. For instance, we use **message.payload** to get the data corresponding to the topic that we are subscribed to and **message.topic** to get the topic in which received the data with
+
+```
+def on_message(client, userdata, message):
+ print('Received message: "' + str(message.payload) + '" on topic "' +
+       message.topic + '" with QoS ' + str(message.qos))
+```
+
+### Running
+
+Make sure that your laptop is connected to the internet and that you are in the conda environment that you created during the setup. This can be done by executing the following commands (macOS):
+
+```
+$ cd [path to MQTT_Basic directory]
+$ conda activate yourenvname
+$ python3 mqtt_laptop_subscriber.py
+```
