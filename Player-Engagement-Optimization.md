@@ -16,22 +16,22 @@ objectives given to the player by the game.
 
 Player engagement is a process. The player engagement process (PEP)[^2] is a circular link of player states that are directly influenced by game design. Players are first motivated to complete objectives. To complete these objectives they must engage with some activity within the game. Players that participate in the activity experience affect. This affect can be either positive or negative. From here the cycle repeats until the player no longer wishes to interact with the cycle, usually due to one of the link-states being stuck or broken.
 
-####Objectives
+#### Objectives
 
 Developing a game with a focus on player engagement starts in the design of the gameplay loop. Developers should carefully consider
 what experiences they have to offer to the player. These pursuits can be categorized into two fields, intrinsic objectives and extrinsic objectives[^2]. 
 Intrinsic objectives are player-imposed objectives that offer no direct in-game benefit. Extrinsic objectives are goals set by the 
 game. For example, how a player might build a house in the popular game Minecraft is an intrinsic objective. Players can fashion their house to whatever style they may like or might not feel the need to build a house at all.  In the extrinsic case, something like collecting all the coins in a Super Mario level is a goal set by the developers. In either case, the player is actively pursuing some goal with the pay-off being some sort of satisfaction.
 
-####Activities
+#### Activities
 
 Activities describe the central game mechanics players interact with throughout the game itself. In a golf videogame, a player might need to correctly time their virtual swing to maximize their driving power. 
 
-####Accomplishments
+#### Accomplishments
 
 Accomplishments are a way to allow a player to show off what they have achieved in game. These accolades may be tied to completing both intrinsic and extrinsic objectives. In either case, provisions must be made to allow players the ability to distinguish themselves from their peers based on personal performance.
 
-####Affect
+#### Affect
 
 Affect refers to the mental or physical state of a player at the end of the PEP cycle. Feelings of satisfaction, physical exhaustion, or frustration are some of the possible affects that may arise from playing. It is important to avoid mechanics that may produce negative affects for players.
 
