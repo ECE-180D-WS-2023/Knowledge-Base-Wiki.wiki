@@ -13,3 +13,6 @@ The downside is that one always needs a wire to do this. This is suitable if the
 Wireless communications between devices are mostly done through the use of the Wi-Fi/internet. This is the main backbone of the Internet of Things and how embedded systems like smartphones or wearable devices can send data to another device of the same kind. In this type of communication, wires do not matter, making proximity of devices longer.
 
 There are several ways to establish wireless communications, but this article will mainly focus on a simple messaging protocol called MQTT which stands for Message Queuing Telemetry Transport. MQTT is a standard messaging protocol of IoT (Internet of Things) devices (MQTT.org, 2022). The said protocol is utilized in machine-to-machine communication using a simple publish/subscribe communication pattern (Bernstein et al., 2021).
+
+## Publish/Subscribe Communication Pattern of MQTT
+
