@@ -84,8 +84,8 @@ with open('coords.csv', mode='w', newline='') as f:
 
 These blocks of code create a new CSV file, “coords.csv”, which has 2005 columns:
 
-- 1 column for the Class name
-- 501*4 columns for the 501 landmarks of body (pose) and face:
+- 1 column for the Class name.
+- 501*4 columns for the 501 landmarks of body (pose) and face.
     - We multiply by 4 for the x, y, z coordinates and visibility (which means if a landmark is present in the frame or not: can take 0 or 1 value).
 
 For those who are interested in knowing where those 501 landmarks come from, here is a breakdown:
