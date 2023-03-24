@@ -69,7 +69,9 @@ $ conda deactivate
 The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets.
 
 **Link to full code:**
+<br>
 [ESP32 as the publisher code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_esp32_publisher.ino)
+<br>
 [Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
 
 ## Instructions for ESP32
