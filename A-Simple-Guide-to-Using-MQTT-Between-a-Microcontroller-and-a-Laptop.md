@@ -28,3 +28,36 @@ In the above diagram, three components can be seen: publisher, subject, and subs
 Subscriber receives data from publisher.
 
 This is a high-level description of how MQTT works. The major component of MQTT is the broker which allows the publisher and subscriber to communicate to each other. The MQTT broker takes the messages published by the publisher, filters these messages according to their subjects/topics, and then proceeds to send them to the subscribers (Chaurasia, 2020).
+
+## Tutorial
+
+In this tutorial, we will enable an ESP32 microcontroller to send data to a laptop using MQTT. The data that will be sent for this tutorial is a simple integer, but these data can easily be replaced by sensor or telemetry values.
+
+There are two MQTT broker that can be used in these tutorial. They are both open-source – [test.mosquitto.org](https://test.mosquitto.org/) or [mqtt.eclipseprojects.io](http://mqtt.eclipseprojects.io/).
+
+At the end of this tutorial, one will be able to establish an MQTT connection between an ESP32 microcontroller and a Laptop.
+
+## Materials Needed (Hardware and Software)
+
+1. Laptop
+2. ESP32 Microcontroller
+3. Python3 Installed in your Laptop
+4. Arduino IDE
+5. WiFi with known SSID and Password (not 5G)
+6. Directory in your Laptop where you want to store the contents of this tutorial call it MQTT_Basic
+
+## Setting up the Laptop
+
+Install and download [Miniconda](https://conda.io/miniconda.html) in accordance with your Operating System.
+Create an environment in your Laptop and install the MQTT library for Python. This can be done by executing the following commands (macOS):
+$ cd [path to MQTT_Basic directory]
+$ conda update conda
+$ conda create -n yourenvname python
+$ conda activate yourenvname
+$ pip install paho-mqtt
+$ conda deactivate
+
+## Setting up the Arduino IDE
+
+1. Add ESP32 boards in your Arduino. Follow this [tutorial](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/).
+2. Install the PubSubClient by Nick O’Leary
