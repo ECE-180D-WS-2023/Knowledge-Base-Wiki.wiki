@@ -1,12 +1,12 @@
 # Introduction to R
 By: Terry Hu
 
-This guide is here to help students quickly catch up with R syntax and how to use RStudio, now known as Posit, as well as help others learn the language.
+This guide is here to help with R syntax and how to use RStudio, now known as Posit.
 
 ## History
-R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available as a Free Software under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. R is designed as a statistical programming language, so it is not as versatile as general purpose languages such as Python or C++, but may be much more effective at statistical applications such as the handling of large datasets and storage, operations on arrays and matrices, data analysis and data visualization. 
+R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. As a statistical programming language, R lacks the versatility of general purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
 
-Furthermore, R is well documented and has a large number of packages which can be added to extend the functionalities. R also allows users to write their own functions which largely increases the flexibility of the language. For advance programmers, R allows code written in C/C++ to be called and for the objects in R to be manipulated by the C/C++ code. 
+R's core development team has been committed to documentation, and with continual dedication from the R community, core R libraries and functions are cataloged. Many packages and libraries exists for the language, and users can also write their own functions, increasing its flexibility. For advance programmers, R allows code written in C/C++ to be called and for the objects in R to be manipulated by the C/C++ code. 
 
 One of the most common environments to run R is RStudio, which is now know as Posit; RStudio will be the IDE for which this wiki uses (but feel free to use other environments as well). 
 
@@ -22,7 +22,7 @@ Below is a short list of R syntax that users of other languages may need to take
 * R can also be space sensitive
 
 # R data structures
-R, like many other programming languages, have data structures. The main types of data structures in R are: vectors, matrices, arrays, lists and data frames. The first three are similar, but only differ in their dimensionality. Vectors are usually 1-D, matrices 2-D, and array of n-D. Below we can have a look at these data structures and and how to use them. Unlike other many programming languages, the type of data structure need not be declared in front of the variable assignment (though you can), but rather R interprets the data structure often through the parameters passed in. 
+R, like many other programming languages, has data structures. The main types of data structures in R are: vectors, matrices, arrays, lists and data frames. The first three are similar, but only differ in their dimensionality. Vectors are usually 1-D, matrices 2-D, and array of n-D. Below we can have a look at these data structures and and how to use them. Unlike other programming languages, the data structure need not be declared in front of the variable assignment (though you can), but rather R interprets the data structure often through the parameters passed in. 
 
 Below are some of the basic data structures in R and how to use and declare them. 
 
