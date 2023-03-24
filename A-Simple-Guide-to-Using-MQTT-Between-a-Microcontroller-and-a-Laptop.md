@@ -66,9 +66,9 @@ $ conda deactivate
 
 ## Understanding the Code
 
-The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets.
+The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets. The full code has comments inside that makes it easier to understand.
 
-**Link to full code:**
+**Links to full code:**
 <br>
 [ESP32 as the publisher code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_esp32_publisher.ino)
 <br>
@@ -102,6 +102,8 @@ const char *topic = "test/topic";   // Enter your topic name here
 
 _Note:_ Choose a topic as unique as possible, and by convention, label topics with front slash: **this/is/a/unique/topic**
 
+### Publishing Data
+
 Codes in the setup() section of the code are mainly for setting up the baudrate, connecting to WiFi, and connecting to the MQTT broker. The main codes for publishing to a subscriber are inside the loop() function.
 
 In the code snippet below, the function _client.publish()_ sends a data which is the integer **1** to any subsriber subscribed to the **topic** specified as the function's argument. The function _client.loop()_ manages the outgoing and incoming data/messages buffer of the MQTT. In short, it maintains network traffic flow with the broker.
@@ -132,7 +134,7 @@ client.subscribe("test/topic", qos=1)
 client.connect_async('mqtt.eclipseprojects.io')
 ```
 
-### Receiving Messages
+### Receiving Data
 
 The function on_message() is used as the default message callback. This means that we receive any data from the topic we subscribed using this function. The most important parameter here that we use is the object **message**. It contains several flags in which you can access. For instance, we use **message.payload** to get the data corresponding to the topic that we are subscribed to and **message.topic** to get the topic in which received the data with
 
