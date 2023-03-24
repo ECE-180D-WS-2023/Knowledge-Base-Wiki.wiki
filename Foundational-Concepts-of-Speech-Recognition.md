@@ -1,7 +1,9 @@
 # Speech Recognition: Foundational Concepts from a Biological Perspective
 ## Intro
 With the many computing advancements during the last 10-15 years, neural networks and deep learning have greatly advanced machine learning (ML) and its applications to many human-like tasks. One such avenue is in regards to speech recognition and tools such as Siri, Google Assistant and Alexa to name a few are readily available to the public. These tools were made possible due to vast amounts of data but numbers alone are not sufficient when creating ML applications. It wouldn’t be a stretch to say that the data itself and specifically the features in question play a much larger role. What better place to look than us humans ourselves?
-![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/neil_speech_model.png)  
+|![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/neil_speech_model.png)  |
+|:--:|
+| *Human Speech Transmission/Reception* |
 
 
 ## Speech Production (Vocal Cords/Vocal Tract)
