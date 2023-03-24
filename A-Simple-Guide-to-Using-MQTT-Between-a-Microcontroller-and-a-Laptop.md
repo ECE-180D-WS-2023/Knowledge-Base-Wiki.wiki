@@ -48,8 +48,8 @@ At the end of this tutorial, one will be able to establish an MQTT connection be
 
 ## Setting up the Laptop
 
-Install and download [Miniconda](https://conda.io/miniconda.html) in accordance with your Operating System.
-Create an environment in your Laptop and install the MQTT library for Python. This can be done by executing the following commands (macOS):
+1. Install and download [Miniconda](https://conda.io/miniconda.html) in accordance with your Operating System.
+2. Create an environment in your Laptop and install the MQTT library for Python. This can be done by executing the following commands **(macOS)**:
 ```
 $ cd [path to MQTT_Basic directory]
 $ conda update conda
