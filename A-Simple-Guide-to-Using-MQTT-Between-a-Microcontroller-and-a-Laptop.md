@@ -164,15 +164,19 @@ Ultimately, there are two ways when it comes to establishing a communication bet
 
 ## References
 
-References
 Bernstein, C., Brush, K., & Gillis, A. S. (2021, January 27). What is MQTT and how does it work? IoT Agenda. Retrieved February 8, 2023, from https://www.techtarget.com/iotagenda/definition/MQTT-MQ-Telemetry-Transport
 <br>
+<br>
 Hertz, Daniel. “Should I Use a Wired or Wireless Connection in My Project?: Custom.” Maker Pro, Maker Pro, 31 Jan. 2019, https://maker.pro/custom/tutorial/should-i-use-a-wired-or-wireless-connection-in-my-project.
-<br> 
+<br>
+<br>
 MQTT.org. (2022). The standard for IOT messaging. MQTT. Retrieved February 8, 2023, from https://mqtt.org/
+<br>
 <br>
 Rothuis, A. (2018, October 7). Messaging Pattern: Publish-Subscribe. A. ROTHUIS. Retrieved February 8, 2023, from https://www.arothuis.nl/posts/messaging-pub-sub/
 <br>
+<br>
 Chaurasia, A. (2020, November 15). Wired communication protocols in IOT - Pianalytix - machine learning. Pianalytix. Retrieved February 10, 2023, from https://pianalytix.com/wired-communication-protocols-in-iot/
+<br>
 <br>
 “What Is the Internet of Things (IOT)?” What Is the Internet of Things (IoT)?, https://www.oracle.com/internet-of-things/what-is-iot/. 
