@@ -43,3 +43,5 @@ https://www.analyticsvidhya.com/blog/2022/03/a-comprehensive-overview-on-automat
 Rabiner, L. R., & Schafer, R. W. (2011). Theory and applications of Digital Speech Processing. Pearson/Prentice Hall.   
 
 Abeer, A (2023) ECE M214A Lecture Slides
+
+Word Count: 1332
