@@ -16,5 +16,7 @@ There are several ways to establish wireless communications, but this article wi
 
 ## Publish/Subscribe Communication Pattern of MQTT
 
+<p align="center">
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/publish-subscribe.png" width="800">
+</p>
 
