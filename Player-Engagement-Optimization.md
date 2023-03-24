@@ -67,7 +67,7 @@ During gameplay, random events with set probabilities can have the likeliness of
 way to drive up player satisfaction[^3]. With real-time analytics, a game can recognize that a player has had a string of bad luck 
 or experienced multiple consecutive losses. The game can then act upon that trend of negative experiences by forcing the probability of a positive event occurring to keep the player interested in the game. This can take form in things like random loot chests found in the game world that might contain rare equipment or a random chance of a critical hit during combat that results in the enemy taking a larger than normal amount of damage. This fixing of chance can be either visible to the player or hidden, depending on what the developer is attempting to accomplish. Most of the time it should not be noticeable to the player that the game is fixing things in the background but there are times where showing the game is adjusting odds can have a positive effect. For example, if a player has a chance to open a crate with a low chance of obtaining a rare item, the game might show that the chance of obtaining a rare item has increased over the last time. This will encourage the player to continue to engage with the game so that they can try to find an additional source of loot and have an improved chance of obtaining the rare item.  
 
-###Conclusion
+### Conclusion
 
 When developing a game, solving how to get players engaged is the penultimate problem. Design choices should be made to provide players with an 
 enjoyable experience they want to invest their time into. Technical issues and poor gameplay design are the biggest factors that negatively affect 
