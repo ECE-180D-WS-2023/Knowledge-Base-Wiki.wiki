@@ -22,7 +22,7 @@ Below is a short list of R syntax that users of other languages may need to take
 * R can also be space sensitive
 
 # R data structures
-R, like many other programming languages, has data structures. The main types of data structures in R are: vectors, matrices, arrays, lists and data frames. The first three are similar, but only differ in their dimensionality. Vectors are usually 1-D, matrices 2-D, and array of n-D. Below we can have a look at these data structures and and how to use them. Unlike other programming languages, the data structure need not be declared in front of the variable assignment (though you can), but rather R interprets the data structure often through the parameters passed in. 
+R, like many other programming languages, has data structures. The main types of data structures in R are: vectors, matrices, arrays, lists and data frames. The first three are similar, but differ only in their dimensionality. Vectors are usually 1-D, matrices 2-D, and array n-D. Unlike other programming languages, the data type need not be declared in front of the variable assignment (though you can); rather R interprets the data structure, often through the parameters passed in. 
 
 Below are some of the basic data structures in R and how to use and declare them. 
 
@@ -71,8 +71,8 @@ cars<-list("Taycan", 911L, "A45S", TRUE)
 ```
 In this example, the list consists of two strings ("Taycan" and "A45S") a integer (911) and a boolean (TRUE).
 * You can store a list inside a list
-* Just like everything else, you should use assignment operator to create list
-* To see the structure of a list use `str()` function
+* Just like everything else, you should use the assignment operator to create a list
+* To see the structure of a list, use `str()` function
 ```{r}
 str (cars)
 ```
