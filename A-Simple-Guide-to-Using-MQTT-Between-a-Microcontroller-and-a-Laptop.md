@@ -63,3 +63,87 @@ $ conda deactivate
 
 1. Add ESP32 boards in your Arduino. Follow this [tutorial](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/).
 2. Install the PubSubClient by Nick O’Leary
+
+## Understanding the Code
+
+The code section is divided into two, the ESP32 side and the laptop side. In this tutorial, the ESP32 side will be the publisher and the laptop will be the subscriber.
+
+### ESP32 Side
+
+### Enter your WiFi credentials (lines 7 to 8)
+
+```
+const char *ssid = "";      // Enter your WiFi name
+const char *password = "";  // Enter WiFi password
+```
+
+_Note:_ Some WiFis my not allow your ESP32 to connect to the internet. Common WiFis that incur this issues are **public WiFis and ones that are 5G**. Using a non-5G private WiFi or a mobile hotspot works best.
+
+### Choose your MQTT Broker by uncommenting one of the two lines below (lines 13 and 14)
+
+```
+// const char *mqtt_broker = "test.mosquitto.org";
+const char *mqtt_broker = "mqtt.eclipseprojects.io";
+```
+
+_Note:_ If one broker does not connect, try the other.
+
+### Enter your topic/subject (line 16)
+
+```
+const char *topic = "test/topic";   // Enter your topic name here
+```
+
+_Note:_ Choose a topic as unique as possible, and by convention, label topics with front slash: **this/is/a/unique/topic**
+
+Codes in the setup() section of the code are mainly for setting up the baudrate, connecting to WiFi, and connecting to the MQTT broker. The main codes for publishing to a subscriber are inside the loop() function.
+
+In the code snippet below, the function _client.publish()_ sends a data which is the integer **1** to any subsriber subscribed to the **topic** specified as the function's argument. The function _client.loop()_ manages the outgoing and incoming data/messages buffer of the MQTT. In short, it maintains network traffic flow with the broker.
+
+```
+client.publish(topic, 1);
+client.loop();
+```
+
+The full code can be seen here: Link<Link>
+
+Upload this full code to your ESP32 using the Arduino IDE.
+
+## Instructions for Laptop
+
+### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 41 and 12).
+
+```
+// const char *mqtt_broker = "test.mosquitto.org";
+const char *mqtt_broker = "mqtt.eclipseprojects.io";
+```
+
+_Note:_ If one broker does not connect, try the other.
+
+### Enter your topic/subject (line 16)
+
+```
+client.subscribe("test/topic", qos=1)
+...
+client.connect_async('mqtt.eclipseprojects.io')
+```
+
+### Receiving Messages
+
+The function on_message() is used as the default message callback. This means that we receive any data from the topic we subscribed using this function. The most important parameter here that we use is the object **message**. It contains several flags in which you can access. For instance, we use **message.payload** to get the data corresponding to the topic that we are subscribed to and **message.topic** to get the topic in which received the data with
+
+```
+def on_message(client, userdata, message):
+ print('Received message: "' + str(message.payload) + '" on topic "' +
+       message.topic + '" with QoS ' + str(message.qos))
+```
+
+### Running
+
+Make sure that your laptop is connected to the internet and that you are in the conda environment that you created during the setup. This can be done by executing the following commands (macOS):
+
+```
+$ cd [path to MQTT_Basic directory]
+$ conda activate yourenvname
+$ python3 mqtt_laptop_subscriber.py
+```
