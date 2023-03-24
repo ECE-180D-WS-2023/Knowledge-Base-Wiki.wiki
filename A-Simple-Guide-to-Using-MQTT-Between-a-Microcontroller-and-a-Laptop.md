@@ -74,7 +74,7 @@ The MQTT code tutorial will be divided into two sections, the ESP32 side and the
 <br>
 [Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
 
-## ESP32 Side
+## ESP32 Side (Arduino C/C++)
 
 ### Enter your WiFi credentials (lines 7 to 8)
 
@@ -116,18 +116,9 @@ client.loop();
 ### Upload the full code
 You can see the instructions for uploading a sketch/code to your ESP32 [here](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE).
 
-## Laptop Side
+## Laptop Side (Python)
 
-### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 41 and 12).
-
-```
-// const char *mqtt_broker = "test.mosquitto.org";
-const char *mqtt_broker = "mqtt.eclipseprojects.io";
-```
-
-_Note:_ If one broker does not connect, try the other.
-
-### Enter your topic or subject (line 16)
+### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 12 and 41).
 
 ```
 client.subscribe("test/topic", qos=1)
@@ -145,9 +136,9 @@ def on_message(client, userdata, message):
        message.topic + '" with QoS ' + str(message.qos))
 ```
 
-### Running
+### Running Code
 
-Make sure that your laptop is connected to the internet and that you are in the conda environment that you created during the setup. This can be done by executing the following commands (macOS):
+After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and antivate conda environment that you created during the setup. This can be done by executing the following commands **(macOS)**:
 
 ```
 $ cd [path to MQTT_Basic directory]
