@@ -1,4 +1,4 @@
-# Player Engagement
+# Player Engagement Optimization
 by Noah Molloy
 
 The most popular games are marked by their ability to capture players' attention. Long and frequent play sessions are characteristic of games with good player engagement. **Player engagement** (sometimes called **player retention, player churn, player attrition, or player turnover**) is
@@ -50,18 +50,12 @@ Many modern game engines include real-time analytical capabilities. Unity is one
 
 ### Win/Success Rate
 
-Contrary to what intuitively seems to make the most sense, players winning in a game too much may end up less engaged than other 
+Contrary to what intuitively makes the most sense, players winning in a game too much may end up less engaged than other 
 players. While it's obvious that players that are constantly losing will want to stop playing, players that continue to win may 
-end up feeling unsatisfied with the game[^1]. They might feel that they have already mastered the mechanics of the game and 
-that there is no reason to invest their time to improve at the game.
+end up feeling unsatisfied with the game[^1]. They might feel that they have already mastered the game mechanics and 
+that there is no reason to invest their time to improve.
 
-In a scenario where players participate in a game set where the outcome can either be a win, draw, or loss, the most likely 
-string of game outcomes to cause a player to stop playing is three straight losses in a row. Interestingly, the second most 
-likely string of game outcomes to cause a player to stop is two consecutive wins and an ending loss. In general, if the last 
-game in the set is a loss, there is a higher chance of a player becoming disinterested with the game. The strings of game 
-outcomes to least likely cause a player to stop playing are combinations of wins, draws, and losses where the last game in a set 
-is either a win or a draw. Infact, a player who experienced two consecutive losses and an ending win is actually more likely to 
-continue to play versus the two wins one loss case.
+An Electronic Arts funded research project conducted jointly by UCLA and Northeastern University discovered how to minimize churn and increase player retention. In a scenario where players participate in a game set where the outcome can either be a win, draw, or loss, the most likely string of outcomes to cause a player to stop playing is three straight losses in a row. Interestingly, the second most likely string of game outcomes to cause a player to stop is two consecutive wins and an ending loss. In general, if the last game in the set is a loss, there is a higher chance of a player becoming disinterested. The strings of outcomes to least likely cause a player to stop playing are combinations of wins, draws, and losses where the last game in a set is either a win or a draw. In fact, a player who experienced two consecutive losses and an ending win is actually more likely to continue to play versus the two wins one loss case. 
 
 ### Fixed Random Chance
 
