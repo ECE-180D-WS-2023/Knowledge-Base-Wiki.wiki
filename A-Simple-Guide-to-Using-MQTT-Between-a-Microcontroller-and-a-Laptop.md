@@ -124,7 +124,7 @@ const char *mqtt_broker = "mqtt.eclipseprojects.io";
 
 _Note:_ If one broker does not connect, try the other.
 
-### Enter your topic/subject (line 16)
+### Enter your topic or subject (line 16)
 
 ```
 client.subscribe("test/topic", qos=1)
