@@ -62,20 +62,20 @@ will be a 4-bit code, and so on.
 <img src="https://user-images.githubusercontent.com/86812720/227386060-0cfadf57-7704-4d01-b3c6-7f37d7d369d6.png" width="500" height="200">
 
 
-**Figure 3. Architectural trade-offs: Convention Time.**
+**Figure 3. Architectural trade-offs: Convention Time vs Resolution.**
 
 From the figure 3, The convention time of a flash converter remains relatively unchanged even when the resolution is increased, while the conversion time for SAR or pipelined converters increases proportionally with an increase in resolution. For integrating ADCs, the conversion time doubles with each additional bit of resolution. 
 
 <img src="https://user-images.githubusercontent.com/86812720/227386095-0f6925fa-5fea-4546-8974-e1b6003dc462.png" width="500" height="200">
 
-**Figure 4. Architectural trade-offs: Component matching.**
+**Figure 4. Architectural trade-offs: Component matching vs Resolution.**
 
 
 To ensure accurate and consistent results, each comparator in a Flash ADC must have similar characteristics and behave identically, which is known as component matching. The level of component matching in the circuit affects the resolution of a flash ADC, which is typically limited to around 8 bits due to matching requirements. However, calibration and trimming can be used to improve matching. From the figure 4, The component matching requirements double with each increase in bit resolution for a flash ADC, which also applies to SAR, pipelined, and integrating converters. 
 
 <img src="https://user-images.githubusercontent.com/86812720/227386126-991d4516-fcc5-4358-992e-26120752e51c.png" width="500" height="200">
 
-**Figure 5. Architectural trade-offs: Complexity.**
+**Figure 5. Architectural trade-offs: Complexity vs Resolution.**
 
 
 From the figure 5, in terms of die size, cost, and power consumption, the size of the ADC core circuitry and power consumption for flash converters both double with each additional bit of resolution. For SAR, pipelined, and sigma-delta ADCs, the die size increases proportionally with resolution, but the die size of an integrating converter remains largely unchanged. Additionally, an increase in die size also leads to an increase in cost.
