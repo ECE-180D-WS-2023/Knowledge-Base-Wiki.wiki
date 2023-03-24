@@ -145,3 +145,13 @@ $ cd [path to MQTT_Basic directory]
 $ conda activate yourenvname
 $ python3 mqtt_laptop_subscriber.py
 ```
+
+## Expected Output
+
+Once each respective code is uploaded or executed. The integer 1 should be received on the laptop side. An example output is below:
+
+```
+Received message 1 on topic test/topic with QoS 1  
+Received message 1 on topic test/topic with QoS 1  
+Received message 1 on topic test/topic with QoS 1  
+```
