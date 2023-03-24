@@ -37,7 +37,7 @@ There are two MQTT broker that can be used in these tutorial. They are both open
 
 At the end of this tutorial, one will be able to establish an MQTT connection between an ESP32 microcontroller and a Laptop.
 
-## Materials Needed (Hardware and Software)
+### Materials Needed (Hardware and Software)
 
 1. Laptop
 2. ESP32 Microcontroller
@@ -46,7 +46,7 @@ At the end of this tutorial, one will be able to establish an MQTT connection be
 5. WiFi with known SSID and Password (not 5G)
 6. Directory in your Laptop where you want to store the contents of this tutorial call it MQTT_Basic
 
-## Setting up the Laptop
+### Setting up the Laptop
 
 1. Install and download [Miniconda](https://conda.io/miniconda.html) in accordance with your Operating System.
 2. Create an environment in your Laptop and install the MQTT library for Python. This can be done by executing the following commands **(macOS)**:
@@ -59,12 +59,12 @@ $ pip install paho-mqtt
 $ conda deactivate
 ```
 
-## Setting up the Arduino IDE
+### Setting up the Arduino IDE
 
 1. Add ESP32 boards in your Arduino. Follow this [tutorial](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/).
 2. Install the PubSubClient by Nick O’Leary
 
-## Understanding the Code
+### Understanding the Code
 
 The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets. The full code has comments inside that makes it easier to understand.
 
@@ -74,9 +74,9 @@ The MQTT code tutorial will be divided into two sections, the ESP32 side and the
 <br>
 [Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
 
-## ESP32 Side (Arduino C/C++)
+### ESP32 Side (Arduino C/C++)
 
-### Enter your WiFi credentials (lines 7 to 8)
+#### Enter your WiFi credentials (lines 7 to 8)
 
 ```
 const char *ssid = "";      // Enter your WiFi name
@@ -85,7 +85,7 @@ const char *password = "";  // Enter WiFi password
 
 _Note:_ Some WiFis my not allow your ESP32 to connect to the internet. Common WiFis that incur this issues are **public WiFis and ones that are 5G**. Using a non-5G private WiFi or a mobile hotspot works best.
 
-### Choose your MQTT Broker by uncommenting one of the two lines below (lines 13 and 14)
+#### Choose your MQTT Broker by uncommenting one of the two lines below (lines 13 and 14)
 
 ```
 // const char *mqtt_broker = "test.mosquitto.org";
@@ -94,7 +94,7 @@ const char *mqtt_broker = "mqtt.eclipseprojects.io";
 
 _Note:_ If one broker does not connect, try the other.
 
-### Enter your topic/subject (line 16)
+#### Enter your topic/subject (line 16)
 
 ```
 const char *topic = "test/topic";   // Enter your topic name here
@@ -102,7 +102,7 @@ const char *topic = "test/topic";   // Enter your topic name here
 
 _Note:_ Choose a topic as unique as possible, and by convention, label topics with front slash: **this/is/a/unique/topic**
 
-### Publishing Data
+#### Publishing Data
 
 Codes in the setup() section of the code are mainly for setting up the baudrate, connecting to WiFi, and connecting to the MQTT broker. The main codes for publishing to a subscriber are inside the loop() function.
 
@@ -113,12 +113,12 @@ client.publish(topic, 1);
 client.loop();
 ```
 
-### Upload the full code
+#### Upload the full code
 You can see the instructions for uploading a sketch/code to your ESP32 [here](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE).
 
-## Laptop Side (Python)
+### Laptop Side (Python)
 
-### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 12 and 41).
+#### Choose the **same MQTT Broker and topic** that you used in the ESP32 code (lines 12 and 41).
 
 ```
 client.subscribe("test/topic", qos=1)
@@ -126,7 +126,7 @@ client.subscribe("test/topic", qos=1)
 client.connect_async('mqtt.eclipseprojects.io')
 ```
 
-### Receiving Data
+#### Receiving Data
 
 The function on_message() is used as the default message callback. This means that we receive any data from the topic we subscribed using this function. The most important parameter here that we use is the object **message**. It contains several flags in which you can access. For instance, we use **message.payload** to get the data corresponding to the topic that we are subscribed to and **message.topic** to get the topic in which received the data with
 
@@ -136,7 +136,7 @@ def on_message(client, userdata, message):
        message.topic + '" with QoS ' + str(message.qos))
 ```
 
-### Running Code
+#### Running Code
 
 After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and antivate conda environment that you created during the setup. This can be done by executing the following commands in your terminal **(macOS)**:
 
