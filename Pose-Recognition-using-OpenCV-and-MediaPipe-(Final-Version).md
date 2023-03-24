@@ -90,12 +90,12 @@ These blocks of code create a new CSV file, “coords.csv”, which has 2005 col
 
 For those who are interested in knowing where those 501 landmarks come from, here is a breakdown:
 
-- 468 come from MediaPipe [Face Mesh](https://google.github.io/mediapipe/solutions/face_mesh.html) (Face Landmarks)
+- 468 come from MediaPipe [Face Mesh](https://google.github.io/mediapipe/solutions/face_mesh.html) (Face Landmarks).
 
     ![face_mesh_ar_effects](https://user-images.githubusercontent.com/74027562/225495040-36079024-93b3-4b93-b039-6621c99904cc.gif)
 
     
-- 33 come from MediaPipe [Pose](https://google.github.io/mediapipe/solutions/pose.html) (Pose Landmarks)
+- 33 come from MediaPipe [Pose](https://google.github.io/mediapipe/solutions/pose.html) (Pose Landmarks).
 
     ![pose_tracking_full_body_landmarks](https://user-images.githubusercontent.com/74027562/225494330-971c0738-c0a8-419e-827a-a6f20f0f6862.png)
     
