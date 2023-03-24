@@ -113,7 +113,8 @@ client.publish(topic, 1);
 client.loop();
 ```
 
-Upload this full code to your ESP32 using the Arduino IDE.
+### Upload the full code
+You can see the instructions for uploading a sketch/code to your ESP32 [here](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE).
 
 ## Laptop Side
 
