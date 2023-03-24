@@ -84,7 +84,7 @@ with open('coords.csv', mode='w', newline='') as f:
 
 These blocks of code create a new CSV file, “coords.csv”, which has 2005 columns:
 
-- 1 column for the Class name.
+- 1 column for the class name.
 - 501*4 columns for the 501 landmarks of body (pose) and face.
     - We multiply by 4 for the x, y, z coordinates and visibility (which means if a landmark is present in the frame or not: can take 0 or 1 value).
 
@@ -210,7 +210,7 @@ X = df.drop('class', axis=1)
 y = df['class']
 ```
 
-Here X represents all the features from “coords.csv” excluding the Class name, while y represents the class name.
+Here X represents all the features from “coords.csv” excluding the class name, while y represents the class name.
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1234)
