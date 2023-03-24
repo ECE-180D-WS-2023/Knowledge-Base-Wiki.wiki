@@ -1,7 +1,7 @@
 # Introduction to R
 By: Terry Hu
 
-This guide is here to help with R syntax and how to use RStudio, now known as Posit.
+This guide is here to help with R syntax and how to use RStudio, now known as Posit. By copying the code in the code blocks, you will be able to follow along this tutorial. 
 
 ## History
 R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. As a statistical programming language, R lacks the versatility of general purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
@@ -222,7 +222,7 @@ penguins %>%
 
 
 ## GGPLOT2
-GGPLOT2 is one of the most widely used package and function to create visuals in R. There is extensive support which will allow the user to manipulate different parts of the visualization process to allow the user to create a graphs that help them tell the story they want to tell. In this section, we will see some basic functions of ggplot2 and how to use it to come up with stunning visualizations of data.
+GGPLOT2 is one of the most widely used package to create visuals in R. There is extensive support which will allow the user to manipulate different parts of the visualization process to create graphs that help them tell the story they want. In this section, we will see some basic functions of ggplot2 and how to come up with stunning visualizations of data.
 
 
 Remember to install the package first with `install.packages("ggplot2")`
@@ -350,6 +350,8 @@ plot(pressure)
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
 
+
+#Conclusion
 
 # Sources and Links
 Below is a list of resources that this wiki has allude to or has based information from:
