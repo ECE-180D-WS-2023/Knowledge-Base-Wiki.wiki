@@ -6,11 +6,11 @@ Virtual assistants such as Siri, and Alexa have become an integral part of our d
 
 These AI assistants rely on complex speech recognition algorithms to transcribe and interpret our speech and respond appropriately. However, the most fundamental task they must accomplish is detecting their 'wake word' and the following phrase to preprocess and send the relevant data to a cloud server [[2]](https://towardsdatascience.com/how-amazon-alexa-works-your-guide-to-natural-language-processing-ai-7506004709d3).
 
-Although these voice assistants are very impressive, they require an internet connection to process the complex instructions that are given to it. But what if you wanted to use speech recognition in an offline environment for your capstone project? Well..you're in luck! There is a ready-made solution for speech reconition that doesn't require much technical skill and works offline called **Vosk**. Although the accuracy for many of these models are not as good as the models used by the tech giant voice assistants, it is good enough to use for your capstone project.
+Although these voice assistants are very impressive, they require an internet connection to process the complex instructions that are given to it. But what if you wanted to use speech recognition in an offline environment for your capstone project? Well...you're in luck! There is a ready-made solution for speech reconition that doesn't require much technical skill and works offline called **Vosk**. Although the accuracy for many of these models are not as good as the models used by the tech giant voice assistants, it is good enough to use for your capstone project.
 
 ## What is vosk?
 
-Vosk is an open-source, free, and offline speech recognition toolkit that was forked from [CMU Sphinx](https://cmusphinx.github.io/). It has implementations in many languages including Andriod, C, IOS, and Python as well as language models in 16 different languages. For simplicity, we will be using the Python for this tutorial.
+Vosk is an open-source, free, and offline speech recognition tool kit that was forked from [CMU Sphinx](https://cmusphinx.github.io/). It has implementations in many languages including Android, C, IOS, and Python as well as language models in 16 different languages. For simplicity, we will be using the Python for this tutorial.
 
 | **Some Pros:** | **Some Cons:** |
 | :---: | :---: |
@@ -51,11 +51,11 @@ To verify the installation, clone the [vosk-api github repo](https://github.com/
 python test_microphone.py
 ```
 
-You will notice that `vosk-model-small-en-us-0.15.zip` will download. This model works well for most cases that one would have to use. However, if you notice that the accuracy for the model is unacceptable, you can download larger models [online](https://alphacephei.com/vosk/models) and tradeoff speed for accuracy. If the larger model is still unacceptable, you can create and train your own model by following the instructions at the bottom of the [Models page](https://alphacephei.com/vosk/models) of the official documentation. We will leave this exercise to the reader
+You will notice that `vosk-model-small-en-us-0.15.zip` will download. This model works well for most cases that one would have to use. However, if you notice that the accuracy for the model is unacceptable, you can download larger models [online](https://alphacephei.com/vosk/models) and tradeoff speed for accuracy. If the larger model is still unacceptable, you can create and train your own model by following the instructions at the bottom of the [Models page](https://alphacephei.com/vosk/models) of the official documentation. We will leave this exercise to the reader.
 
 ## Making a Custom Speech Recogntion Script
 
-Now let's make a script that detects a set of key words. Create a new file with the editor of your choice in the directory of your choice. We recommend that you follow along step-by-step with the tutorial to understand the code more thuroughly, but if you are in a rush, the complete code is at the [bottom of the article.](#complete-code)
+Now let's make a script that detects a set of key words. Create a new file with the editor of your choice in the directory of your choice. We recommend that you follow along step-by-step with the tutorial to understand the code more thoroughly, but if you are in a rush, the complete code is at the [bottom of the article.](#complete-code)
 
 We are first going to add our imports:
 
@@ -241,7 +241,7 @@ try:
             # Get the top of the queue and pass through our recognizer
             data = q.get()
             
-            # If our recognizer completed it's prediction for the given phrase
+            # If our recognizer completed its prediction for the given phrase
             # it sets rec.AcceptWaveform to True and stores the result in 
             # rec.Result
             if rec.AcceptWaveform(data):
@@ -267,12 +267,16 @@ try:
                             print(f"COMMAND {word} DETECTED!")
                     prev_guess = rtguess
 
-# Exit nicely on Keyboard Interupt, else print exception name and message
+# Exit nicely on Keyboard Interrupt, else print exception name and message
 except KeyboardInterrupt:
     print("\nDone")
 except Exception as e:
     print(type(e).__name__ + ": " + str(e))
 ```
+
+## Wrapping Up
+
+ Now you are on the road to becoming a master of speech recognition! From providing access to the disabled community to checking the weather, speech recognition has seemingly infinite applications and will only get faster and more accurate with time. We hope you learned something useful with this tutorial. Coding rules!
 
 ## Further Reading and Resources
 
