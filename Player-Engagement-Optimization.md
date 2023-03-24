@@ -1,12 +1,10 @@
 # Player Engagement
+by Noah Molloy
 
-**Player engagement** (sometimes called **player retention, player churn, player attrition, or player turnover**) is
+The most popular games are marked by their ability to capture players' attention. Long and frequent play sessions are characteristic of games with good player engagement. **Player engagement** (sometimes called **player retention, player churn, player attrition, or player turnover**) is
 a measure of how players positively or negatively experience a game. High amounts of player engagement translates to
 longer play sessions and more player satisfaction. Conversely, low amounts of player engagement results in shorter playtime
 and an overall negative gameplay experience.
-
-The most popular games are marked by their ability to capture players' attention. Long and frequent play sessions are characteristic
-of games with good player engagement. 
 
 ## Engagement Methods
 
@@ -14,17 +12,28 @@ There are several ways to provide players with an engaging experience. These cen
 some aspect of a game, usually chasing some sort of goal. These goals can be fairly abstract or more concrete with clearly communicated
 objectives given to the player by the game. 
 
-### Goals
+### Player Engagement Process
 
-Developing a game with a focus on player engagement starts in the deisgn of the gameplay loop. Developers should carefully consider
-what experiences they have to offer to the player. There are a variety of things developers can give players to pursue during their 
-time with the game. These pursuits can be categorized into two fields, intrinsic objectives and extrinsic objectives[^2]. 
+Player engagement is a process. The player engagement process (PEP)[^2] is a circular link of player states that are directly influenced by game design. Players are first motivated to complete objectives. To complete these objectives they must engage with some activity within the game. Players that participate in the activity experience affect. This affect can be either positive or negative. From here the cycle repeats until the player no longer wishes to interact with the cycle, usually due to one of the link-states being stuck or broken.
+
+####Objectives
+
+Developing a game with a focus on player engagement starts in the design of the gameplay loop. Developers should carefully consider
+what experiences they have to offer to the player. These pursuits can be categorized into two fields, intrinsic objectives and extrinsic objectives[^2]. 
 Intrinsic objectives are player-imposed objectives that offer no direct in-game benefit. Extrinsic objectives are goals set by the 
-game for the player to attempt to achieve. For example, how a player might build a house in the popular game Minecraft is an 
-intrinsic objective. Players can fashion their house to whatever style they may like or might not feel the need to build a house 
-at all.  In the extrinsic case, something like collecting all the coins in a Super Mario level is a goal set by the developers for 
-the player to do. In either case, the player is actively pursuing some kind of goal with the pay-off being some sort of satisfaction
-from playing the game.
+game. For example, how a player might build a house in the popular game Minecraft is an intrinsic objective. Players can fashion their house to whatever style they may like or might not feel the need to build a house at all.  In the extrinsic case, something like collecting all the coins in a Super Mario level is a goal set by the developers. In either case, the player is actively pursuing some goal with the pay-off being some sort of satisfaction.
+
+####Activities
+
+Activities describe the central game mechanics players interact with throughout the game itself. In a golf videogame, a player might need to correctly time their virtual swing to maximize their driving power. 
+
+####Accomplishments
+
+Accomplishments are a way to allow a player to show off what they have achieved in game. These accolades may be tied to completing both intrinsic and extrinsic objectives. In either case, provisions must be made to allow players the ability to distinguish themselves from their peers based on personal performance.
+
+####Affect
+
+Affect refers to the mental or physical state of a player at the end of the PEP cycle. Feelings of satisfaction, physical exhaustion, or frustration are some of the possible affects that may arise from playing. It is important to avoid mechanics that may produce negative affects for players.
 
 
 ### Real-time Analytics
@@ -33,6 +42,11 @@ did not yield the desired results. Player engagement may be restored by the use 
 specific engagement scenarios. When attempting to integrate real-time analytics, it is essential to establish which metrics are 
 important and what weight should be assigned to each category. While every game is different in how they are structured, there 
 are a few core metrics that should be recorded and acted on. 
+
+Another example comes from "Left 4 Dead 2", developed by Valve Corporation. In this 4-player, zombie survival, hack n' slash, shoot-em-up, players are 
+tasked with reaching the end of the level while fighting against hordes of the undead. Despite being released in 2009, the game still boasts player counts that surpass many other modern-day games.  These player counts are sustained by what is known as the "AI-Director"[^4]. This director ensures that each playthrough for a given level is unique and poses enough of a challenge for the players. If the director notices that players are struggling to get through the level, it may spawn more power ups and supplies to aid them. If players are breezing through checkpoints too quickly, it may spawn additional hordes of zombies. This dynamic nature keeps the game feeling fresh and challenging each playthrough.
+
+Many modern game engines include real-time analytical capabilities. Unity is one such engine that enables developers to gain insight on player performance in real-time. However, developers need to be cautious when implementing any real-time service. Machines have finite processing power, which makes the necessity for good resource management essential.
 
 ### Win/Success Rate
 
@@ -67,3 +81,4 @@ chance of obtaining the rare item.
 [^1]: https://web.cs.ucla.edu/~yzsun/papers/WWW17Chen_EOMM
 [^2]: http://www.digra.org/wp-content/uploads/digital-library/11307.06025.pdf
 [^3]: https://opensiuc.lib.siu.edu/cgi/viewcontent.cgi?article=1395&context=gs_rp
+[^4]: https://www.cs.drexel.edu/~santi/teaching/2012/CS680/papers/11%20Secrets%20about%20LEFT%204%20DEAD%E2%80%99s%20AI%20Director%20and%20its%20Procedural%20Zombie%20Population%20%7C%20AiGameDev.com.pdf
