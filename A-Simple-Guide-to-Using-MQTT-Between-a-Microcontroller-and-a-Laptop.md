@@ -155,3 +155,24 @@ Received message 1 on topic test/topic with QoS 1
 Received message 1 on topic test/topic with QoS 1  
 Received message 1 on topic test/topic with QoS 1  
 ```
+
+## Conclusion
+
+This Wiki Article showed how to send a simple integer from an IoT device like the ESP32 to a laptop using a message protocol called MQTT. The codes shown in this tutorial can be extended in such a way that sensor/telemetry values like those outputted by IMU sensors can be sent from the ESP32 to the laptop for processing. At the same time, the tutorial above can also be extended to send data from a laptop to an ESP32 microcontroller.
+
+Ultimately, there are two ways when it comes to establishing a communication between two devices like an ESP32 and a laptop – wired and wireless. The choice between the two modes depends on the application. Nonetheless, the main two factors to consider are proximity and latency.
+
+## References
+
+References
+Bernstein, C., Brush, K., & Gillis, A. S. (2021, January 27). What is MQTT and how does it work? IoT Agenda. Retrieved February 8, 2023, from https://www.techtarget.com/iotagenda/definition/MQTT-MQ-Telemetry-Transport
+<br>
+Hertz, Daniel. “Should I Use a Wired or Wireless Connection in My Project?: Custom.” Maker Pro, Maker Pro, 31 Jan. 2019, https://maker.pro/custom/tutorial/should-i-use-a-wired-or-wireless-connection-in-my-project.
+<br> 
+MQTT.org. (2022). The standard for IOT messaging. MQTT. Retrieved February 8, 2023, from https://mqtt.org/
+<br>
+Rothuis, A. (2018, October 7). Messaging Pattern: Publish-Subscribe. A. ROTHUIS. Retrieved February 8, 2023, from https://www.arothuis.nl/posts/messaging-pub-sub/
+<br>
+Chaurasia, A. (2020, November 15). Wired communication protocols in IOT - Pianalytix - machine learning. Pianalytix. Retrieved February 10, 2023, from https://pianalytix.com/wired-communication-protocols-in-iot/
+<br>
+“What Is the Internet of Things (IOT)?” What Is the Internet of Things (IoT)?, https://www.oracle.com/internet-of-things/what-is-iot/. 
