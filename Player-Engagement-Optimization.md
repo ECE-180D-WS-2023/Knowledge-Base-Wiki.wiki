@@ -59,7 +59,7 @@ An Electronic Arts funded research project conducted jointly by UCLA and Northea
 
 Below is a table of their findings for a three-game set.
 
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/outcomes.png" width="200">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/outcomes.png">
 
 ### Fixed Random Chance
 
