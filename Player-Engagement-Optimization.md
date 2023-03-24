@@ -57,6 +57,10 @@ that there is no reason to invest their time to improve.
 
 An Electronic Arts funded research project conducted jointly by UCLA and Northeastern University discovered how to minimize churn and increase player retention. In a scenario where players participate in a game set where the outcome can either be a win, draw, or loss, the most likely string of outcomes to cause a player to stop playing is three straight losses in a row. Interestingly, the second most likely string of game outcomes to cause a player to stop is two consecutive wins and an ending loss. In general, if the last game in the set is a loss, there is a higher chance of a player becoming disinterested. The strings of outcomes to least likely cause a player to stop playing are combinations of wins, draws, and losses where the last game in a set is either a win or a draw. In fact, a player who experienced two consecutive losses and an ending win is actually more likely to continue to play versus the two wins one loss case. 
 
+Below is a table of their findings for a three-game set.
+
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ucla.png" width="200">
+
 ### Fixed Random Chance
 
 During gameplay, random events with set probabilities can have the likeliness of certain events occurring modified in such a 
