@@ -68,6 +68,45 @@ $ conda deactivate
 
 The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets.
 
-Link to full code:
-ESP32 as the publisher code
-Laptop as the subscriber Code
+**Link to full code:**
+[ESP32 as the publisher code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_esp32_publisher.ino)
+[Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
+
+## Instructions for ESP32
+
+### Enter your WiFi credentials (lines 7 to 8)
+
+```
+const char *ssid = "";      // Enter your WiFi name
+const char *password = "";  // Enter WiFi password
+```
+
+_Note:_ Some WiFis my not allow your ESP32 to connect to the internet. Common WiFis that incur this issues are **public WiFis and ones that are 5G**. Using a non-5G private WiFi or a mobile hotspot works best.
+
+### Choose your MQTT Broker by uncommenting one of the two lines below (lines 13 and 14)
+
+```
+// const char *mqtt_broker = "test.mosquitto.org";
+const char *mqtt_broker = "mqtt.eclipseprojects.io";
+```
+
+_Note:_ If one broker does not connect, try the other.
+
+### Enter your topic/subject (line 16)
+
+```
+const char *topic = "test/topic";   // Enter your topic name here
+```
+
+_Note:_ Choose a topic as unique as possible, and by convention, label topics with front slash: **this/is/a/unique/topic**
+
+Codes in the setup() section of the code are mainly for setting up the baudrate, connecting to WiFi, and connecting to the MQTT broker. The main codes for publishing to a subscriber are inside the loop() function.
+
+In the code snippet below, the function _client.publish()_ sends a data which is the integer **1** to any subsriber subscribed to the **topic** specified as the function's argument. The function _client.loop()_ manages the outgoing and incoming data/messages buffer of the MQTT. In short, it maintains network traffic flow with the broker.
+
+```
+client.publish(topic, 1);
+client.loop();
+```
+
+Upload this full code to your ESP32 using the Arduino IDE.
