@@ -53,3 +53,5 @@ QuinnRadich. “What Is a Machine Learning Model?” Microsoft Learn, [https://l
 [Figure (2)] Jean-Christophe, Chouinard. “K-Nearest Neighbors (KNN) in Python.” JC Chouinard, https://www.jcchouinard.com/k-nearest-neighbors/. 
 
 Hetler, Amanda. “Bard vs. CHATGPT: What's the Difference?” WhatIs.com, TechTarget, 8 Feb. 2023, [https://www.techtarget.com/whatis/feature/Bard-vs-ChatGPT-Whats-the-difference](https://www.techtarget.com/whatis/feature/Bard-vs-ChatGPT-Whats-the-difference).
+
+Word Count: 1005
