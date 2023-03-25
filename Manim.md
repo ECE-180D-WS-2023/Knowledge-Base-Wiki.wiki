@@ -261,6 +261,14 @@ This fades out the square as expected:
 
 </div>
 
+## Closing Remarks
+With just these basics, you know enough to explore and create more useful animations using Manim.
+There are more concept to Manim that will allow you to create more expressive animations, but with
+what we have learned, you would be able to create animations like the one shown in the introduction
+to this article.
+
+The Manim [documention](https://docs.manim.community/en/stable/reference.html) is a great resource that is very thorough in its explanations, so be sure to
+check it out if you want a deeper dive.
 
 ## Sources
 1. https://docs.manim.community/en/stable/index.html#
