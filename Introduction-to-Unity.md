@@ -1,4 +1,4 @@
-George Beltran
+By: George Beltran
 ## Introduction 
 Unity is a cross platform game engine with which more than 50% of the world's games were developed. It is used to develop video games for PC, consoles, mobile devices, and
 websites. Unity provides a user-friendly development environment for creating
