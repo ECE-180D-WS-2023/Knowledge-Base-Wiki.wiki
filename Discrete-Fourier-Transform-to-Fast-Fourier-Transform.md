@@ -14,7 +14,9 @@ $$X[k] = \sum_{n=0}^{N-1} x[n]e^{-jk\omega_0n}$$
 
 where $x[n]$, $X[k]$ are of length $N$ and $\omega_0 = 2\pi/N$
 
-$\omega_0$ is the fundamental frequency of the signal, therefore each $\omega_0k$ corresponds to a different rage of frequencies. To analyze each sample at each frequency, each $x[n]$ is multiplied by the frequency term, $e^{-jk\omega_0n}$. The resulting summation indicated how much each frequency appears in the original signal.
+$\omega_0$ is the fundamental frequency of the signal, therefore each $\omega_0k$ corresponds to a different rage of frequencies. To analyze each sample at each frequency, each $x[n]$ is multiplied by the frequency term, $e^{-jk\omega_0n}$. The resulting summation indicated how much each frequency appears in the original signal[^1].
+
+[^1]: test
 
 For a better understanding, let's look at an example. Suppose we have $x[n] = u[n] - u[n-10]$
 
