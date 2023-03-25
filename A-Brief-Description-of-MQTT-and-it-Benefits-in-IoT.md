@@ -60,6 +60,7 @@ As the IoT market continues to grow, the need for low-computation, low-energy co
 **References**
 
 ***
+Word Count:1793
 
 [1] https://www.mckinsey.com/industries/private-equity-and-principal-investors/our-insights/growing-opportunities-in-the-internet-of-things
 
