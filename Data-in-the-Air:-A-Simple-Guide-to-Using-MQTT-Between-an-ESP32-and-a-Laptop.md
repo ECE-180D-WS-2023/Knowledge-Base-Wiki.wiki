@@ -163,7 +163,7 @@ Received message 1 on topic test/topic with QoS 1
 
 This Wiki Article showed how to send a simple integer from an IoT device like the ESP32 to a laptop using a message protocol called MQTT. The codes shown in this tutorial can be extended in such a way that sensor/telemetry values like those outputted by IMU sensors can be sent from the ESP32 to the laptop for processing. At the same time, the tutorial above can also be extended to send data from a laptop to an ESP32 microcontroller.
 
-Ultimately, there are two ways when it comes to establishing a communication between two devices like an ESP32 and a laptop – wired and wireless. The choice between the two modes depends on the application. Nonetheless, the main two factors to consider are proximity and latency.
+Ultimately, there are two ways when it comes to establishing a communication between two devices like an ESP32 and a laptop – wired and wireless. The choice between the two modes depends on the application. Nonetheless, the main two factors to consider are proximity and latency. As the world moves towards the side of the Internet, it is important to understand how wireless communication works. It is often more complicated than wired implementation, but there are several open-source algorithms and software that one can use it implement it, and one of them is MQTT.
 
 ## References
 
