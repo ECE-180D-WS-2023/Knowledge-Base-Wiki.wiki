@@ -332,11 +332,18 @@ void loop() {
 The code for both nodes is essentially the same. The only difference is that player 1 is the node that initiates the game, hence the difference in code in the last 'else' statements.
 
 Known bugs:
-- sometimes the CAN bus may not send the reset signal, when that happens you should press the RESET button on the FEATHER board
+- sometimes the CAN bus may not send the reset signal, when that happens you should press the RESET button of the culprit FEATHER board - the one that remains lit up
 - plug in player 2 before powering player 1
 
 Photos of the game working:
+![IMG_0828](https://user-images.githubusercontent.com/66290894/227689731-0ef693cc-6d40-4ed6-9ac5-b7dc0e583328.jpeg)
+*Player 1 node blinking yellow telling all players to get ready*
 
+![IMG_0829](https://user-images.githubusercontent.com/66290894/227689760-25baf8a7-2b3e-4ced-bf2e-58e536255fc5.jpeg)
+*All nodes are lit green to tell players that they should make a move*
+
+![IMG_0830](https://user-images.githubusercontent.com/66290894/227689785-66c53cc6-bcc7-4ddd-9808-5d818d543134.jpeg)
+*Player 1 unalived player 2*
 
 ## Sealing this CAN Post
 
