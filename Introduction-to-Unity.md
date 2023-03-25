@@ -30,28 +30,54 @@ particular project will depend on a variety of factors, including the type of ga
 developed, the level of experience of the development team, and budget constraints.
 
 ## Getting started and first tutorial:
-• Install Unity: To get started with Unity, you will need to download and install the
+• **Install Unity:** To get started with Unity, you will need to download and install the
 software. You can download Unity from the official website: https://unity.com/
-• Start a new project: Once you have installed Unity, start a new project by clicking on the
+
+• **Start a new project:** Once you have installed Unity, start a new project by clicking on the
 "New" button in the Project tab. Give your project a name, select a location to save it,
 and choose a default template (e.g. 2D or 3D).
-• Create a scene: In Unity, a scene is a collection of objects that make up a level or
+
+• **Create a scene:** In Unity, a scene is a collection of objects that make up a level or
 environment in your game. To create a new scene, go to File > New Scene.
-• Add objects: To add objects to your scene, you can use the Unity Editor to create and
+
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/gb1.png" width="800">
+
+• **Add objects:** To add objects to your scene, you can use the Unity Editor to create and
 place them. For this tutorial, you can add a simple sphere to your scene by going to
 GameObject > 3D Object > Sphere.
-• Apply materials: To apply materials to your objects, you can use the Unity Editor to
+
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/gb2.png" width="800">
+
+• **Apply materials:** To apply materials to your objects, you can use the Unity Editor to
 select and apply materials. For this tutorial, you can apply a simple red material to your
 sphere by creating a new material, selecting the material in the Assets panel, and then
 dragging the material onto the sphere in the Scene view.
-• Add a script: To add behavior to your objects, you can use scripts written in C#. For this
+
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/gb3.png" width="800">
+
+• **Add a script:** To add behavior to your objects, you can use scripts written in C#. For this
 tutorial, you can add a simple script to make the sphere rotate. To do this, you can
 create a new script, attach the script to the sphere, and add the following code:
 
+```
+using UnityEngine;
+public class RotateSphere : MonoBehaviour
+{
+ public float speed = 10.0f;
+ void Update()
+ {
+ transform.Rotate(0, speed * Time.deltaTime, 0);
+ }
+}
+````
 
-• Play the game: To play the game and see the sphere rotate, you can press the Play
+
+• **Play the game:** To play the game and see the sphere rotate, you can press the Play
 button in the Unity Editor. You can also stop the game by pressing the Play button again.
 This is just a basic tutorial to get started with Unity. Now lets see a more game-like example.
 
 
-
+## Work Cited
+https://gamedevacademy.org/what-is-unity/
+https://www.youtube.com/watch?v=pwZpJzpE2lQ&t=6333s
+https://unity.com/
