@@ -1,10 +1,12 @@
+# Evaluating Random Number Generators
+
 ## Introduction
 
-Uncertainty is a critical facet of human life, but recreating entropy in the digital world requires some extra machinations. Random number generators (RNGs) are the driving force behind system fundamentals from security encryption to rolling virtual dice in online games. Artificially manufacturing randomness is complicated: in this article, we’ll discuss various types of RNG’s and learn about what qualities constitute a “good” random number. 
+Uncertainty is a critical facet of human life, but recreating entropy in the digital world requires some extra machinations. In every day life, events that seem random to us are often the result of a complicated sequence of events. We might refer to an incident like a sudden change in the weather or running into someone we haven't seen in years as random, but meteorologists and our friend could both explain the circumstances that led to the event in detail. We chalk up what our limited perspective doesn't allow us to understand as fate or serendipity, but the complex chain of events and consequences that drove the event exists nonetheless. In a determistic environment like software development, it's therefore difficult to recreate that unpredictability without knowing how to replicate it. Random number generators (RNGs) are the driving force behind system fundamentals from security encryption to rolling virtual dice in online games; if one knew, for instance, how a financial firm generated their authentication codes, a bad actor might be able to make an accurate guess and wreak havoc on their system. Artificially manufacturing randomness is complicated: in this article, we’ll discuss various types of RNG’s and learn about what qualities constitute a “good” random number. 
 
 ## tRNGs vs pRNGs
 
-While there are numerous ways to generate random numbers, all RNGs fall into one of two categories: true random number generators (tRNGs), and pseudo random number generators (pRNGs). True RNGs take data from some entropy source (ie. movements of a mouse or date and time) and generate a string of bits based on that source. tRNGs are sometimes viewed as ineffective because the entropy sources can be predictable, and it is often time-consuming to produce a high quality string of random numbers. Two simple examples are rolling dice and flipping a well-balanced coin. Although the exact string of numbers produced would be impossible to predict, the overhead to produce a sequence long enough for cryptographic or other applications is significant. On the other hand, pRNGs take some nonrandom seed and apply a mathematical algorithm to output a high quality string of random numbers. Though the bits generated appear random and pass statistical tests for randomness, a string of pRNG numbers could sometimes be replicated if the seed and the method of generation is known. Deterministic algorithms - algorithms that give the same sequence given the same seed - are therefore less secure for cryptographic purposes. 
+While there are numerous ways to generate random numbers, all RNGs fall into one of two categories: true random number generators (tRNGs), and pseudo random number generators (pRNGs). True RNGs take data from some entropy source (ie. movements of a mouse, or date and time) and generate a string of bits based on that source. tRNGs are sometimes viewed as ineffective because the entropy sources can be predictable, and it is often time-consuming to produce a high quality string of random numbers. Two simple examples are rolling dice and flipping a well-balanced coin. Although the exact string of numbers produced would be impossible to predict, the overhead to produce a sequence long enough for cryptographic or other applications is significant. On the other hand, pRNGs take some nonrandom seed and apply a mathematical algorithm to output a high quality string of random numbers. Though the bits generated appear random and pass statistical tests for randomness, a string of pRNG numbers could sometimes be replicated if the seed and the method of generation is known. Deterministic algorithms - algorithms that give the same sequence given the same seed - are therefore less secure for cryptographic purposes. 
 
 ## NIST Tests and Quantifying Randomness
 
@@ -14,11 +16,15 @@ I’ve alluded to randomness as a measurable quality, but how can we quantitativ
 * 1010101010101010
 * 1101011001010100
 
-Although all three sequences contain the same amount of 0’s and 1’s, the first two clearly have a more obvious distribution. Using the above example as a basis, we can consider scaling up to bit sequences that are several orders of magnitudes larger. Naturally, patterns will begin to emerge: do the bits begin to repeat themselves? Are the amount of consecutive ones or zeros doubling? Does the Fibonacci pattern start to show up? If I plotted the points, would a discernible image appear? The more recognizable the bits are, the easier it is to predict them. One such framework which can be used to categorize the quality of random numbers is the National Institute of Standards and Technology (NIST) Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications. The publication is an incredibly detailed technical description of random number generators and fifteen different statistical tests which are considered the industry standard for testing random number generators, and it heavily contributed to this article. If you are curious about the mathematical aspects of the tests, the publication is worth taking a closer look at. We’ll be using the tests as a tool to explore pseudorandom number generators, specifically one you may have used before: Python’s random function. We will write a simple script to generate some random numbers and examine them via the NIST Test Suite. 
+Although all three sequences contain the same amount of 0’s and 1’s, the first two clearly have a more obvious distribution. Using the above example as a basis, we can consider scaling up to bit sequences that are several orders of magnitudes larger. Naturally, patterns will begin to emerge: do the bits begin to repeat themselves? Are the amount of consecutive ones or zeros doubling? Does the Fibonacci pattern start to show up? If I plotted the points, would a discernible image appear? The more recognizable the bits are, the easier it is to predict them. One such framework which can be used to categorize the quality of random numbers is the National Institute of Standards and Technology (NIST) Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications. The publication is an incredibly detailed technical description of random number generators and fifteen different statistical tests which are considered the industry standard for testing random number generators, and it heavily contributed to this article. A more detailed mathematical description of the tests can be found in the publication, but I'll explain a couple of the simpler tests to expand on the concept of measuring randomness. 
+
+The simplest and first test is the frequency test: in a random stream of 1's and 0's, there should be very close a 50% distribution of each bit. there's also a frequency block test; within segments of the data, the bits should also be reasonably distributed. However, as seen above, a sequence that just flips between bits isn't a random sequence. The template tests use a sliding window to check that certain bit patterns do not occur too many times aperiodically throughout the data. Another interesting test is the cumulative sum test, which "walks" through the data (assume 1's and -1's instead of 1's and 0's) and progressively calculates the sum of the bits. To approximate a truly random sequence, the sum should stay around zero within an appropriate standard deviation, depending on the length of the data. Some of the more complicated tests involve taking a Fourier Transform of the data or evaluating the rank of matrices of the bit stream. Again, please refer to the publication for a complete, mathematical explanation, but the goal of the NIST tests is essentially to detect any sort of pattern or regularity or periodicity of the data. The sequence must be complex, unpredictable, and unreproducable. If a sequence of randomly generated bits passes all fifteen of the tests with acceptable p-values, it is then considered random enough for cryptographic and other applications.
+
+We’ll be using the tests as a tool to explore pseudorandom number generators, specifically one you may have used before: Python’s random function.  We will write a simple script to generate some random numbers and examine them via the NIST Test Suite. 
 
 ## Code and Results
 
-This is the script I used; it’s fairly straightforward, but please see the Python random function documentation page and this tutorial about writing to a file if you want a more detailed explanation. 
+This is the script I used; please see the Python random function documentation page and this [tutorial] about writing to a file if you want a more detailed explanation. 
 
     import sys
     import random 
@@ -36,11 +42,31 @@ This is the script I used; it’s fairly straightforward, but please see the Pyt
 
 Essentially, we want to generate around a million random bits and place them in a text file. Once we have generated our bit sequence, we can run the NIST tests on our pRNG data.
 
-When running the NIST tests, follow the instructions listed on page 96 of the publication. Here is a screenshot of the outputs from the text file I generated:
+When running the NIST tests, follow the instructions listed on page 96 of the publication. The suite generates a user-specified amount of bit streams to run the test on; I chose 10. Here is a table of the outputs from the text file I generated:
 
-![]()
+| Statistical Test      |  P Values | Pass Rate
+| ----------- | ----------- | ------ |
+| Frequency      | 0.911413       | 10/10
+| BlockFrequency   | 0.350485        | 9 /10
+| CumulativeSums   | 0.122325        | 10/10
+| Runs   | 0.739918         | 10/10
+| LongestRun   | 0.213309         | 10/10 
+| Rank   | 0.350485        | 9/10 
+| FFT | 0.739918  | 10/10
+| NonOverlappingTemplate   | 0.739918        | 10/10
+| NonOverlappingTemplate   | 0.911413        | 8/10 
+| OverlappingTemplate   | 0.991468        | 10/10
+| Universal   | 0.991468        | 10/10
+| ApproximateEntropy   | 0.739918         | 9/10
+| RandomExcursions   | N/A        | 5/5
+| RandomExcursionsVariant | N/A | 5/5
+| Serial | 0.350485 | 10/10
+| LinearComplexity | 0.739918 | 9/10
 
-As seen above in the pass rates in the proportions section, our Python random function generated sequence passed the NIST Test Suite! This is not a go-ahead to use the function for cryptographic purposes, as a robustly tested pRNG would need a much larger sample size including variables we are not covering in this article, but it does tell us that the Python random function is, in fact, pretty random. It’s good enough to tell you that if your code is buggy, the Python random function is probably not the source of your problems.
+The non-overlapping template test and the random excursion tests are actually ran more than once by the test suite, but I have selected only a couple of those results for clarity of demonstration. Additionally, the random excursion tests do not output p-values, so they are listed as n/a. For 10 bit streams, a passing rate is considered to be 8/10 or above. As seen in the pass rates in the proportions section, our Python random function generated sequence passed the NIST Test Suite! This is not a go-ahead to use the function for cryptographic purposes, as a robustly tested pRNG would need a much larger sample size including variables we are not covering in this article, but it does tell us that the Python random function is, in fact, pretty random. It’s good enough to tell you that if your code is buggy, the Python random function is probably not the source of your problems. The test with the worst pass rate was the non-overlapping template; as this test is run about two dozen times with many different templates, it's not surprising that this is the test with more failures than any other. The frequency test passed with flying colors, which is good given that it's the simplest test of randomness in the suite.
+
+Random number generation is statistically complicated; we must apply mathematical values to the concept of unpredictability. However, robust tests like the NIST test suite can help us analyze quality of randomness and help us locate any patterns or periodic elements of our random number generator. Next time you need to generate a random number, regardless of the application, consider the quality of randomness and all the effort that goes into generating random sequences!
+
 
 
 ### References
