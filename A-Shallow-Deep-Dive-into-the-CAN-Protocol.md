@@ -123,6 +123,219 @@ Some things to look out for:
 - make sure the same terminal are connected on the board (CAN_H to CAN_H, CAN_L to CAN_L, etc.)
 - we are using GPIO pins with max voltage at 3.3v - make sure to use the 3.3v pin from the Feather board
 
+Player 1 code:
+```
+#include <CAN.h>
+#include <Adafruit_NeoPixel.h>
+
+const long HOST_ID = 0x000;
+const long PLAYERS_ID = 0x001;
+const long CAN_BPS = 250000;
+const int MESSAGE = 1;
+const int WAIT_TIME = 4;
+const int GPIO_INPUT = 0;
+bool play = false;
+bool in = true;
+
+Adafruit_NeoPixel strip(1, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+    Serial.begin(9600);
+
+    strip.begin();
+    strip.setBrightness(50);
+
+    pinMode(GPIO_INPUT, INPUT); // set the correct pin as input
+
+    if (!CAN.begin(CAN_BPS)) {
+        Serial.println("Starting CAN failed");
+        while (true);
+    }
+
+    delay(5000); // delay by 5 seconds so that other nodes are initialized
+}
+
+void loop() {
+    if (play) {
+        if (digitalRead(GPIO_INPUT) && in) { // send data to other nodes
+            CAN.beginPacket(PLAYERS_ID);
+            CAN.write(MESSAGE);
+            CAN.endPacket();
+            in = false;
+        }
+
+        int packetSize = CAN.parsePacket();
+        if (packetSize) { // received a message
+            if (CAN.packetId() == PLAYERS_ID) { // received a message from another player
+                int payload = 0;
+                while (CAN.available()) {
+                    payload = CAN.read();
+                }
+
+                if (payload) { // another player unalived me
+                    strip.setPixelColor(0, strip.Color(255, 0, 0)); // set LED to red
+                    strip.show();
+                    Serial.print("Winner - Player ");
+                    Serial.println(payload);
+                }
+
+                play = false;
+                in = true;
+                delay(3000);
+
+                strip.setPixelColor(0, strip.Color(0, 0, 0)); // turn off LED to continue game
+                strip.show();
+
+                CAN.beginPacket(HOST_ID); // send a reset to all players
+                CAN.write(MESSAGE);
+                CAN.endPacket();
+            }
+            if (CAN.packetId() == HOST_ID) { // another node asked for a reset
+                int payload = 0;
+                while (CAN.available()) {
+                    payload = CAN.read();
+                }
+                strip.setPixelColor(0, strip.Color(0, 0, 0)); // set LED to off
+                strip.show();
+                play = false;
+                in = true;
+            }
+        }
+    }
+    else { // player's are not available to play yet
+        Serial.println("Get Ready!");
+        for (int i = 0; i <= WAIT_TIME; i++) { // flash yellow sequence to alert players that game is about to begin
+            if (i % 2)
+                strip.setPixelColor(0, strip.Color(255, 255, 0)); // set LED to yellow for standby
+            else
+                strip.setPixelColor(0, strip.Color(0, 0, 0));
+
+            strip.show();
+            delay(1000);
+        }
+
+        // send begin to other nodes
+        CAN.beginPacket(HOST_ID);
+        CAN.write(MESSAGE);
+        CAN.endPacket();
+
+        play = true;
+        Serial.println("Go!");
+        strip.setPixelColor(0, strip.Color(0, 255, 0)); // set LED to green to alert players game has started
+        strip.show();
+    }
+}
+```
+
+This code has a sentinel 'play' value. If we are not currently in play mode, player 1 initiates the game by flashing a yellow LED, then turns the LED to green, and send sends the go signal to other nodes in the network. In the 'play' block, the code checks for an input from the user and if it detects a press/switch, we send a CAN message to all other nodes. On the other hand, if another player sends us a message first, we are the ones that are shot and we switch the LED from green to red. We wait a few seconds, reset the LED, and send a reset signal to all other nodes.
+
+Player 2 code:
+```
+#include <CAN.h>
+#include <Adafruit_NeoPixel.h>
+
+const long HOST_ID = 0x000;
+const long PLAYERS_ID = 0x001;
+const long CAN_BPS = 250000;
+const int MESSAGE = 2;
+const int WAIT_TIME = 3;
+const int GPIO_INPUT = 0;
+bool play = false;
+bool in = true;
+
+Adafruit_NeoPixel strip(1, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+    Serial.begin(9600);
+
+    strip.begin();
+    strip.setBrightness(50);
+
+    pinMode(GPIO_INPUT, INPUT);
+
+    if (!CAN.begin(CAN_BPS)) {
+        Serial.println("Starting CAN failed");
+        while (true);
+    }
+}
+
+void loop() {
+    Serial.print("Play Mode: ");
+    Serial.println(play);
+    
+    if (play) {
+        if (digitalRead(GPIO_INPUT) && in) {
+            CAN.beginPacket(PLAYERS_ID);
+            CAN.write(MESSAGE);
+            CAN.endPacket();
+            in = false;
+        }
+
+        int packetSize = CAN.parsePacket();
+        if (packetSize) {
+            if (CAN.packetId() == PLAYERS_ID) {
+                int payload = 0;
+                while (CAN.available()) {
+                    payload = CAN.read();
+                }
+
+                if (payload) {
+                    strip.setPixelColor(0, strip.Color(255, 0, 0)); // set LED to red
+                    strip.show();
+                    Serial.print("Winner - Player ");
+                    Serial.println(payload);
+                }
+
+                play = false;
+                in = true;
+                delay(3000);
+
+                strip.setPixelColor(0, strip.Color(0, 0, 0));
+                strip.show();
+                
+                CAN.beginPacket(HOST_ID);
+                CAN.write(MESSAGE);
+                CAN.endPacket();
+            }
+            if (CAN.packetId() == HOST_ID) {
+                int payload = 0;
+                while (CAN.available()) {
+                    payload = CAN.read();
+                }
+                strip.setPixelColor(0, strip.Color(0, 0, 0)); // set LED to off
+                strip.show();
+                play = false;
+                in = true;
+            }
+        }
+    }
+    else { // player's are not available to play yet
+        int packetSize = CAN.parsePacket();
+        Serial.println("Waiting for GO signal from host");
+        if (packetSize && CAN.packetId() == HOST_ID) {
+            Serial.println("Recived GO signal from host");
+            int payload = 0;
+            while (CAN.available()) {
+                payload = CAN.read();
+            }
+
+            strip.setPixelColor(0, strip.Color(0, 255, 0)); // set LED to green
+            strip.show();
+            play = true;
+        }
+    }
+}
+```
+
+The code for both nodes is essentially the same. The only difference is that player 1 is the node that initiates the game, hence the difference in code in the last 'else' statements.
+
+Known bugs:
+- sometimes the CAN bus may not send the reset signal, when that happens you should press the RESET button on the FEATHER board
+- plug in player 2 before powering player 1
+
+Photos of the game working:
+
+
 ## Sealing this CAN Post
 
 Controller Area Network is an easy and cheap solution to any type of application that needs linked communication. In this post, I have given a brief overview of what CAN is, it's components, and how we can use it.
