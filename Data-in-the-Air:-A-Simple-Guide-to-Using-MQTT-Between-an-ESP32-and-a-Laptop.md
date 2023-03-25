@@ -4,7 +4,7 @@ A microcontroller is an integrated circuit designed to act as the brain of an em
 
 ## Wired vs. Wireless Communication
 
-So, how do you send data from a microcontroller to a laptop and vice versa?
+So, how do you send data from a microcontroller to a laptop?
 
 Establishing a communication between these two can occur in two ways, wired and wirelessly. Most of the time, a wired connection in the form of USB (Universal Serial Bus) is used to send or receive data from one device to another. One good example is the common way of uploading a code from an electronic prototyping platform like Arduino. Wired connections are regularly supported by most devices. When a microcontroller is bought, one can instantly hook it up with a laptop using USB and begin controlling or getting data from it.
 
