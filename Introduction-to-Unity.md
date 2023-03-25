@@ -1,11 +1,11 @@
-## Introduction
-More than 50% of the world’s games were made using this platform. Unity is a crossplatform game engine used to develop video games for PC, consoles, mobile devices, and
-websites. It was first released in 2005 and has since become one of the most popular game
-engines in the industry. Unity provides a user-friendly development environment for creating
+George Beltran
+## Introduction 
+Unity is a cross platform game engine with which more than 50% of the world's games were developed. It is used to develop video games for PC, consoles, mobile devices, and
+websites. Unity provides a user-friendly development environment for creating
 2D and 3D games, with a drag-and-drop interface for adding objects, materials, and animations.
 It also includes a scripting API in C#, which enables developers to add complex game logic and
 behavior. In addition, Unity supports a large community of asset creators and developers,
-allowing users to easily find and incorporate assets, such as 3D models, sound effects, and
+allowing users to easily find and incorporate 3D models, sound effects, and
 animations, into their games. Whether you are a seasoned game developer or just starting out,
 Unity offers a powerful and flexible platform for creating games that can run on a variety of
 platforms, including Windows, macOS, Linux, Android, iOS, and WebGL.
@@ -18,16 +18,17 @@ Unity is a popular game development platform that offers several advantages for 
 Despite its numerous advantages, Unity also has some limitations and challenges that developers may encounter. One of the most significant issues is performance problems, particularly on mobile devices with limited hardware resources, resulting in slow and laggy games. Additionally, although Unity has a user-friendly interface, the underlying system can be complex, and some tasks, such as optimizing game performance, can be challenging. Another potential challenge is the cost, as advanced features and plugins can be expensive, making it difficult for small or independent game developers who have limited budgets. Finally, because Unity is a high-level game engine, it can be difficult to access and control low-level components such as memory management and threading, limiting the potential of some games and affecting performance. These factors should be taken into account when choosing a game development platform.
 
 Overall, Unity provides a powerful and flexible platform for game development, but it may not
-be the best choice for all projects. Developers should weigh the advantages and disadvantages
-carefully when deciding whether to use Unity for their games.
+be the best choice for all projects. It is always better to weigh the advantages and disadvantages
+carefully when deciding whether to use Unity for our games.
 
 ## Similar platforms, advantages and disadvantages:
 Unity is one of the top game engines, but in order to properly decide which platform is better
 for a certain project it is good to contrast and compare some of the most popular game
-engines. There are several close competitors to Unity in the game development market. One popular option is Unreal Engine, developed by Epic Games, which is known for its powerful suite of tools and is widely used for developing high-quality 3D games. Another option is Godot, an open-source game engine designed to be lightweight and easy to use, with strong support for 2D games. CryEngine, developed by Crytek, is known for its high-quality graphics and powerful tools, making it a great choice for visually stunning games. GameMaker Studio is another popular game engine that's easy to use, even for those with no programming experience, and has a large community of users, making it a great choice for developing 2D games. Finally, Construct is a game engine specifically designed for creating 2D games, known for its user-friendly interface and suitability for beginners and small development teams. Choosing the right game engine depends on the specific needs and goals of the game developer or development team.
+engines. There are several close competitors to Unity in the game development market. One popular option is Unreal Engine, developed by Epic Games, which is known for its powerful suite of tools and is widely used for developing high-quality 3D games. Another option is Godot, an open-source game engine designed to be lightweight and easy to use, with strong support for 2D games. CryEngine, developed by Crytek, is known for its high-quality graphics and powerful tools, making it a great choice for visually stunning games. GameMaker Studio is another popular game engine that's easy to use, even for those with no programming experience, and has a large community of users, making it a great choice for developing 2D games. Finally, Construct is a game engine specifically designed for creating 2D games, known for its user-friendly interface and suitability for beginners and small development teams. 
+Choosing the right game engine depends on the specific needs and goals of the game developer or team.
 Each of these engines has its own strengths and weaknesses, and the best choice for a
 particular project will depend on a variety of factors, including the type of game being
-developed, the level of experience of the development team, and budget constraints.
+developed, the level of experience, and budget.
 
 ## Getting started and first tutorial:
 • **Install Unity:** To get started with Unity, you will need to download and install the
@@ -79,5 +80,7 @@ This is just a basic tutorial to get started with Unity. Now lets see a more gam
 
 ## Work Cited
 https://gamedevacademy.org/what-is-unity/
+
 https://www.youtube.com/watch?v=pwZpJzpE2lQ&t=6333s
+
 https://unity.com/
