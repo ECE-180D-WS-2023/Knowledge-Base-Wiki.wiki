@@ -75,7 +75,8 @@ The MQTT code tutorial will be divided into two sections, the ESP32 side and the
 [ESP32 as the publisher code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_esp32_publisher.ino)
 <br>
 [Laptop as the subscriber Code](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Codes/jnmp/mqtt_laptop_subscriber.py)
-
+<br>
+*Make sure to open these two links while reading the sections below.*
 ### ESP32 Side (Arduino C/C++)
 
 #### Enter your WiFi credentials (lines 7 to 8)
@@ -140,7 +141,7 @@ def on_message(client, userdata, message):
 
 #### Running Code
 
-After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and antivate conda environment that you created during the setup. This can be done by executing the following commands in your terminal **(macOS)**:
+After making all the changes above and making sure that your laptop is connected to the internet. Go to the directory of your Python code and activate conda environment that you created during the setup. This can be done by executing the following commands in your terminal **(macOS)**:
 
 ```
 $ cd [path to MQTT_Basic directory]
