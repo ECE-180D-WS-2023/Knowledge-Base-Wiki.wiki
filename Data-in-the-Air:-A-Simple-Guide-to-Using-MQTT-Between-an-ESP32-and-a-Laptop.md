@@ -29,6 +29,8 @@ Subscriber receives data from publisher.
 
 This is a high-level description of how MQTT works. The major component of MQTT is the broker which allows the publisher and subscriber to communicate to each other. The MQTT broker takes the messages published by the publisher, filters these messages according to their subjects/topics, and then proceeds to send them to the subscribers (Chaurasia, 2020).
 
+The implementation of MQTT is complex, but there are several open-source libraries across the Internet that allow people to use MQTT easily, making it uncomplicated to incorporate the said protocol into devices. The basic usage of these libraries will be covered in the next section.
+
 ## Tutorial
 
 In this tutorial, we will enable an ESP32 microcontroller to send data to a laptop using MQTT. The data that will be sent for this tutorial is a simple integer, but these data can easily be replaced by sensor or telemetry values.
