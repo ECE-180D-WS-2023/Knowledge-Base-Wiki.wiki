@@ -1,7 +1,7 @@
 ## The Future of Sound: Audio LM
 
 ## What is Audio LM?
-Audio LM is a type of machine learning model trained to predict and generate audio data based on the patterns found in a large dataset of audio recordings. It works by analyzing waveforms and using statistical techniques to identify different elements in the sound signal. The model trains on a wide range of audio data, including speech, music, and environmental sounds, with a practical application to speech recognition models, music transcription, and sound classification. Audio LMs have the potential to better equip existing technologies such as virtual assistants and music recommendation systems as it caters to the needs of growing auditory data with efficient audio processing.
+Audio LM is a type of machine learning model trained to predict and generate audio data based on patterns found in audio recordings. It works by analyzing waveforms and using statistical techniques to identify different elements in the sound signal. The model trains on a wide range of audio data, including speech, music, and environmental sounds, with a practical application to speech recognition models, music transcription, and sound classification. Audio LMs have the potential to better equip existing technologies such as virtual assistants and music recommendation systems as it caters to the needs of growing auditory data with efficient audio processing.
 
 ## What is it built on?
 
@@ -11,7 +11,7 @@ The Audio LM machine learning model is built on a combination of software and ha
 ### There are three important concepts used:
 
 **Convolutional Neural Networks (CNN) for Audio Classification:**
-A deep learning algorithm that breaks data down into smaller features using filters that highlight specific aspects of the data; these aspects are features of the data. The CNN then trains to adjust the parameters of the filters so that it can accurately recognize these features to make classification predictions on the data. 
+A deep learning algorithm that breaks data down into smaller features using filters that highlight specific aspects; these aspects are features of the data. The CNN then trains to adjust the parameters of the filters so that it can accurately recognize features to make classification predictions on the data. 
 
 <img width="500" alt="Screen Shot 2023-03-25 at 1 42 38 AM" src="https://user-images.githubusercontent.com/46724697/227707054-1120e6fb-e8dd-4769-9053-cda04e155f83.png">
 
@@ -27,29 +27,27 @@ A neural network designed to process sequences of tokens (usually words, in our 
 
 These frameworks also support distributed training for large models, and model checkpointing: saving snapshots of a model’s parameters during the training process.
 
-Furthermore, it uses **digital signal processing (DSP)** libraries, such as Librosa, Kaldi, and Pymir, which provide tools for analyzing sound by filtering, analyzing, transforming, and compressing digital signals. This can help us focus on specific features in the data by removing unwanted noise and better classify the type of waveform we are analyzing. We can also use DSP concepts for **data augmentation**, a technique used to increase the training dataset, by taking existing data and finding new variations through pitch changes, adding noise/reverb and doing time shifts.
+Furthermore, it uses **digital signal processing (DSP)** libraries, such as Librosa, Kaldi, and Pymir, which provide tools for analyzing sound by filtering, analyzing, transforming, and compressing digital signals. This can help us focus on specific features in the data by removing unwanted noise and better classify the type of waveform we are analyzing. We can also use DSP concepts for **data augmentation**, a technique used to increase the cardinality of a training dataset by taking existing data and finding new variations through pitch changes, adding noise/reverb, and time shifting.
 
 <img width="500" alt="Screen Shot 2023-03-25 at 1 46 33 AM" src="https://user-images.githubusercontent.com/46724697/227707163-a0358c54-5ec3-4b47-b81a-89eafb542495.png">
 
-We also use GPU Processing paired with Cloud Computing for efficient, scalable, and parallelizable processing of large data sets. The data is stored on cloud platforms such as Amazon Web Services (AWS) and Google Cloud Platform (GCP) which allows for the distribution of computations across many servers, which creates parallel processing. Focusing on GPU processing over CPU makes this even faster, as the GPU can create parallel processes on a given machine, has larger memory bandwidth, and can more efficiently perform calculations required for training audio LMs.
+We also use GPU Processing paired with Cloud Computing for efficient, scalable, and parallelizable processing of large data sets. The data is stored on cloud platforms such as Amazon Web Services (AWS) and Google Cloud Platform (GCP) which allows for the distribution of computations across many servers, effectively making them parallel. Focusing on GPU processing over CPU makes this even faster, as the GPU can create parallel processes on a given machine, has larger memory bandwidth, and can more efficiently perform calculations required for training audio LMs.
 
 <img width="500" alt="Screen Shot 2023-03-25 at 1 47 09 AM" src="https://user-images.githubusercontent.com/46724697/227707180-bc85a8c8-2901-4e25-8b3d-b1294f29c7e3.png">
 
 ## Applications of Audio LM.
 
-**Music Transcription:** The process of converting an audio recording into sheet music or a MIDI file (a type of digital file that contains musical information on pitch, duration, notes, etc). This allows us to better preserve musical performances and provide a technical analysis on compositions. In the future, this can also allow us to computerize music creation by helping a computer predict the end of a composition, or even create a song from scratch. For example, Google has recently created a new AI system called MusicLM that can create music from any genre when given a simple text description. 
+**Music Transcription:** The process of converting an audio recording into sheet music or a MIDI file (a type of digital file that contains musical information on pitch, duration, notes, etc). This allows us to better preserve musical performances and provide a technical analysis on compositions. In the future, we can computerize music creation by helping a computer predict the end of a composition, or even create a song from scratch. For example, Google has recently created a new AI system called MusicLM that can create music from any genre when given a simple text description. 
 
-**Speech Recognition:** Converting spoken language to text is made easier with Audio LM. It is used in consumer-based technologies like virtual assistants, transcribers, or closed-captions for movies and TV shows. We could better understand different accents, languages, and make communication easier for people with different linguistic backgrounds. This would also make media more accessible, removing language as a barrier for comprehension.
+**Speech Recognition:** Converting spoken language to text is made easier with Audio LM. It is used in consumer-based technologies like virtual assistants, transcribers, and closed-captions for media. We can better understand different accents, languages, as well as communicate with people from different linguistic backgrounds. This would also make media more accessible, removing language as a barrier for comprehension.
 
 ## Setbacks
-Though Audio LM has paved the way for extraordinary advancement in musical technology, there are still many obstacles to overcome. For starters, the model requires an expansive dataset to accurately find patterns in the music. It can be hard to find large, diversified datasets with high-quality recordings, especially when the model is focusing on a less popular genre, or a specific artist’s work. 
+Though Audio LM has paved the way for extraordinary advancement in musical technology, there are still many obstacles to overcome. For starters, the model requires an expansive dataset to accurately find patterns in music. It can be hard to find large, diversified datasets with high-quality recordings, especially when the model is focusing on a less popular genre, or a specific artist’s work. 
 
-Another issue is the cost of training this model. There is a significant amount of computational resources needed to implement audio Ls. This includes computer power, production environments, and most importantly, a lot of memory power. It can be difficult for smaller companies to get the resources required for substantial results.
-
-Another issue is the cost of training this model. There is a significant amount of computational resources that are needed to implement audio LMs. This includes computer power, production environments, and most importantly, a lot of memory power. It can be difficult for smaller companies to get the resources required to get substantial results from Audio LM.
+Another issue is the cost of training this model. There is a significant amount of computational resources needed to implement audio LMs. This includes computer power, production environments, and most importantly, a lot of memory power. It can be difficult for smaller companies to get the resources required for substantial results.
 
 ## Conclusion
-Audio LM is a quickly growing technology that has massive potential to grow the relationship between computers and music. It has been successfully deployed in numerous applications, and is likely to lead to further advancements in the fields of NLP, and musical composition. 
+Audio LM is a quickly growing technology that has massive potential to grow the relationship between computers and music. It has been successfully deployed in numerous applications, and is likely to lead to further advancements in the fields of NLP and musical composition. 
 
 ## Sources
 
