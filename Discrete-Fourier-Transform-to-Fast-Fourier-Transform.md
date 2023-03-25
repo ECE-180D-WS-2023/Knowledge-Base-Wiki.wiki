@@ -18,7 +18,7 @@ $\omega_0$ is the fundamental frequency of the signal, therefore each $\omega_0k
 
 For a better understanding, let's look at an example. Suppose we have $x[n] = u[n] - u[n-10]$
 
-<!-- figure 1 -->
+![Figure 1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure1.png)
 
 The graph shows that these sample points form a line, which can be intuitively interpreted as having zero frequencies. Let's verify if our DFT aligns with this intuition.
 $$X[k] = \sum_{n=0}^{9}x[n]e^{-jk\frac{2\pi}{10}n} = \sum_{n=0}^{9} (u[n] - u[n-10])e^{-jk\frac{2\pi}{10}n} = \sum_{n=0}^{9}(e^{-jk\frac{2\pi}{10}})^n = \frac{1-e^{-jk\frac{2\pi}{10}(10)}}{1-e^{-jk\frac{2\pi}{10}}}$$
@@ -36,13 +36,13 @@ Suppose we have a signal $x[n]$ of length $2^p$. According to the DFT equation, 
 
 Consider a signal of length $N=8$. According to our DFT equations, each sample in the signal will be multiplied by a complex exponential (consisting of a cosine and sine wave) at $k=0, 1,...,7$. For the purpose of this discussion, let's focus only on even indexes and the cosine portion of the complex exponential. By examining Figures 3 and 4, we can see that if we compare the first half with the second half of cosine indexes (e.g., $k=0$ with  $k=4$, $k=1$ with  $k=5$, etc.), there is overlapping at every location where there is a sample. This implies that each sample is being multiplied by the same value twice. Therefore, multiplication with the second half frequencies of the cosine wave ($k=4, 5,...,7$) is unnecessary. A similar pattern applies to odd indexes, except that the sign is flipped. A simple sign change requires zero floating-point operations (flops). This initial computation round alone reduces the calculation by half.
 
-<!-- figure 2 -->
-<!-- figure 3 -->
-<!-- figure 4 -->
+![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure2.png)
+![Figure 3](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure3.jpeg)
+![Figure 4](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure4.jpeg)
 
 To see the real impact of the FFT algorithm, we have to repeat this process until there’s only one even and one odd index left, a 2-point DFT. But exactly how many times can we split the indexes to get to the 2-point DFT? Since $N = 2^p &rarr; p =log{_2}{N}$. Therefore, the complexity is reduced to $O(Nlog{_2}{N})$. Using DFT, computing the Fourier transform of one thousand samples would require 1,000,000 complex multiplications, but using FFT, it only takes around 9966. Figure 4 shows the computing time of a DFT versus the FFT for various signal lengths. Notice that the greater the value of N the more FFT outperforms DFT. If N is not a power of 2, we can utilize the FFT algorithm by adding zero-valued samples to the end of the signal until its size becomes a power of 2. This technique is called zero-padding and does not affect the frequency content of the signal.
 
-<!-- figure 5 -->
+![Figure 5](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure5.png)
 
 The FFT algorithm has transformed digital signal processing by greatly reducing the computational complexity required for computing a signal's Fourier transform. This efficiency provides us with more time and computing power to tackle complex problems. As Gilbert Strang famously stated, "FFT is the most important numerical algorithm of our lifetime," highlighting the significant impact of this algorithm.
 
