@@ -18,6 +18,8 @@ A machine learning model is one that can be “trained to recognize certain type
 
 The k-Nearest Neighbors machine learning algorithm is one that uses “proximity to make predictions about [an unknown] data point.” (IBM) That is, the algorithm relies on the heuristic that data points that are close to each other are likely to have the same label. Take a look at figure 1 and with your best intuition, what would you guess the shape of “?” to be?
 
+<img width="347" src="https://lh6.googleusercontent.com/JaZFQ7XEaimw2qvIeq2d4VD3iyUUYnQwNzD4VhI2AiHcc9wloBxnkGB_8v2XYtw2kUrRSJPPOqVAyhtL7aWEEGUsVemhnfkT6SgLsmFJDPs1htymLaBnamFP2wXtt0aZNsPvVxyA-834My0HbB_Xp2Q">
+
 ![](https://lh6.googleusercontent.com/JaZFQ7XEaimw2qvIeq2d4VD3iyUUYnQwNzD4VhI2AiHcc9wloBxnkGB_8v2XYtw2kUrRSJPPOqVAyhtL7aWEEGUsVemhnfkT6SgLsmFJDPs1htymLaBnamFP2wXtt0aZNsPvVxyA-834My0HbB_Xp2Q)
 
 Because the “?” data point lies close to other triangles, you would probably guess it's also going to be a triangle. This is exactly what the K-Nearest Neighbors algorithm does for classification. You might be wondering how the metric of “closeness” is computed. The most basic method is the Euclidean Distance, which calculates the length of the line segment between two points on a plane. 
