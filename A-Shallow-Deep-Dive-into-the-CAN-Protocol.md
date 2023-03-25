@@ -89,7 +89,7 @@ Really, all we need to focus on as users are:
    </p>
 3. What speed we want to send things through the bus
     <p>
-        Before using a the CAN bus we must first initialize and set all nodes to read and write data at a certain speed. Remember that we are bounded by 1 Megabit per second. But somethings else that we should consider the the length of the transmission cable we are going to use. The higher the data rate, the shorter we can send data.
+        Before using a the CAN bus we must first initialize and set all nodes to read and write data at a certain speed. Remember that we are bounded by 1 Megabit per second, but something else that we should consider is the length of the transmission cable we are going to use. The higher the data rate, the shorter we can send data.
 
         A good rule of thumb to follow is that 1Mb/s can reach 40 meters while 125kb/s can reach 500 meters.
     </p>
@@ -104,7 +104,24 @@ Where they differ are in the speeds in which you can send data. Ethernet is good
 
 ## A Simple Walkthrough: CAN we make a :video_game:
 
-*walkthrough of game example*
+Have you ever imagined what its like to be a cowboy at a stand-off? Well, no need to keep imagining because we're going to use CAN to simulate one!
+
+Parts we are going to need:
+- 1 breadboard
+- 2 buttons or dip-switches
+- 2 4.7 kOhm resistors
+- 2 USB-C cables
+- 2 Feather M4 CAN microcontrollers [[8](#links)]
+- 10 jumper wires
+
+Configuration of board:
+
+![IMG_0826](https://user-images.githubusercontent.com/66290894/227677846-bc25ed28-a070-4846-b713-f739c095c13e.jpeg)
+
+Some things to look out for:
+- the positive side of the resistor is connect to 'RX' of the Feather board
+- make sure the same terminal are connected on the board (CAN_H to CAN_H, CAN_L to CAN_L, etc.)
+- we are using GPIO pins with max voltage at 3.3v - make sure to use the 3.3v pin from the Feather board
 
 ## Sealing this CAN Post
 
@@ -121,3 +138,4 @@ It is a technology that is used in many of the things we interact with and now y
 5. [Adafruit](https://learn.adafruit.com/adafruit-feather-m4-can-express)
 6. [SterlingMedicalDevices](https://sterlingmedicaldevices.com/our-work/medical-device-projects/can-protocols/)
 7. [FDA](https://www.fda.gov/medical-devices/consumers-medical-devices/learn-if-medical-device-has-been-cleared-fda-marketing)
+8. [Adafruit](https://www.adafruit.com/product/4759)
