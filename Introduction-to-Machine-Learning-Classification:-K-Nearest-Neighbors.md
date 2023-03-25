@@ -18,15 +18,15 @@ A machine learning model is one that can be “trained to recognize certain type
 
 The k-Nearest Neighbors machine learning algorithm is one that uses “proximity to make predictions about [an unknown] data point.” (IBM) That is, the algorithm relies on the heuristic that data points that are close to each other are likely to have the same label. Take a look at figure 1 and with your best intuition, what would you guess the shape of “?” to be?
 
-Because the “?” data point lies close to other triangles, you would probably guess it's also going to be a triangle. This is exactly what the K-Nearest Neighbors algorithm does for classification. You might be wondering how the metric of “closeness” is computed. The most basic method is the Euclidean Distance, which calculates the length of the line segment between two points on a plane. 
-
 ![](https://lh6.googleusercontent.com/JaZFQ7XEaimw2qvIeq2d4VD3iyUUYnQwNzD4VhI2AiHcc9wloBxnkGB_8v2XYtw2kUrRSJPPOqVAyhtL7aWEEGUsVemhnfkT6SgLsmFJDPs1htymLaBnamFP2wXtt0aZNsPvVxyA-834My0HbB_Xp2Q)
+
+Because the “?” data point lies close to other triangles, you would probably guess it's also going to be a triangle. This is exactly what the K-Nearest Neighbors algorithm does for classification. You might be wondering how the metric of “closeness” is computed. The most basic method is the Euclidean Distance, which calculates the length of the line segment between two points on a plane. 
 
 The ‘k’ in k-Nearest Neighbors represents how many known data points the algorithm should check before determining what the label is of the unknown data point. For example, if k is 1 (1-NN), the algorithm would assign the unknown data point the same label of its **immediate** nearest neighbor. If k is 3 (3-NN), the algorithm would look at the unknown point’s nearest **three** neighbors and determine the resulting label. 
 
-Notice that it's not always the case that the nearest neighbors agree on the label. In these situations, a majority vote is done amongst the nearest neighboring points. In figure 2, we can see that the three points closest to the unknown data point (star) consists of two green points and one blue point. Because the majority is green, a 3-NN model would deem this unknown data point green. Then for a 6-NN model, the nearest 6 points to the star include 4 blue and 2 green, so it would classify the star as blue.
-
 <img width="347" alt="wiki_article_fig_2" src="https://user-images.githubusercontent.com/78984450/227701548-9b5750e6-7679-40c4-ba16-26bc6bcb64c8.png">
+
+Notice that it's not always the case that the nearest neighbors agree on the label. In these situations, a majority vote is done amongst the nearest neighboring points. In figure 2, we can see that the three points closest to the unknown data point (star) consists of two green points and one blue point. Because the majority is green, a 3-NN model would deem this unknown data point green. Then for a 6-NN model, the nearest 6 points to the star include 4 blue and 2 green, so it would classify the star as blue.
 
 ## Discussion
 
