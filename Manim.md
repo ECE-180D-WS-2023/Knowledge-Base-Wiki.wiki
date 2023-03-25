@@ -263,7 +263,7 @@ This fades out the square as expected:
 
 ## Closing Remarks
 With just these basics, you know enough to explore and create more useful animations using Manim.
-There are more concept to Manim that will allow you to create more expressive animations, but with
+There are more concepts to Manim that will allow you to create more expressive animations, but with
 what we have learned, you would be able to create animations like the one shown in the introduction
 to this article.
 
