@@ -15,3 +15,16 @@ $$X[k] = \sum_{n=0}^{N-1} x[n]e^{-jk\omega_0n}$$
 where $x[n]$, $X[k]$ are of length $N$ and $\omega_0 = 2\pi/N$
 
 $\omega_0$ is the fundamental frequency of the signal, therefore each $\omega_0k$ corresponds to a different rage of frequencies. To analyze each sample at each frequency, each $x[n]$ is multiplied by the frequency term, $e^{-jk\omega_0n}$. The resulting summation indicated how much each frequency appears in the original signal.
+
+For a better understanding, let's look at an example. Suppose we have $x[n] = u[n] - u[n-10]$
+
+<!-- figure 1 -->
+
+The graph shows that these sample points form a line, which can be intuitively interpreted as having zero frequencies. Let's verify if our DFT aligns with this intuition.
+$$X[k] = \sum_{n=0}^{9}x[n]e^{-jk\frac{2\pi}{10}n} = \sum_{n=0}^{9} (u[n] - u[n-10])e^{-jk\frac{2\pi}{10}n} = \sum_{n=0}^{9}(e^{-jk\frac{2\pi}{10}})^n = \frac{1-e^{-jk\frac{2\pi}{10}(10)}}{1-e^{-jk\frac{2\pi}{10}}}$$
+
+$$X[0] = lim_{k\to\infty} \frac{1-e^{-j2\pi k}}{1-e^{-jk\frac{2\pi}{10}}} = 10$$
+
+$$X[1] = X[2] = X[3] = \dots = X[9] = 0$$
+
+The result confirms our intuition, as X[0] = 10 indicates that all ten samples have a frequency of zero.
