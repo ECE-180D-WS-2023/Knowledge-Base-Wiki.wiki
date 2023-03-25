@@ -68,7 +68,7 @@ $ conda deactivate
 
 ### Understanding the Code
 
-The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the ESP32 will be the publisher and the laptop will be the subscriber. Below are the instructions and explanations of some important code snippets. The full code has comments inside that makes it easier to understand.
+The MQTT code tutorial will be divided into two sections, the ESP32 side and the laptop side. In this tutorial, the **ESP32 will be the publisher and the laptop will be the subscriber**. Below are the instructions and explanations of some important code snippets. The full code has comments inside that makes it easier to understand.
 
 **Links to full code:**
 <br>
