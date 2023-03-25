@@ -16,9 +16,11 @@ where $x[n]$, $X[k]$ are of length $N$ and $\omega_0 = 2\pi/N$
 
 $\omega_0$ is the fundamental frequency of the signal, therefore each $\omega_0k$ corresponds to a different rage of frequencies. To analyze each sample at each frequency, each $x[n]$ is multiplied by the frequency term, $e^{-jk\omega_0n}$. The resulting summation indicated how much each frequency appears in the original signal[^1].
 
-[^1]: test
+[^1]: https://www.princeton.edu/~cuff/ele201/kulkarni_text/frequency.pdf
 
-For a better understanding, let's look at an example. Suppose we have $x[n] = u[n] - u[n-10]$
+For a better understanding, let's look at an example. Suppose we have $x[n] = u[n] - u[n-10]$[^2]
+
+[^2]: https://bruinlearn.ucla.edu/courses/154181
 
 ![Figure 1](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure1.png)
 figure 1: $x[n] = u[n] - u[n-10]$
@@ -37,7 +39,9 @@ Let's consider the complexity of the DFT. For instance, in the example we just e
 
 Suppose we have a signal $x[n]$ of length $2^p$. According to the DFT equation, we need to multiply our time domain signal $x[n]$ with a complex exponential $e^{-jk\omega_0n}$, which can be split into a sine and cosine wave at different frequencies depending on the value of $k$. The FFT algorithm reduces the number of computations by eliminating all the redundant operations. This is done by observing the cosine and sine behaviors at even and odd indexes separately.
 
-Consider a signal of length $N=8$. According to our DFT equations, each sample in the signal will be multiplied by a complex exponential (consisting of a cosine and sine wave) at $k=0, 1,...,7$. For the purpose of this discussion, let's focus only on even indexes and the cosine portion of the complex exponential. By examining Figures 3 and 4, we can see that if we compare the first half with the second half of cosine indexes (e.g., $k=0$ with  $k=4$, $k=1$ with  $k=5$, etc.), there is overlapping at every location where there is a sample. This implies that each sample is being multiplied by the same value twice. Therefore, multiplication with the second half frequencies of the cosine wave ($k=4, 5,...,7$) is unnecessary. A similar pattern applies to odd indexes, except that the sign is flipped. A simple sign change requires zero floating-point operations (flops). This initial computation round alone reduces the calculation by half.
+Consider a signal of length $N=8$. According to our DFT equations, each sample in the signal will be multiplied by a complex exponential (consisting of a cosine and sine wave) at $k=0, 1,...,7$. For the purpose of this discussion, let's focus only on even indexes and the cosine portion of the complex exponential. By examining Figures 3 and 4, we can see that if we compare the first half with the second half of cosine indexes (e.g., $k=0$ with  $k=4$, $k=1$ with  $k=5$, etc.), there is overlapping at every location where there is a sample. This implies that each sample is being multiplied by the same value twice. Therefore, multiplication with the second half frequencies of the cosine wave ($k=4, 5,...,7$) is unnecessary. A similar pattern applies to odd indexes, except that the sign is flipped. A simple sign change requires zero floating-point operations (flops). This initial computation round alone reduces the calculation by half[^3].
+
+[^3]: https://www.youtube.com/watch?v=nmgFG7PUHfo&t=898s
 
 ![Figure 2](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/figure2.png)
 figure 2: $x[n] = cos(k\frac{2\pi}{N}n), N = 8$
