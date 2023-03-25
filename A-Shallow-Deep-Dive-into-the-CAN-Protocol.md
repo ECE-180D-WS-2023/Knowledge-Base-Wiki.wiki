@@ -118,6 +118,8 @@ Configuration of board:
 
 ![IMG_0826](https://user-images.githubusercontent.com/66290894/227677846-bc25ed28-a070-4846-b713-f739c095c13e.jpeg)
 
+Before we begin, we have to initialize our environment. Follow the steps in [this](https://learn.adafruit.com/adafruit-feather-m4-can-express/arduino-can-examples) and [this](https://github.com/adafruit/Adafruit_NeoPixel) link to properly set up your Arduino environment.
+
 Some things to look out for:
 - the positive side of the resistor is connect to 'RX' of the Feather board
 - make sure the same terminal are connected on the board (CAN_H to CAN_H, CAN_L to CAN_L, etc.)
