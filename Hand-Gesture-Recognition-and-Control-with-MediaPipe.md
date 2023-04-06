@@ -1,6 +1,6 @@
 # Hand gesture recognition and control with MediaPipe
 ## Into to MediaPipe
-What is MediaPipe, and why do we car? MediaPipe is a computer vision framework originally developed by Google that is now open-source. It is cross-platform and can be used for object classification, face and hand detection, pose recognition, and much more. In this tutorial we're only going to cover the hand tracking aspect of MediaPipe, but the other models are implemented in a similar fashion.
+What is MediaPipe, and why do we care? MediaPipe is a computer vision framework originally developed by Google that is now open-source. It is cross-platform and can be used for object classification, face and hand detection, pose recognition, and much more. In this tutorial we're only going to cover the hand tracking aspect of MediaPipe, but the other models are implemented in a similar fashion.
 ## Starting out
 _All code is displayed at the end. The identifiers #i refer to sections in the code that start at each #i_
 #1
