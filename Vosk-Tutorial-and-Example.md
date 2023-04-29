@@ -306,12 +306,159 @@ The program then enters into a 'while' loop that continuously prompts the user t
 
 The program then uses the 'push_san' method of the board object to apply the move to the board. This method takes the move input as a string in SAN (Standard Algebraic Notation) format, which is a standard way of representing chess moves. Once the move has been applied, the updated board is printed to the console again using the 'print' function.
 
-This loop continues indefinitely, allowing the user to enter new moves and watch the resulting board state in real-time. 
+This loop continues indefinitely, allowing the user to enter new moves and watch the resulting board state in real time. 
 
-Try running this code in a program, playing around with the functions available in the chess library. These additional functions can be used to enhance the game and make it function like a true chess game. 
+Try running this code in a program, playing around with the functions available in the chess library. These additional functions can be used to enhance the game and make it like a true chess game. 
 
 
 
+Typical chess notation looks like "Nf6", with the piece first, and the ending square denoted by the last two characters. Hence, integrating with the Vosk code, the voice commands need to be broken into three distinct components: the piece, the ending file, and the ending rank. Providing confirmations along the way will prove useful, as this combination of characters is very unique. 
+
+Modifying the original speech collection code, we want to add different words to be recognized, going into the "special_words" dictionary: 
+
+```python
+special_words = {
+        "a":[],
+        "b":["be", "the"],
+        "c":["see", "sea", "she"],
+        "d":["de", "t"],
+        "e": ["he"],
+        "f": ["after", "as", "if"],
+        "g": ["gee"],
+        "h": ["is"],
+        "one":["won", "when"],
+        "two" : ["to", "too", "do"],
+        "three" : ["free"],
+        "four" : ["for", "thor"],
+        "five" : ["phi"],
+        "six" : [],
+        "seven" : [],
+        "eight" : [],
+        "knight" : ["night"],
+        "pawn" : ["on", "bon", "palm", "pollen", "point", "pine", "paul", "pom", "time"],
+        "bishop" : ["fisher", "should"],
+        "rook" : ["look", "rock"],
+        "queen" : ["green", "queen's", "clean"],
+        "king" : ["kim", "kill"]
+    }
+```
+
+As you can notice, this dictionary maps words that are commonly mistaken for command words to those command words. This word cloud allows more room for error in the speech detection while still detecting the correct commands. 
+
+One approach for receiving the commands is by breaking down the intended move into the aforementioned three component parts for detection. This can be done inside the "while True" loop from the previous speech detection code, like so:
+
+```python
+# Compare our real-time guess with our special words dict
+                    for word, errs in special_words.items():
+                        if rtguess == word or rtguess in errs and prev_guess != rtguess:
+                            #print(f"COMMAND {word} DETECTED!")
+                            prev_guess = rtguess
+                            if rtguess != '':
+                                if i%3 == 0:
+                                    try:
+                                        piece = piece_dict[word]
+                                        command[(i%3)] = piece
+                                        print(f"COMMAND {word} DETECTED!")
+                                        i = i+1
+                                    except:
+                                        #print("Invalid piece name")
+                                        print('')
+                                
+                                        
+                                elif i%3 == 1:
+                                    #print(word)
+                                    if word in letter_list:
+                                        command[(i%3)] = word
+                                        print(f"COMMAND {word} DETECTED!")
+                                        i = i+1
+                                    else:
+                                        #print("invalid file name")
+                                        print('')
+
+                                        
+                    
+                                elif i%3 == 2:
+                                    try:
+                                        number = number_dict[word]
+                                        print(f"COMMAND {word} DETECTED!")
+                                        command[(i%3)] = number
+                                    
+                                        command_string = ""
+                                        command_string = command_string.join(command).replace(" ", "")
+                                        print(command_string)
+                                        board.push_san(command_string)
+                                        print(board)
+                                        
+                                        
+                                        #Switch turns
+                                        turn = not turn    
+                                        print("#" * 80)
+                                        if turn:
+                                            print("White to move")
+                                        else:
+                                            print("Black to move")
+                                        print("#" * 80)
+                                        
+                                        i = i+1
+                                        
+                                        #Clear command
+                                        command = ["", "", ""]
+                                        command_string = ""
+                                    except:
+                                        #print("invalid rank number")
+                                        print('')
+```
+The input is stored in the variable 'rtguess'. The code first loops through the dictionary called 'special_words', which contains a list of recognized chess commands and their possible spelling errors, as was defined previously.
+
+If the user input matches one of the recognized chess commands, or is a recognized spelling error of a command and is different from the previous guess, then the code proceeds to execute the corresponding action for that command.
+
+If the player has entered a valid piece name in their first slot, the code stores the piece name and prints a message indicating that the piece has been detected. If the player has entered a valid file name in their second slot, the code stores the file name and prints a message indicating that the file has been detected. If the player has entered a valid rank number in the third slot, the code stores the rank number and prints a message indicating that the rank has been detected.
+
+Once the player has entered all three parts of their move, the code concatenates the three parts of the move into a single command string and applies the move to the chess board using the 'push_san' method. The updated board is then printed to the console.
+
+The code also switches the turn to the next player and prints a message indicating which player is to move next. Finally, the code resets the move command and clears the input string. If any part of the player's input is invalid, the code prints an error message indicating which part of the input is invalid.
+
+The output of this addition should look like this:
+
+```bash
+r n b q k b n r
+p p p p p p p p
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+P P P P P P P P
+R N B Q K B N R
+################################################################################
+
+
+#Command instructions: Say the Piece, Ending file, then Ending rank
+
+
+################################################################################
+
+
+################################################################################
+#White to move
+################################################################################
+COMMAND pawn DETECTED!
+COMMAND e DETECTED!
+COMMAND four DETECTED!
+e4
+r n b q k b n r
+p p p p p p p p
+. . . . . . . .
+. . . . . . . .
+. . . . P . . .
+. . . . . . . .
+P P P P . P P P
+R N B Q K B N R
+################################################################################
+#Black to move
+################################################################################
+```
+
+(And so on). 
 
 
 ## Wrapping Up
