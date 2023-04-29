@@ -276,9 +276,47 @@ except Exception as e:
     print(type(e).__name__ + ": " + str(e))
 ```
 
+
+## Vosk in Voice Activated Chess
+
+Let us use this speech recognition code for a voice-activated chess game, one of its many potential applications. In this game, we will be looking for the user to make moves using their microphone and feeding those moves into the chess library for Python. The chess library itself is thankfully easy to use. To install it, simply run this in your command line:
+
+```bash
+pip install chess
+```
+
+Here is some simple code to familiarize yourself with the library. There are many other functions that can be used to learn the state of the board and the game, and those can be found in the documentation linked below. 
+
+```python
+import chess
+
+board=chess.Board()
+print(board)
+
+while True:
+    move = input("Enter a move: ")
+    board.push_san(move)
+    print(board)
+```
+
+
+The code creates a new chess board object by initializing the 'Board' class, which represents a standard chess board with all of the pieces in their starting positions. The board is then printed to the console using the 'print' function, representing the board state in an 8x8 grid of characters. The upper case letters stand for the white pieces, while the lower case letters stand for the black pieces. 
+
+The program then enters into a 'while' loop that continuously prompts the user to input a chess move. The input is read as a string using the 'input' function and stored in a variable called 'move'.
+
+The program then uses the 'push_san' method of the board object to apply the move to the board. This method takes the move input as a string in SAN (Standard Algebraic Notation) format, which is a standard way of representing chess moves. Once the move has been applied, the updated board is printed to the console again using the 'print' function.
+
+This loop continues indefinitely, allowing the user to enter new moves and watch the resulting board state in real-time. 
+
+Try running this code in a program, playing around with the functions available in the chess library. These additional functions can be used to enhance the game and make it function like a true chess game. 
+
+
+
+
+
 ## Wrapping Up
 
- Now you are on the road to becoming a master of speech recognition! From providing access to the disabled community to checking the weather, speech recognition has seemingly infinite applications and will only get faster and more accurate with time. We hope you learned something useful with this tutorial. Coding rules!
+Now you are on the road to becoming a master of speech recognition! From providing access to the disabled community to checking the weather, speech recognition has seemingly infinite applications and will only get faster and more accurate with time. We hope you learned something useful with this tutorial. Coding rules!
 
 ## Further Reading and Resources
 
@@ -293,6 +331,8 @@ except Exception as e:
 - [Vosk Model Zoo](https://alphacephei.com/vosk/models)
 
 - [Kaldi Website](http://kaldi-asr.org/)
+
+- [Python Chess Website](https://python-chess.readthedocs.io/en/latest/)
 
 ### Tutorials
 
