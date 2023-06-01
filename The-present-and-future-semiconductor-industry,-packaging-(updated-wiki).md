@@ -46,7 +46,7 @@ While the semiconductor industry has been at the forefront of technological adva
 
 Another challenge faced by the semiconductor industry is the rising cost of manufacturing. As the complexity of chips increases, so does the cost of producing them. This has led to a concentration of the semiconductor industry in a few large players, which can afford the high capital costs associated with chip manufacturing. This concentration of the semiconductor industry in a few large players, as illustrated in Fig.5, might limit innovation. Additionally, smaller players are finding it increasingly difficult to compete, which threatens to stifle innovation and limit the options available to consumers. However, by exploring and reducing the cost of packaging, smaller players may be able to compete, fostering greater innovation and diverse options for consumers.
 
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Semiconductors5.PNG" width="600">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/Semiconductors5.PNG" width="400">
 <Fig. 5. Market Share of Global Semiconductor Manufacturers> 
 
 
