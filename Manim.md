@@ -393,6 +393,131 @@ equation = Text(r"$E(z,t) = \hat{x}cos(2\pi \times 10^{6}t - 7z + \frac{\pi}{2})
 
 While LaTeX is capable of producing matrices and tables, Manim actually has built-in `Matrix` and `Table` MObjects, but if you prefer to use LaTeX,  `MathTable` is a specialized MObject for use with LaTex.
 
+### Moving Camera Scene
+
+Now we know how to create objects, including text and equations, with Manim, animate the objects, and render the scene with Python. To create camera movement in our video, we can simply inherit from the class `MovingCameraScene` instead of `Scene`.
+
+As our "hello world" project in moving camera scene, we are going to create an animation that zoom in and out.
+
+```python
+class ChangingCameraWidthAndRestore(MovingCameraScene):
+    def construct(self):
+        text = Text("Hello World").set_color(BLUE)
+        self.add(text)
+        self.camera.frame.save_state()
+        self.play(self.camera.frame.animate.set(width=text.width * 1.2))
+        self.wait(0.3)
+        self.play(Restore(self.camera.frame))
+```
+
+This piece of code remembers the initial camera frame by calling the `save_state()` function. After we zoom in with `self.play(self.camera.frame.animate.set(width=text.width * 1.2))`, we then restore the original camera frame by calling the `Restore()` function as shown above.
+
+<div align="center">
+
+![Change and Restore](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/hello_world.gif)
+
+*Change and Restore*
+
+</div>
+
+We can also move the camera center to emphasize different objects on the same canvas or create a gallery swipping effect.
+
+Here are the steps to create that effect:
+
+1. Create a square and a triangle. Make sure they are next to each other.
+2. Add both shapes to `self`
+3. Use `self.play` to move the camera around. Make sure to pause between movements.
+
+```python
+class MovingCameraCenter(MovingCameraScene):
+    def construct(self):
+        s = Square(color=RED, fill_opacity=0.5).move_to(2 * LEFT)
+        t = Triangle(color=GREEN, fill_opacity=0.5).move_to(2 * RIGHT)
+        self.wait(0.3)
+        self.add(s, t)
+        self.play(self.camera.frame.animate.move_to(s))
+        self.wait(0.3)
+        self.play(self.camera.frame.animate.move_to(t))
+```
+
+
+<div align="center">
+
+![Simple Camera movement](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/move_center.gif)
+
+*Simple Camera movement*
+
+</div>
+
+Ta-da! We have created a basic moving camera scene! However, to spice it up a little more, we can combine the above two effects, zoom in/out and moving camera!
+
+Again, we are going to create two shapes, a square and a triangle. First, we zoom in and move the camera to the squares. Then we shift the camera to the triangle. Lastly, we zoom out to display both shapes.
+
+Here is the code to produce that effect.
+
+```python
+class MovingAndZoomingCamera(MovingCameraScene):
+    def construct(self):
+        s = Square(color=BLUE, fill_opacity=0.5).move_to(2 * LEFT)
+        t = Triangle(color=YELLOW, fill_opacity=0.5).move_to(2 * RIGHT)
+        self.add(s, t)
+        self.play(self.camera.frame.animate.move_to(s).set(width=s.width*2))
+        self.wait(0.3)
+        self.play(self.camera.frame.animate.move_to(t).set(width=t.width*2))
+
+        self.play(self.camera.frame.animate.move_to(ORIGIN).set(width=14))
+```
+
+<div align="center">
+
+![Move and Zoom](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/move_zoom.gif)
+
+*Move and Zoom*
+
+</div>
+
+
+Now you might be asking, is this effect applicable to other shapes, or graphs? We have been working with squares, triangles, and circles, so wouldn't it be exciting to see those effects in the xy plane?
+
+First, we need to create an Axes with `ax = Axes(x_range=[-1,10], y_range=[-1,10])`
+
+And then, we will need to plot a function on the x-y plane. In this example, we will plot a cosine function.  `graph = ax.plot(lambda x: np.cos(x), color=WHITE, x_range=[0, 3 * PI])`
+
+We can even put dots on the graph to denote the start and the end. Additionally, these two points can be used to indicate the start and the end of our camera movement.
+
+```python
+dot_1 = Dot(ax.i2gp(graph.t_min, graph))
+dot2 = Dot(ax.i2gp(graph.t_max, graph))
+self.add(ax, graph, dot_1, dot_2)
+```
+
+Here is the complete code:
+```python
+class MovingCameraOnGraph(MovingCameraScene):
+    def construct(self):
+        self.camera.frame.save_state()
+
+        ax = Axes(x_range=[-1, 10], y_range=[-1, 10])
+        graph = ax.plot(lambda x: np.cos(x), color=WHITE, x_range=[0, 3 * PI])
+
+        dot_1 = Dot(ax.i2gp(graph.t_min, graph))
+        dot_2 = Dot(ax.i2gp(graph.t_max, graph))
+        self.add(ax, graph, dot_1, dot_2)
+
+        self.play(self.camera.frame.animate.scale(0.5).move_to(dot_1))
+        self.play(self.camera.frame.animate.move_to(dot_2))
+        self.play(Restore(self.camera.frame))
+        self.wait()
+```
+
+<div align="center">
+
+![Movement in coordinate plane](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/austinliu/move_coordinate.gif)
+
+*Movement in coordinate plane*
+
+</div>
+
 ## Closing Remarks
 With just these basics, you know enough to explore and create more useful animations using Manim.
 There are more concepts to Manim that will allow you to create more expressive animations, but with
