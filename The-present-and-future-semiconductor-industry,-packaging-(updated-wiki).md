@@ -55,14 +55,13 @@ The third significant challenge is the escalating demand for energy efficiency. 
 In the face of these challenges, packaging plays a critical role in addressing many of these issues. By developing new packaging solutions that can dissipate heat more effectively, for example, the industry can continue to shrink the size of chips without sacrificing performance or durability. By reducing the cost of packaging, smaller players can more easily compete, leading to greater innovation and more options for consumers. And by developing energy-efficient packaging solutions, the industry can reduce its environmental impact and meet the growing demand for sustainable electronics.
 
 
-# <Conclusion>
+# Conclusion
 The semiconductor industry has played a significant role in driving innovation and technological advancements over the past several decades. As it faces a new set of challenges, particularly as the front-end process of semiconductor manufacturing approaches its limits, the focus on the back-end process, especially packaging, has heightened. Packaging methods like System on Chip (SoC) technology and Fan-Out Wafer Level Packaging (FOWLP) have revolutionized the industry. Despite the challenges of shrinking chip sizes, increasing manufacturing costs, and growing demand for energy efficiency, advancements in packaging technology are poised to help the industry navigate these hurdles. In this sense, packaging will remain a critical component in the production of high-quality chips and will likely play a crucial role in enabling the development of smaller, more powerful, and more energy-efficient devices. As such, it is a key area of focus for the industry's future.
 
 
 
-# <Works Cited>
+## Works Cited
 
-<Works Cited>
 
 Anysilicon. (n.d). What is a System on Chip (SoC)? Retrieved 9 Feb. 2023 from
 https://anysilicon.com/what-is-a-system-on-chip-soc/#:~:text=One%20of%20the%20main%20motivators,space%20occupied%20by%20large%20systems. 
