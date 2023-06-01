@@ -117,6 +117,7 @@ it down:
       animation
     - This is where our animation code will go
 
+## Building blocks - MObject
 ### Adding MObjects to Our Scene
 MObjects (**M**anim **Object**s) are essentially the lego pieces of a Manim
 animation. They are the things that are displayed on the screen.
@@ -343,6 +344,7 @@ In this example, three RGB circles are made with two groups formed from them. Fi
 
 By utilizing groups, animating many MObjects will hopefully not be as daunting of a task.
 
+## Building blocks - Text and Equations
 ### Displaying Text
 
 Displaying text is pretty straightforward:
@@ -391,6 +393,7 @@ equation = Text(r"$E(z,t) = \hat{x}cos(2\pi \times 10^{6}t - 7z + \frac{\pi}{2})
 
 While LaTeX is capable of producing matrices and tables, Manim actually has built-in `Matrix` and `Table` MObjects, but if you prefer to use LaTeX,  `MathTable` is a specialized MObject for use with LaTex.
 
+## Building blocks - Scene
 ### Moving Camera Scene
 
 Now we know how to create objects, including text and equations, with Manim, animate the objects, and render the scene with Python. To create camera movement in our video, we can simply inherit from the class `MovingCameraScene` instead of `Scene`.
