@@ -1,5 +1,6 @@
 
 ## Introduction
+
      Over the past several decades, engineers have been at the forefront of innovation, working to bring forth cutting-edge technologies such as AI, autonomous vehicles, and smartphones. These advanced products are heavily reliant on semiconductors, which play a critical role in powering complex computations and improving overall performance by speeding the movement of data. Without high-quality chips, these systems would not function optimally.  In other words, the semiconductor industry is the fundamental industry that can help engineers accomplish their goals. However, the front-end process of semiconductor manufacturing is expected to reach its limits. The industry analyzed that the micro-process competition has reached its limit due to technical problems such as quantum tunneling. To improve the quality of the semiconductor, the development of the back-end process becomes essential and packaging is the key to this back-end process. Before the introduction to packaging, an understanding of the overall manufacturing process is needed. Samsung and ASML, semiconductor manufacturing companies, introduced the eight main steps of making semiconductors from sand.
 
 ![Screen Shot 2023-03-24 at 8 14 14 PM](https://user-images.githubusercontent.com/76974257/227689015-33982e25-a197-45be-b871-86788ddabb4d.png)
