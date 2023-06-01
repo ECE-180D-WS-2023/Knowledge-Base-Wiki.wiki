@@ -5,13 +5,9 @@ Have you ever watched a youtube video about math with cool animations and
 wondered how on earth it was made? If your answer is yes, there's a good chance
 that video was by 3blue1brown. 3blue1brown is a youtube channel created by Grant
 Sanderson designed to teach mathematics with a focus on conceptual understanding
-through animations.
+through animations. 
 
-Have you ever watched a youtube video about math with cool animations and
-wondered how on earth it was made? If so, there's a good chance that the
-animations were made using code.
-
-If this intrigues you, then you're in the right place! In this article, we'll be
+If creating these animations through code intrigues you, then you're in the right place! In this article, we'll be
 looking at Manim, a python animation library that we can use to make animations
 like the following using only code.
 
