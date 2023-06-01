@@ -1,6 +1,8 @@
 # Using Manim to Create Animations Programmatically
 **Austin Liu**
 
+**Updated by Christian Ko and Bruce Qu**
+
 Have you ever watched a youtube video about math with cool animations and
 wondered how on earth it was made? If your answer is yes, there's a good chance
 that video was by 3blue1brown. 3blue1brown is a youtube channel created by Grant
