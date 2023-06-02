@@ -15,7 +15,7 @@ Message Queueing Telemetry Transport (MQTT) is a lightweight protocol used for c
 
 Andy Stanford-Clark and Arlen Nipper created MQTT in 1999, which was originally intended to control oil pipelines remotely via satellite. It was designed for minimal battery loss and bandwidth. MQTT was later standardized under OASIS, an organization that focuses on adoption of open standards. 
 
-I will give a game-based example on MQTT implementation later on in this tutorial. I will also be examining the foundation of the MQTT protocol by describing the basics of the TCP/IP protocol. Finally, I will lay out the uses of MQTT and discuss its notable weaknesses. 
+We will be examining the foundation of the MQTT protocol by describing the basics of the TCP/IP protocol. We will give a game-based example on MQTT implementation later on in this tutorial. Finally, we will lay out the use cases of MQTT and discuss its notable weaknesses. 
 
 ## How does it work?
 
@@ -35,7 +35,7 @@ As Figure 1 shows, the smoke alarm is one client that publishes to the “SMOKE 
 
 Examining the TCP/IP protocol is an important component to fully understanding MQTT. In a networked system, there are many layers that work together to get data from one place to another (as seen in the graphic above) [1]. At a high level, the transport layer is responsible for maintaining an end-to-end connection between sender and receiver and ensuring the delivery of fragments of information called packets [2]. On the other hand, the network layer is responsible for addressing and interconnecting different networks making up the path on which data flows [1].
  
-The Transmission Control Protocol, TCP, is a transport layer protocol used for breaking exchanged data into small packets, managing data “traffic” flow (congestion control), and ensuring that all packets arrive at the destination in the order that they were sent [1]. This reliability baseline provided by TCP, which is not possible through other transport methods like the User Datagram Protocol (UDP), gives MQTT the ability to allow users flexibility in quality of service for their specific needs. The Internet Protocol, IP, is a network layer protocol that utilizes hierarchical addressing to establish a path for data as it moves between local networks [3]. Routing algorithms are used to find the shortest path between two points in a network, and IP drops packets when they have visited too many nodes (tracked by Time To Live, TTL, information), signaling congestion to TCP [3]. These protocols make up the backbone of the modern internet and are harnessed by MQTT to facilitate communication.
+The Transmission Control Protocol, TCP, is a transport layer protocol used for breaking exchanged data into small packets, managing data “traffic” flow (congestion control), and ensuring that all packets arrive at the destination in the order that they were sent [1]. This reliability baseline provided by TCP, which is not possible through other transport methods like the User Datagram Protocol (UDP), gives MQTT the ability to allow users to customize the quality of service level for their specific needs. The Internet Protocol, IP, is a network layer protocol that utilizes hierarchical addressing to establish a path for data as it moves between local networks [3]. Routing algorithms are used to find the shortest path between two points in a network, and IP drops packets when they have visited too many nodes (tracked by Time To Live, TTL, information), signaling congestion to TCP [3]. These protocols make up the backbone of the modern internet and are harnessed by MQTT to facilitate communication.
 
 ## Using MQTT
 
@@ -149,15 +149,14 @@ Then as long as a message isn't published to the topic the client is subscribed 
 
 While MQTT does have some notable strengths as described previously, it is important to acknowledge that it comes with some considerable limitations as well. These weaknesses need to be accounted for when using MQTT in a system. Otherwise, an alternative protocol should be used if they can not be overcome in the system of interest. Some alternatives to MQTT include HTTP and [Nabto](https://www.nabto.com/mqtt-protocol-iot/) [4]. 
 
-One major weakness of MQTT is that it cannot support video streaming [4]. There are no builtin utilities for streaming, so MQTT is not suitable for applications that require it [4]. This limitation is inherent from the TCP basis [2]. Generally because video/audio streaming requires little delay to maintain good quality, frames can be dropped during times of network congestion and this can often go unnoticed by users. This is not allowed by TCP, and so UDP protocols are often used instead for these purposes [2].
+One major weakness of MQTT is that it cannot support video streaming [4]. There are no built-in utilities for streaming, so MQTT is not suitable for applications that require it [4]. This limitation is inherent from the TCP basis [2]. Generally because video/audio streaming requires little delay to maintain good quality, frames can be dropped during times of network congestion and this can often go unnoticed by users. This is not allowed by TCP, and so UDP protocols are often used instead for these purposes [2].
 
 Another weakness is that MQTT has significant security vulnerabilities [4]. Security functionalities are not readily available, so they need to be implemented by the developer on top of MQTT if needed [4]. Many applications benefit from guaranteeing a secure connection, especially if critical data is being shared such as location information.
 
 ## Conclusion
 As a lightweight pub/sub messaging protocol, MQTT specializes in IOT applications in low bandwidth and unstable network environments. Unlike other protocols such as Hypertext Transfer Protocol (HTTP [The internet]), MQTT allows for communication in both directions between clients and servers, which serves well in our IOT game-making purposes. 
-Ultimately, when deciding on a messaging protocol for a design it is important to understand the technologies on which it relies, which we did here by taking a closer look at TCP/IP details. Additionally, one should also account for all strengths and weaknesses and look into alternative options to find the one best suited for the job.
 
-Ultimately, when deciding on a messaging protocol for a design it is important to understand the technologies on which it relies, which we did here by taking a closer look at TCP/IP details. Additionally, one should also account for all strengths and weaknesses and look into alternative options to find the one best suited for the job.
+Ultimately, when deciding on a messaging protocol for a design it is important to understand the technologies on which it relies, which we did here by taking a closer look at TCP/IP details. Additionally, one should also account for all strengths and weaknesses and look into alternative options to find the best suited protocol for the job.
 
 # Sources
 
