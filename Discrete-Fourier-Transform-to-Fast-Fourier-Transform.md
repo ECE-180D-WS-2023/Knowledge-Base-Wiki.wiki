@@ -1,5 +1,5 @@
 # Discrete Fourier Transform to Fast Fourier Transform
-(Updated by Alexander Zhang, a few additional contents for introduction, add application section and conclusion section)
+(Updated by Alexander Zhang, a few additional contents for introduction, add application section, conclusion section and reference section)
 # Introduction 
 Did you know that the Fast Fourier Transform algorithm could have stopped the nuclear arms race if it had been (re)discovered earlier? Regardless of this missed opportunity, this algorithm is still arguably one of the most powerful tools ever invented. Every form of digital signal processing you can think of, including wifi, 5G, sonar, radar, LiDar, the music you listen to, and the last YouTube video you watched, relies on FFT. In other words, FFT is the strongest bridge between the time and frequency domains that we have.
 
@@ -79,4 +79,9 @@ Here is a general overview of the FFT algorithm's application in audio compressi
 Overall, the Fast Fourier Transform (FFT) is a critical component of modern digital signal processing that has revolutionized numerous sectors, including telecommunications, audio technology, and defense systems. This powerful algorithm has changed the landscape of digital audio, offering a more efficient solution for transforming time-domain signals into the frequency domain, ultimately paving the way for highly efficient audio compression techniques. The FFT's ability to strike a balance between audio quality and storage needs has made it the backbone of audio compression. Its continual refinement and improvement are evidence of its enduring relevance in a world that is increasingly dependent on digital technologies. From facilitating online streaming services to being a key player in the 5G revolution, the FFT's impact is wide-ranging and profound. While the FFT has its limitations and is not always the optimal choice in every situation, its versatility and computational efficiency make it a robust solution in a broad spectrum of applications. As our understanding and technology continue to advance, it is likely that we will continue to find new and innovative uses for this remarkable algorithm. Despite its inception over half a century ago, the FFT continues to have a substantial impact on our lives, often in ways that are not immediately obvious. As we move further into the digital age, the FFT's importance will only continue to grow. It serves as a testament to the transformative power of mathematical algorithms in shaping the world we live in today and the future.
 
 
- 
+## References:
+https://www.math.utah.edu/~gustafso/s2012/2270/web-projects/Guckert-audio-compression-svd-mdct-MP3.pdf
+https://arxiv.org/pdf/1403.3061.pdf
+https://ieeexplore.ieee.org/abstract/document/5959031
+
+
