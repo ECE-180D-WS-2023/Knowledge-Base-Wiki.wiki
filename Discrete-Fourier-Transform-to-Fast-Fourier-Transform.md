@@ -65,13 +65,12 @@ For instance, FFT plays a crucial role in audio compression by converting time-d
 Before delving into the audio compression process, it's essential to understand the importance of selecting a window function. Applied to each frame of the audio signal, the window function minimizes spectral leakage and enhances frequency resolution. Mathematically, the window function w[n] multiplies the audio signal frame x[n], resulting in a windowed frame $$x_w[n]: x_w[n] = x[n] * w[n], \text{for }n = 0, 1, ..., N-1.$$ The choice of window function significantly impacts the quality of the frequency-domain representation. Common window functions include rectangular, Hamming, and Hanning windows. The chosen window function affects frequency resolution and spectral leakage, ultimately impacting overall compression performance.
 
 Here is a general overview of the FFT algorithm's application in audio compression:
-
-Capture the audio signal: Record or obtain an audio signal, typically in the form of a digital waveform.
-Divide the signal into frames: Segment the audio waveform into small, overlapping frames of equal length.
-Apply the window function: Multiply each frame by a window function to minimize spectral leakage and improve frequency resolution in the transformed signal.
-Perform FFT: Compute an FFT for each windowed frame, converting the time-domain signal to the frequency domain and resulting in a complex-valued spectrum for each frame.
-Quantization and encoding: Quantize the frequency-domain data by selecting only the most significant frequency components and discarding the less important ones. This step compresses the data. Then, encode the remaining frequency components using an efficient encoding scheme.
-Store or transmit the compressed data: Save the compressed frequency-domain data, along with the necessary metadata for decompression.
+1. Capture the audio signal: Record or obtain an audio signal, typically in the form of a digital waveform.
+1. Divide the signal into frames: Segment the audio waveform into small, overlapping frames of equal length.
+1. Apply the window function: Multiply each frame by a window function to minimize spectral leakage and improve frequency resolution in the transformed signal.
+1. Perform FFT: Compute an FFT for each windowed frame, converting the time-domain signal to the frequency domain and resulting in a complex-valued spectrum for each frame.
+1. Quantization and encoding: Quantize the frequency-domain data by selecting only the most significant frequency components and discarding the less important ones. This step compresses the data. Then, encode the remaining frequency components using an efficient encoding scheme.
+1. Store or transmit the compressed data: Save the compressed frequency-domain data, along with the necessary metadata for decompression.
 
 In conclusion, the Fast Fourier Transform (FFT) has proven invaluable in the realm of audio compression, optimizing the storage and transmission of audio files in the rapidly evolving digital media landscape. By enabling the conversion of audio signals into the frequency domain, FFT provides a means for accurately identifying and isolating essential frequency components, resulting in optimized data compression and computation efficiency. Future developments are expected to bring new methods and improvements in FFT-based audio compression, such as integration with emerging technologies like artificial intelligence and machine learning.
 
