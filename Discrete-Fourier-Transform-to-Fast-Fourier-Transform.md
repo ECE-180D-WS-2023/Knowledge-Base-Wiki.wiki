@@ -72,7 +72,9 @@ Here is a general overview of the FFT algorithm's application in audio compressi
 1. Quantization and encoding: Quantize the frequency-domain data by selecting only the most significant frequency components and discarding the less important ones. This step compresses the data. Then, encode the remaining frequency components using an efficient encoding scheme.
 1. Store or transmit the compressed data: Save the compressed frequency-domain data, along with the necessary metadata for decompression.
 
-In conclusion, the Fast Fourier Transform (FFT) has proven invaluable in the realm of audio compression, optimizing the storage and transmission of audio files in the rapidly evolving digital media landscape. By enabling the conversion of audio signals into the frequency domain, FFT provides a means for accurately identifying and isolating essential frequency components, resulting in optimized data compression and computation efficiency. Future developments are expected to bring new methods and improvements in FFT-based audio compression, such as integration with emerging technologies like artificial intelligence and machine learning.
+  Comparing FFT-based audio compression with other techniques, each has its strengths and weaknesses. Non-compression or lossless compression techniques, such as Pulse Code Modulation (PCM) and FLAC, preserve the full quality of the original audio but require more storage space and bandwidth. Other lossy compression techniques, such as MP3 and AAC, which also use forms of FFT, are more efficient in terms of storage and transmission but compromise on audio quality to various degrees. The FFT algorithm offers a balance, providing sufficient audio quality for most purposes while significantly reducing data size.
+
+## Conclusion
 
 
  
