@@ -86,7 +86,23 @@ When developing a game, solving how to get players engaged is the penultimate pr
 enjoyable experience they want to invest their time into. Technical issues and poor gameplay design are the biggest factors that negatively affect 
 a person's time with the game. The gaming industry is one of the most competitive markets. If someone likes a game, they play it. If they don't, they will quickly abandon it and move on to something else that can pique their interest. While it is important for game developers to keep their player base interested, they should also do so responsibility and ethically as to not maliciously profit from players and commit fraud. Similarly, regulatory bodies should keep a closer eye on these player retention methods, especially one that involve financial transactions. 
 
+### References
 
+1. Chen, Zhengxing, et al. EOMM: An Engagement Optimized Matchmaking Framework, www.web.cs.ucla.edu/~yzsun/papers/WWW17Chen_EOMM. Accessed 4 June 2023. 
+
+2. Schoenau-Fog, Henrik. “The Player Engagement Process – an Exploration of ... - Digra.” Digital Games Research Association, Jan. 2011, www.digra.org/wp-content/uploads/digital-library/11307.06025.pdf. 
+
+3. Dunning, Johnna&nbsp; L. “Examining Slot Machine Play with Varying Percentages of Losses Disguised as Wins.” Southern Illinois University Carbondale, Dec. 2012, www.opensiuc.lib.siu.edu/cgi/viewcontent.cgi?article=1395&amp;context=gs_rp. 
+
+4. Champandard, Alex&nbsp; J. “Learning to Win: Case-Based Plan Selection in a Real-Time Strategy Game.” AI Game Dev, 7 Oct. 2009, www.cs.drexel.edu/~santi/teaching/2012/CS680/papers/RTS-Aha.pdf. 
+
+5. Batchelor, James. “Blizzard Faces Poposed Class-Action Lawsuit over Hearthstone Card Packs.” GamesIndustry.Biz, 19 May 2022, www.gamesindustry.biz/proposed-class-action-lawsuit-forming-against-blizzard-over-hearthstone-card-packs. 
+
+6. Handrahan, Matthew. “Nexon and Netmarble Fined for Loot Box Practices.” GamesIndustry.Biz, 10 Apr. 2018, www.gamesindustry.biz/nexon-and-netmarble-fined-for-loot-box-practices. 
+
+7. Ji-young, Sohn. “Nexon Korea to Challenge FTC’s Hefty Penalty.” The Korea Herald, 2 Apr. 2018, www.koreaherald.com/view.php?ud=20180402000884. 
+
+8. newsdirectory3. “Dinte Sues Game Juzi, Claiming 20.7 Million in Damages in ‘Paradise m’ Usage Dispute: 4 Gamers.” News Directory 3, 18 Sept. 2022, www.newsdirectory3.com/dinte-sues-game-juzi-claiming-20-7-million-in-damages-in-paradise-m-usage-dispute-4-gamers/. 
 
 [^1]: https://web.cs.ucla.edu/~yzsun/papers/WWW17Chen_EOMM
 [^2]: http://www.digra.org/wp-content/uploads/digital-library/11307.06025.pdf
