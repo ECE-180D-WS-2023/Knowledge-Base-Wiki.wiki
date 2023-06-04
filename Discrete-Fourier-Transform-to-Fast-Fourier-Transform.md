@@ -1,5 +1,5 @@
 # Discrete Fourier Transform to Fast Fourier Transform
-(Updated by Alexander Zhang, few additional content for introduction, add application section, and conclusion section)
+(Updated by Alexander Zhang, a few additional contents for introduction, add application section and conclusion section)
 # Introduction 
 Did you know that the Fast Fourier Transform algorithm could have stopped the nuclear arms race if it had been (re)discovered earlier? Regardless of this missed opportunity, this algorithm is still arguably one of the most powerful tools ever invented. Every form of digital signal processing you can think of, including wifi, 5G, sonar, radar, LiDar, the music you listen to, and the last YouTube video you watched, relies on FFT. In other words, FFT is the strongest bridge between the time and frequency domains that we have.
 
