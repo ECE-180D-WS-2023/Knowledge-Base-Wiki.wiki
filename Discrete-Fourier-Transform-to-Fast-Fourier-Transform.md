@@ -80,8 +80,8 @@ Overall, the Fast Fourier Transform (FFT) is a critical component of modern digi
 
 
 ## References:
-https://www.math.utah.edu/~gustafso/s2012/2270/web-projects/Guckert-audio-compression-svd-mdct-MP3.pdf
-https://arxiv.org/pdf/1403.3061.pdf
-https://ieeexplore.ieee.org/abstract/document/5959031
+1. https://www.math.utah.edu/~gustafso/s2012/2270/web-projects/Guckert-audio-compression-svd-mdct-MP3.pdf
+1. https://arxiv.org/pdf/1403.3061.pdf
+1. https://ieeexplore.ieee.org/abstract/document/5959031
 
 
