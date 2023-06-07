@@ -2,18 +2,7 @@
 
 **Word Count:2247**
 
-IoT(Internet of Things) technology has grown significantly in the past few years
-with new devices entering the market for many applications. The
-percentage of businesses using IoT devices increased from 13% to 25% between
-2014 and 2019 [1]. According to Fortune Business Insights, by 2029 the IoT
-market will grow to $2,465.26 billion, an increase of $1,986.9 billion from
-2022 [2]. Across a wide array of industries, multitudes of connected devices such as
-sensors, smartphones, and more are sending data back and forth.
-Often in IoT, devices like sensors are in small form factors or in remote
-locations where battery and computational power are limited.
-Therefore, a protocol must satisfy all of the requirements of IoT communication.
-The MQTT protocol is one such protocol that meets the above specifications while being
-easy to use.
+IoT(Internet of Things) technology has grown significantly in the past few years with new devices entering the market for many applications. The percentage of businesses using IoT devices increased from 13% to 25% between 2014 and 2019 [1]. According to Fortune Business Insights, by 2029 the IoT market will grow to $2,465.26 billion, an increase of $1,986.9 billion from 2022 [2]. Across a wide array of industries, multitudes of connected devices such as sensors, smartphones, and more are sending data back and forth. Often in IoT, devices like sensors are in small form factors or in remote locations where battery and computational power are limited. Therefore, a protocol must satisfy all of the requirements of IoT communication. The MQTT protocol is one such protocol that meets the above specifications while being easy to use.
 
 # A Brief Communications Model Background
 
