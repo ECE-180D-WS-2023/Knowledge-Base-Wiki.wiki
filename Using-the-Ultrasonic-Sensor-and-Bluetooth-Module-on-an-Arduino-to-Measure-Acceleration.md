@@ -2,11 +2,18 @@
 
 ## Introduction
 
-In this article, we will discuss how to integrate an Arduino, Bluetooth module, and ultrasonic sensor, to measure acceleration.  Arduino is an electronics platform that provides user-friendly hardware and software for development. The platform consists of a simple microcontroller board and a development environment that enables users to write, upload and run code written in the Arduino Programming Language on the board. Arduino boards are compatible with a slew of sensors, actuators and other components, making them ideal for a variety of projects, from simple hobby projects such as this ultrasound sensor project, to more complex and demanding applications. Bluetooth is a wireless technology that enables communication between devices over short distances. It has become a popular technology for connecting devices due to its low power consumption and ease of use. Bluetooth communication is prevalent in many of today’s devices, such as headphones, smart home devices, and wearables. The Arduino Bluetooth module is a compact module that enables the Arduino board to communicate with other Bluetooth devices. Ultrasonic sensors are distance measurement devices that operate the same way a bat’s echolocation does. It outputs high frequency sound waves and detects when they are bounced, as seen in Figure 1. The time of flight that it takes for the sound wave to return to the sensor is used with the speed of sound to back-calculate the distance of the sensor to the object. The simplicity of ultrasonic sensors makes them easy to integrate into many applications. Integrating the Arduino, Bluetooth module, and this ultrasonic sensor, we can build a project with many uses. 		
+This article will discuss how to measure acceleration using Arduino and an ultrasonic sensor. Arduino is an electronics platform that provides user-friendly hardware and software for development. The platform consists of a simple microcontroller board and a development environment that enables users to write, upload and run code written in the Arduino Programming Language on the board. Bluetooth is a wireless technology that enables communication between devices over short distances. It has become a popular technology for connecting devices due to its low power consumption and ease of use. Bluetooth communication is prevalent in many of today’s devices, such as headphones, smart home devices, and wearables. Ultrasonic sensors are distance measurement devices that operate the same way a bat’s echolocation does. It outputs high-frequency sound waves and detects when they are bounced, as seen in Figure 1. The time of flight that it takes for the sound wave to return to the sensor is used with the speed of sound to back-calculate the distance of the sensor to the object. The simplicity of ultrasonic sensors makes them easy to integrate into many applications. Integrating the Arduino, Bluetooth module, and this ultrasonic sensor, we can build a project with many uses. 		
 
 ![image](https://user-images.githubusercontent.com/63273284/227699038-84e1fdbe-6b9a-4ced-94e2-23c6f8a144a9.png)
 
 *Figure 1*
+
+## Deeper Dive into Arduino and Bluetooth
+This Wiki article discusses the application of the Arduino microcontroller and the power of Bluetooth. This section will extend the technical aspects of Arduino and Bluetooth to provide the reader with more information.
+
+The Arduino is an open-source electronics platform that easily bridges the link between software and hardware. Typical microcontrollers are difficult to program, and Arduino solves this issue by providing users with a multitude of inputs on the board, such as digital and analog pins. These pins connect to a circuit and the circuit will be able to get managed by the user’s C++ code, and vice versa. Another interesting aspect of Arduino is the communication between other devices through Bluetooth. This way, an Arduino device can be remotely controlled by some Bluetooth device.
+
+Bluetooth is a wireless communication method that enables data transfer over radio frequencies. The core functionality is around a transmitter and receiver. The transmitter consists of several layers that establish the connection and protocol for transmitting signals. The receiver consists of a link manager and is also able to terminate connections between devices. Typically there is a “master” and “slave” device, with the master device managing connections with multiple slave devices, with the process of “pairing.” Devices exchange security keys to confirm pairing.
 
 ## Materials
 1.	Arduino Uno R3
@@ -63,7 +70,7 @@ To upload this code to the Arduino that is currently plugged in, click on the fo
 
 *Figure 7*
  
-The progress on the compilation and upload should appear towards the bottom of the page, seen in Figure 8. 
+The progress on the compilation and upload should appear towards the bottom of the page, as seen in Figure 8. 
  
 ![image](https://user-images.githubusercontent.com/63273284/227655296-7aca8d0f-0eab-424d-985b-d30ca59ebd11.png)
 
@@ -125,7 +132,7 @@ After connecting, the Bluetooth LED should begin blinking again. Follow the afor
 
 The serial monitor can be opened after selecting the COM port under the "Tools" tab. The output on the serial monitor after connecting to the Bluetooth module should contain the following string: "Hello, SoftwareSerial ready". 
 
-The initial setup of the Bluetooth module will be tricky due to connectivity issues, but these can be resolved through simple troubleshoooting and restarting. It is crucial to this project, so ensure that this step is fully complete before moving onto the subsequent steps. 
+The initial setup of the Bluetooth module will be tricky due to connectivity issues, but these can be resolved through simple troubleshooting and restarting. It is crucial to this project, so ensure that this step is fully complete before moving on to the subsequent steps. 
 
 ## Ultrasonic Sensor
 The ultrasonic sensor is how we will be measuring the acceleration of the Arduino apparatus. The output of the ultrasonic sensor is the distance away from a target in front of it after including a calibration factor. The ultrasonic sensor should be electrically connected to the Arduino as seen in Figure 12.
@@ -218,7 +225,7 @@ The first number in each row is the time in milliseconds since the program began
 ## Final Experiment
 In order to measure the acceleration of the setup, we will carefully drop the Arduino apparatus to measure the acceleration of Earth's gravity. Tie a string around the Arduino apparatus such that it can be suspended with the ultrasonic sensor facing downard. The amount of remaining string that can be held should be approximately one foot in length. 
 
-Open the serial monitor with the Bluetooth module connected to the computer for data acquisition, as delineated in previous steps. Once the data is being read, note the starting and ending milliseconds from the serial monitor. Hold onto the end of the string and the Arduino apparatus, and drop the apparatus with the ultrasonic sensor facing downard for the whole drop. Note the starting and ending milliseconds from the serial monitor. Stop the autoscrolling on the serial monitor by unchecking the box in the bottom left corner of the monitor, as seen in Figure 14. 
+Open the serial monitor with the Bluetooth module connected to the computer for data acquisition, as delineated in previous steps. Once the data is being read, note the starting and ending milliseconds from the serial monitor. Hold onto the end of the string and the Arduino apparatus, and drop the apparatus with the ultrasonic sensor facing downward for the whole drop. Note the starting and ending milliseconds from the serial monitor. Stop the autoscrolling on the serial monitor by unchecking the box in the bottom left corner of the monitor, as seen in Figure 14. 
 
 ![image](https://user-images.githubusercontent.com/63273284/227700630-a684f1c8-4499-471b-a43e-c7f879f2f5e2.png)
 
@@ -328,7 +335,7 @@ Run the code by pressing the button on the left of the cell, pictured in Figure 
 
 
 ## Conclusion
-In this tutorial, we have been able to setup an Arduino with Bluetooth to read ultrasonic sensor data remotely. With a simple experiment and some data analysis, we were able to determine the acceleration of gravity. From this, we can see that the Arduino is a powerful tool that can be used for more experiments to verify laws of nature using simple sensors. 
+In this tutorial, we have been able to setup an Arduino with Bluetooth to read ultrasonic sensor data remotely. With a simple experiment and some data analysis, we were able to determine the acceleration of gravity. From this, we can see that the Arduino is a powerful tool that can be used for more experiments to verify the laws of nature using simple sensors. 
 
 
 Sources:
