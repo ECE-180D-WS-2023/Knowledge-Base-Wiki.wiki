@@ -8,7 +8,7 @@ Over the last decade, machine/deep learning and artificial intelligence have sig
 
 ## What is image processing?
 
-Image processing is “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” (Simplilearn). The purpose is to transform the original image into a new form that software can digest and use. Image processing examples include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the picture), recognition (detecting an object in a photo), and retrieval (reverse search a database based on the image). In this tutorial, we will explain some basic image processing that we can do using Python’s OpenCV library.
+Image processing is “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” ([Simplilearn](https://www.simplilearn.com/image-processing-article#:~:text=Image%20processing%20is%20the%20process,certain%20predetermined%20signal%20processing%20methods.)). The purpose is to transform the original image into a new form that software can digest and use. Image processing examples include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the picture), recognition (detecting an object in a photo), and retrieval (reverse search a database based on the image). In this tutorial, we will explain some basic image processing that we can do using Python’s OpenCV library.
 
 ## Tutorials
 
