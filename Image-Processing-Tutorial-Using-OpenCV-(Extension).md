@@ -63,7 +63,7 @@ cv2.imshow('Original',image) # display original image
 As you can see below, the color channel histogram uses colored lines to graph the number of occurrences of each pixel based on their color values and the number of appearances:
 
 <p align="center">
-![JB_3](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/beeb3104-2912-4d99-b878-bed27ea6bd41)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/beeb3104-2912-4d99-b878-bed27ea6bd41" alt="JB_3">
 </p>
 
 ### Tutorial 3: Image Smoothing
@@ -75,7 +75,7 @@ For example, the picture of the ducklings below has excessive noise due to the c
 Here, we will use OpenCV and matplotlib to apply a 5x5 filter, which will select the middle pixel and average it with the pixels all around it in a 5x5 pixel area:
 
 <p align="center">
-![JB_4](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/891e8273-9dc5-4d73-a94c-e58501a95b14)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/891e8273-9dc5-4d73-a94c-e58501a95b14" alt="JB_4">
 </p>
 
 ```
@@ -100,12 +100,13 @@ plt.show()
 Here, you can see how the image on the right is blurred but is still recognizable:
 
 <p align="center">
-![JB_5](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/a59805bd-1f8f-4b24-a7af-e85b2ae4fbd9)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/a59805bd-1f8f-4b24-a7af-e85b2ae4fbd9" alt="JB_5">
+</p>
 
 Here we apply the smoothing again but with a 7x7 filter. Notice how it is more blurred than the 5x5:
 
 <p align="center">
-![JB_8](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/b09a6f94-6997-495a-9ec1-8b39be63001d)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/b09a6f94-6997-495a-9ec1-8b39be63001d" alt="JB_8">
 </p>
 
 ### Tutorial 4: Interactive Foreground Extraction
@@ -137,13 +138,13 @@ cv2.imshow('Foreground Image',img) # display the resulting image
 Here, you can see how the image separates the girl from the background:
 
 <p align="center">
-![JB_6](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/ac344572-eb1a-41fd-9427-faf953240c8b)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/ac344572-eb1a-41fd-9427-faf953240c8b" alt="JB_6">
 </p>
 
 Though there are a couple of issues with her hair, changing the mask will make the foreground extraction more accurate. Here, you can see that the random snippets of her hair are now gone:
 
 <p align="center">
-![JB_7](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/2ea52611-e864-4745-bea8-ace181e6450d)
+  <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/2ea52611-e864-4745-bea8-ace181e6450d" alt="JB_7">
 </p>
 
 ### Tutorial 5: Tracking a colored object
