@@ -2,15 +2,15 @@
 
 ## Jaden Booher & Zeid Solh
 
-### Introduction
+## Introduction
 
 Over the last decade, machine/deep learning and artificial intelligence have significantly impacted technology development. However, with the consistent growth of computer vision, and the capability for computers to identify and process an image, there is an ever-expanding amount of use cases. Image processing is at the core of these rapidly growing technologies, from IoT to self-driving to facial recognition and biometrics.
 
-### What is image processing?
+## What is image processing?
 
 Image processing is “the process of transforming an image into a digital form and performing certain operations to get some useful information from it” (Simplilearn). The purpose is to transform the original image into a new form that software can digest and use. Image processing examples include, but are not limited to, visualization (finding an object not visible in the image), sharpening and restoration (enhancing the picture), recognition (detecting an object in a photo), and retrieval (reverse search a database based on the image). In this tutorial, we will explain some basic image processing that we can do using Python’s OpenCV library.
 
-## Tutorials:
+## Tutorials
 
 ### Tutorial 1: Changing Color Spaces
 
@@ -149,7 +149,7 @@ Though there are a couple of issues with her hair, changing the mask will make t
 
 ### Tutorial 5: Tracking a colored object
 
-Tracking a blue ball or any other colored object might initially seem complex, but it becomes straightforward with OpenCV. We add excitement by transitioning from analyzing a single photo to processing a live video feed. OpenCV considers a video feed a continuous sequence of images and processes each image as the previous tutorials do.
+Tracking a blue ball or any other colored object might initially seem complex, but it becomes straightforward with OpenCV. We can push our capabilities even further by transitioning from analyzing a single photo to processing a live video feed. OpenCV considers a video feed a continuous sequence of images and processes each image as the previous tutorials do.
 
 The first step is to convert the colorspace from BGR to HSV (Hue, Saturation, Value), as color masking only works with HSV. The next step is to define the range of your chosen color in HSV. I chose the blue color in this example. We then create a binary mask, where any pixel in the input image whose values fall within the specified color range is set to white and black if not. We can now pass our mask to OpenCV’s findContours function, which takes in a mask and returns the x, and y coordinates of the blue object present. The final step consists of using the max values of the contour to create a box around our object using OpenCV’s rectangle function.
 
@@ -251,12 +251,12 @@ In the picture below, we see the software correctly tracking my face.
 
 Detecting faces have become crucial for several reasons. First, it plays a significant role in security. CCTVs can now accurately detect human presence instead of relying solely on motion detection, which could mistake a dog’s movement as unusual activity and trigger a false security alert. Second, in biometric authentication systems, face ID verification provides convenience for unlocking phones and authenticating purchases. Third and last, face detection improves our user experience with different apps that employ it combined with artificial intelligence and machine learning. For instance, apps such as Photos and Facebook use it to automatically detect which persons are present in a picture, making it easier for users to find photos or videos with certain people in them.
 
-### Conclusion
+## Conclusion
 
 Image processing is a powerful tool for manipulating and analyzing digital images. This tutorial taught us various techniques, from changing color spaces and smoothing images to tracking faces and objects by colors.
 
 Changing color spaces allows us to change the color space of an image to remove unnecessary complexities to allow for more accurate and efficient processing. Analyzing the histograms of color channels is essential for identifying pixel value distribution, adjusting brightness and contrast, and recognizing images based on color and texture. Image smoothing or blurring is critical for removing noise, improving image quality, and lowering the storage size of an image. Interactive foreground extraction allows us to extract specific objects or regions from an image to isolate them for further analysis. Object tracking analyzes successive video frames to detect and track colored things, providing bounding boxes around them for precise localization. Face detection algorithms utilize facial landmark recognition to accurately identify and differentiate human faces in images or video frames. These tutorials provide valuable insights into understanding image-processing principles and techniques.
 
-These techniques are just a tiny sample of the many tools available in image processing. Under the OpenCV library, and with further exploration, one can create stunning and informative images that they can use in a wide range of applications and IoT.
+These techniques are just a tiny sample of the many tools available in image processing. Under the OpenCV library, and with further exploration, one can create stunning and informative images that can be used in a wide range of applications and IoT.
 
 WC: 1151
