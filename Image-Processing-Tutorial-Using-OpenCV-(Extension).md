@@ -186,7 +186,7 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-Here, you can see how the code correctly identified and tracked the blue foam roller.
+Here, you can see how the [code](https://answers.opencv.org/question/200861/drawing-a-rectangle-around-a-color-as-shown/) correctly identified and tracked the blue foam roller.
 
 <p align="center">
 <img width="958" alt="Screenshot_2023-04-11_at_3 23 10_PM" src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/assets/74027562/5b86155a-513f-40c1-bcf5-341561d63b25">
@@ -198,7 +198,7 @@ Tracking objects by colors is an essential task in computer vision and image pro
 
 We go to the more computationally heavy task of tracking a person’s face, which is highly relevant in various technologies today, including facial recognition systems, augmented reality applications, and video surveillance systems.
 
-The code below first loads the Haar Cascade classifier file for frontal face detection. Positive images (images with faces) and negative images (images without faces) train the classifier, whose algorithm detects the most compelling features that distinguish between faces and non-faces. We then convert each frame to grayscale, as in tutorial 1, apply the face detection algorithm, and draw a green rectangle around a face if it is detected. Converting first the image to grayscale is essential as it is computationally less expensive to process grayscale images, and color information is not important for detecting faces.
+The [code](https://neptune.ai/blog/15-computer-visions-projects) below first loads the Haar Cascade classifier file for frontal face detection. Positive images (images with faces) and negative images (images without faces) train the classifier, whose algorithm detects the most compelling features that distinguish between faces and non-faces. We then convert each frame to grayscale, as in tutorial 1, apply the face detection algorithm, and draw a green rectangle around a face if it is detected. Converting first the image to grayscale is essential as it is computationally less expensive to process grayscale images, and color information is not important for detecting faces.
 
 There is also some additional commented-out code that similarly tracks the eyes.
 
