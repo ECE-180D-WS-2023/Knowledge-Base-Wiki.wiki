@@ -136,7 +136,22 @@ In Unity Engine, GameObjects are the fundamental building blocks that comprise e
 <ol start="8">
 <li>Scripting</li>
 
-Scripts play a crucial role in Unity Game Development as they enable you to implement various functionalities ranging from user interfaces to core game logic. Similar to additional components for GameObjects, scripts provide a means to extend the functionality of GameObjects beyond what is offered by the default components in the Add Component menu. Typically, scripts are written in C#.
+Scripts play a crucial role in Unity Game Development as they enable you to implement various functionalities ranging from user interfaces to core game logic. Similar to additional components for GameObjects, scripts provide a means to extend the functionality of GameObjects beyond what is offered by the default components in the Add Component menu.
+
+Programming with Unity is primarily done with CSharp scripts. Many students will be familiar with C++ but there are important, and useful, differences between the two languages. C# and C++ share object-oriented programing traits such as encapsulation, data hiding, inheritance, and polymorphism. The two languages differ when it comes to multiple inheritance, data type conversion, and memory management 
+
+Differences: 
+
+Multiple Inheritance 
+In C#, base un-implemented classes are called interfaces. These allow you to later define abstract classes to more granularly define what you want a specific class member to do. 
+
+Data Type Conversion 
+C# does not allow implicit type conversion that results in loss of precision. To do this, you must explicitly convert data types. 
+
+Memory Management 
+C# addresses the common woe of memory management by automatically collecting garbage and freeing up resources as needed. Memory leaks are still possible however in the form of “resource leaks” caused by classes using up system resources other than memory. In this instance, controlling the destruction of such objects can be a bit painful, so make sure your code appropriately releases resource-intensive tasks.
+
+
 
 
 When you create a new script from the Add Component menu and open it in a code editor, you'll notice that the script name is accompanied by the class MonoBehaviour. This signifies that the Script component is a subclass of MonoBehaviour. MonoBehavior is a class in Unity that provides the basic functionalities and manipulations that default components can do. In addition, in a new script, there are two empty functions called Start() and Update(). The Start function is invoked once during a scene's loading and can be utilized to initialize the script variable. Update is called once per frame. Update is where you can do real-time manipulation of the game based on things such as the time, game state, or player actions.
@@ -309,14 +324,30 @@ If everything was done correctly, when you press play in the Unity Editor you sh
 <li>Light Probe Group: This is a feature that allows you to effectively produce indirect lighting by capturing other scattered light.</li>
 </ol>
 <p>Sprites</p>
-<p>To display 2d images on the screen:</p>
-<ol>
-<li>Drag your image into the Assets window.</li>
-<li>Create an empty GameObject in the Hierarchy window..</li>
-<li>Add the Sprite Renderer component to your GameObject from the Inspector.</li>
-<li>Drag your image from the assets folder into the correct field under the script component attached to your GameObject after locking the inspector window.</li>
+Sprites are displayed in the game world as 2-D objects. The Sprite editor gives you the ability to cut up large sprite sheets to save space and make your rendering more efficient. To do this, do the following:
+
+1. Select the sprite in the asset viewer menu 
+2. Change the sprite mode to “Multiple” 
+3. Open the sprite editor, new options should now be available to you 
+4. Here you can slice the sprite into multiple sub-sprites that can be used individually. This is particularly useful for animating 2-D characters or objects. 
+5. Select the appropriate slice method or manually slice the sprite as you desire
+
+To use the sprites in game, do the following:
+1. Create an empty GameObject in the Hierarchy window
+2. Add the built in Sprite Renderer or a custom made Sprite Renderer onto the newly created GameObject in the Inspector window
+3. Assign the sprite to the GameObject by either dragging a sprite from the Assets folder or directly assign the sprite in the serialized field of the Sprite Renderer component
+
 </ol>
 <p>User Input</p>
+
+User input is read via scripts. Unity supports a built-in interface that handles user input with dedicated static properties and call methods. The most common and practical properties and methods: 
+
+Input.anyKey : checks that frame if any key or mouse button is currently pressed down. 
+Input.GetKey(“z”) : checks that frame if the “z” key is pressed down. 
+Input.GetMouseButtonDown : returns true during the frame in which the player pressed down on the mouse button. 
+
+These are only a few of the supported input methods Unity offers. Documentation is available on the official Unity website for other more particular methods.
+
 <p><strong>Custom Key Mappings</strong></p>
 <ol>
 <li>Right click in the Assets window and select Create &gt; Input Actions</li>
@@ -347,6 +378,10 @@ If everything was done correctly, when you press play in the Unity Editor you sh
 <p>When I step forward further until the target exits the triggering region, notice that the color is set back to black.</p>
 <p>To achieve the color change functionality I added this script to the target prefab.</p>
 <p><strong>Remember to always provide your scripts with all necessary assets whenever they refer to GameObjects or prefabs by dragging them from the assets folder into the corresponding field in the inspector window like so:<img src="Aspose.Words.65edb1f7-055f-4c71-9702-4b6b5f8e72fe.031.jpeg" alt=""><img src="Aspose.Words.65edb1f7-055f-4c71-9702-4b6b5f8e72fe.032.jpeg" alt=""></strong></p>
+
+#Asset Store 
+
+Unity features a built-in asset store where you can download powerful tools and packages to implement features not supported by vanilla Unity. To access the Asset Store, click the “Window” tab to open a drop down menu. Select Asset Store to open up the Asset Store interface. Here you can search for different Assets, whether it be prefabs or utility interfaces. Some assets must be purchased but there are alternative free versions of most asset packages. Select the “Import” button to begin downloading the required files. Packages that contain functions and scripts usually come with installation wizards to simplify the installation process. Read the documentation for each asset package to ensure correct installation and functionality.
 
 PDF DOWNLOAD OF THIS ARTICLE WITH FORMATTED SCREENSHOTS:
 [Basic Game Development in Unity.pdf](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/files/11066271/Basic.Game.Development.in.Unity.pdf)
