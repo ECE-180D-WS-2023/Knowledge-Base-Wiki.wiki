@@ -9,6 +9,7 @@ This is an introductory article designed to provide readers with some basic prog
 * Preliminaries
 * Multi-objective least squares
 * Regularized data fitting
+* Different Flavors and Extensions
 * An interesting Application
 * Conclusion
 
@@ -194,6 +195,14 @@ $$\hat{x} = (A_1^TA_1 + \lambda A_2^TA_2)^{-1}(A_1^Ty^d)$$
 
 ***
 
+## Different Flavors and Extensions
+In the prior example we explored the cases where each of the dimensions of our input data were treated equally resulting in a linear relationship. However this is not the only type of least squares that we can explore. In fact we can also decide to augment our data by raising certain dimensions to different powers, performing a log operation or really anything we desire. There may not necessarily be closed form solutions from a linear algebra perspective however these problems are still of interest as it is not always that case that our data is related linearly with the outputs. If we have a parabolic curve of data it doesn’t make sense to approximate it with a line for example.
+
+The main limitations of these extra cases is that we cannot easily get a solution like we can in the linear case. This however does have a strong relationship to many machine learning techniques as their goal is also to minimize quantities and go about this task with other
+approaches often based on gradient descent. Specifically the concept of squaring is analogous to looking at L2 norms and is popular to it being differentiable and leading to nice closed form solutions. It is by no means the only option and there is a lot of flexibility available over how exactly the quantity is determined as we could have just as easily considered taking absolute values combined with augmenting our data by considering polynomial forms. These are just some of the many approaches one can take and the specific option is picked through empirical trial and error mixed with known information regarding the data. Hopefully these article has given some more insight on the various least squares approaches and if you want to learn more
+about this concept some other related topics could be when specific constraints are applied to our solutions (constrained least squares) or other machine learning topics that build upon this idea of minimizing cost.
+
+
 ## An interesting application
 
 In this part, we will briefly discuss how we can treat some problems in real life as multi-objective least squares problems.
@@ -254,7 +263,7 @@ end
 ***
 
 ## Conclusion
-In the wiki blog, we defined the multi-objective least squares problem, derived the solution, and introduced the regularization term. At the very end, we treated the image deblurring task as a multi-objective least sqaures problem.
+In the wiki blog, we established the multi-objective least squares problem, derived the solution, and introduced the regularization term. We also explored other variations to expand on this idea before considering a real world example. Specifically, we treated the image deblurring task as a multi-objective least squares problem.
 
 ## Reference
 
