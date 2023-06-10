@@ -82,5 +82,6 @@ https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-22r1a.pdf
 https://www.geeksforgeeks.org/pseudo-random-number-generator-prng/  
 https://www.sciencedirect.com/topics/computer-science/mersenne-twister   
 https://www.synopsys.com/designware-ip/technical-bulletin/true-random-number-generator-security-2019q3.html   
+  
 Buchanan, P. B. (2018a, August 10). Random numbers. Medium. https://billatnapier.medium.com/random-numbers-1c1b454cafa9#:~:text=A%20lottery%20should%20always%20be,not%20repeat%20or%20be%20predictable.   
 DeGarmo, R. (2021, July 13). True random vs. pseudorandom number generation. wolfSSL. https://www.wolfssl.com/true-random-vs-pseudorandom-number-generation/ 
