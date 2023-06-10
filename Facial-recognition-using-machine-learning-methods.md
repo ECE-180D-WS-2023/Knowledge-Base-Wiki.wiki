@@ -38,13 +38,13 @@ Real-world applications of PCA include data visualization, feature extraction, n
 We can look at a simple example. The dataset used here is called” AT&T Database of Faces”
 
 <p align="center">
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_2.jpg" width="500">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_2.jpg" width="400">
 </p>
 
 We extract the images from the dataset and each image is 64 by 64 image with pixels and each pixel is presented by a number. Above sixteen graphs give how these data look like.
 
 <p align="center">
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_3.jpg" width="500">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_3.jpg" width="550">
 </p>
 
 In this example, we apply PCA analysis to the entire data and print out the 30 most relevant features to the original data. We can see that the image with the most relevant variance of 26.88% is an image of a blurred human face. In face recognition systems, PCA is used to convert a face image into a low-dimensional representation called an eigenface. Eigenfaces capture the most important features of the face, such as the shape of the eyes, nose, mouth, and other facial features, and discard less important information, such as texture and illumination. When a new face image is presented for recognition, the system first converts it into the eigenface space and compares it with the eigenfaces of known faces. The recognition process involves finding the closest match between the new face image and the known faces. The face image that is closest to the new image is considered to be the recognized face. PCA is an effective face recognition technique because it reduces the dimensionality of the data while preserving the important features of the face, making the recognition process more efficient and accurate.
