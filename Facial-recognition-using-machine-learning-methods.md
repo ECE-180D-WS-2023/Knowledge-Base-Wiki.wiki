@@ -5,7 +5,10 @@ Machine learning is a technology which involves the development of algorithms an
 # Method 1: K-Means Clustering
 
 Unsupervised learning is a type of machine learning technique in which the model is trained on a dataset without any specific supervision or labeled data. In other words, the goal of unsupervised learning is to identify patterns, structures, or relationships within the data, without any prior knowledge or information about the data. K-Means clustering algorithm is an unsupervised machine learning method which can identify clusters of objects in a set. There are many different types of clustering methods, but K-means is the most easily understood method. This algorithm first divides the data into K groups, randomly selects K objects as the initial cluster centers, and then calculates the distance between each object and each seed cluster center, assigning each object to the cluster center closest to it. After iterations, the cluster centers and the objects assigned to them represent a cluster. Typically, the algorithm continues iterating until the cluster centroids no longer move or until a maximum number of iterations is reached.
-[[https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_1.jpg|alt=octocat]]
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_j.jpg" width="800">
+</p>
 
 
 # Method 2: PCA (Principal component analysis)
