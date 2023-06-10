@@ -14,6 +14,17 @@ Wireless communications between devices are mostly done through the use of the W
 
 There are several ways to establish wireless communications, but this article will mainly focus on a simple messaging protocol called MQTT which stands for Message Queuing Telemetry Transport. MQTT is a standard messaging protocol of IoT (Internet of Things) devices (MQTT.org, 2022). The said protocol is utilized in machine-to-machine communication using a simple publish/subscribe communication pattern (Bernstein et al., 2021).
 
+## Why MQTT?
+
+MQTT is a lightweight protocol and costs less bandwidth. A widely used protocol “HTTP” is a request-response protocol in the client-server model. While the size of HTTP protocol headers is about 8000 Bytes, the MQTT protocol header size is only 2 Bytes. This means HTTP packets are larger thousands of times compared to MQTT packets. As we know, the number of IoT devices is growing rapidly and some researchers predict that it will exceed 50 billion in the next years. Using lightweight protocol as MQTT can prevent overload on the network as IoT devices need to send and receive data frequently. For the device itself, another advantage of using MQTT is that it will cost less memory and less power as it is more suitable for small IoT devices. Researchers compare MQTT and HTTP in battery-powered devices. As a result, MQTT-based communication consumed 93% less energy than HTTP-based communication for Wi-Fi and 82% less energy for Bluetooth. In a benchmark test run by HiveMQ, a MQTT broker, MQTT is found to be capable of managing over 10 million concurrent connections and processing more than 1 million messages per second. This demonstrates the protocol's capacity to scale and provide high message throughput support for a significant number of IoT devices. 
+
+For some applications, IoT connectivity may periodically be unstable due to the mobility and battery power of particular IoT devices. Making ensuring the recipient receives the info is important in some circumstances but not in others. Reliability is important in complicated circumstances like Industrial IoT, as data loss or duplication can result in system failures. MQTT, which has its roots in the oil sector, was created to offer the highest level of reliability even in difficult network circumstances. By including Quality of Service (QoS) flags, which ensure message delivery, the MQTT protocol improves reliability. Three QoS levels exist: QoS 0, QoS 1, QoS 2. MQTT utilizes QoS 0 by default, which is appropriate for stable network settings when minor data loss is manageable. For instance, ambient sensors often communicate data in smart home projects, thus losing a few bits of information won't have a big impact. The fastest speed and least amount of network traffic are provided by QoS 0, also known as "Fire and Forget.” When message delivery is essential and duplicate messages are acceptable, QoS 1, a higher level, assures that messages are received by data consumers at least once. For crucial situations where message delivery is essential and duplicate messages are not acceptable, QoS 2 offers the best messaging quality. QoS 2 is slower than the other levels but it provides the most trustworthy communication.
+
+The vast availability of open-source libraries and tools for MQTT across numerous programming languages illustrates its popularity and ease of adoption among developers, even though it is difficult to give quantitative evidence on implementation and maintenance simplicity. Additionally, compared to more sophisticated protocols like AMQP, MQTT's straightforward and simple protocol design makes it simpler to deploy and maintain. 
+
+
+The advantages of MQTT in terms of bandwidth use, power consumption, scalability, and ease of installation are highlighted by these quantitative data points, making it a solid option for IoT applications.
+
 ## Publish/Subscribe Communication Pattern of MQTT
 
 <p align="center">
@@ -183,3 +194,6 @@ Chaurasia, A. (2020, November 15). Wired communication protocols in IOT - Pianal
 <br>
 <br>
 “What Is the Internet of Things (IOT)?” What Is the Internet of Things (IoT)?, https://www.oracle.com/internet-of-things/what-is-iot/. 
+<br>
+<br>
+"7 Advantages of MQTT protocol for IoT Devices",https://medium.com/@esperso/7-benefits-of-mqtt-protocol-for-iot-e463f6a97100.
