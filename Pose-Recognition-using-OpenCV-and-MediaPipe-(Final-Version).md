@@ -12,7 +12,7 @@ Human Pose Recognition is a computer vision task that involves identifying diffe
 
 [MediaPipe](https://google.github.io/mediapipe/) is an open-source framework developed by Google which offers cross-platform, customizable Machine Learning solutions for live and streaming media. It provides several pre-trained models that can recognize face and body landmarks and track objects.
 
-## MediaPipe Limitations
+## MediaPipe's Limitations
 
 Mediapipe is a powerful and versatile tool for real-time body pose estimation and tracking, but like any technology, it does have its limitations. One of the most significant limitations of Mediapipe Pose is its susceptibility to poor lighting conditions and occlusion. When the lighting is too dim or the body parts are obstructed by clothing or objects, Mediapipe Pose may struggle to accurately detect and track the pose.
 
@@ -358,9 +358,9 @@ The function outputs all three classes (in my case “Happy”, “Sad”, and �
 <img src="https://user-images.githubusercontent.com/74027562/226072424-377ae7a8-08db-4360-90eb-2228e8196b6b.gif" alt="animated" />
 </p>
 
-## Example 2: Application in a Game
+## Example 2: MediaPipe Application in a Game
 
-In this example, we're trying to determine the aiming angle so that we can mimic the action in a shooting game.
+In this example, we're trying to determine the aiming angle so that we can mimic the action in a shooting game. Not only that, this example will also highlight MediaPipe's limitations and the workaround.
 
 Intuitively, to obtain the angle, we're going to use landmarks 12, 11, and 13, which represent the angle between the arm and the chest.
 
