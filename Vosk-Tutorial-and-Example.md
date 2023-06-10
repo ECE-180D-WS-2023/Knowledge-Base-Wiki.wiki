@@ -2,13 +2,11 @@
 
 ![Hero Image](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/afa_alexa_v_siri.png)
 
-**Word Count: 1,603**
-
 Virtual assistants such as Siri, and Alexa have become an integral part of our daily lives. For example, users can make phone calls, send messages, play music, set reminders, and access information with just a few voice commands. In addition, voice assistants like Alexa have been used by some people with disabilities who have difficulty using a traditional touch interface [[1]](https://www.pbs.org/wgbh/nova/article/people-with-disabilities-use-ai-to-improve-their-lives/).
 
 These AI assistants rely on complex speech recognition algorithms to transcribe and interpret our speech and respond appropriately. However, the most fundamental task they must accomplish is detecting their 'wake word' and the following phrase to preprocess and send the relevant data to a cloud server [[2]](https://towardsdatascience.com/how-amazon-alexa-works-your-guide-to-natural-language-processing-ai-7506004709d3).
 
-Although these voice assistants are very impressive, they require an internet connection to process the complex instructions that are given to it. But what if you wanted to use speech recognition in an offline environment for your capstone project? Well...you're in luck! There is a ready-made solution for speech reconition that doesn't require much technical skill and works offline called **Vosk**. Although the accuracy for many of these models are not as good as the models used by the tech giant voice assistants, it is good enough to use for your capstone project.
+Although these voice assistants are very impressive, they require an internet connection to process the complex instructions that are given to them. But what if you wanted to use speech recognition in an offline environment for your capstone project? Well...you're in luck! There is a ready-made solution for speech recognition that doesn't require much technical skill and works offline called **Vosk**. Although the accuracy for many of these models is not as good as the models used by the tech giant voice assistants, it is powerful enough for many uses such as our capstone design course.
 
 ## What is vosk?
 
@@ -30,19 +28,19 @@ You can install `vosk` using pip with the command:
 pip install vosk 
 ```
 
+In case the pip install command does not properly work, libraries can be installed with conda using the command:
+> **Note:** On Windows, with Python version 3.7 or greater, PyAudio cannot be installed with pip. You must use conda.
+
+```bash
+conda install vosk
+```
+
 If you wish to use a microphone instead of a prerecorded .wav file, then you will need to use `sounddevice` and `pyaudio` It is a requirement to continue with the tutorial, so we *highly* recommend installing it. Both packages can be installed with pip with the command:
 
-> **Note:** On Windows, with Python version 3.7 or greater, PyAudio cannot be installed with pip. You must use conda.
 
 ```bash
 pip install sounddevice 
 pip install pyaudio
-```
-
-Or with conda with the command:
-
-```bash
-conda install PyAudio
 ```
 
 ## First Test with Example Code
@@ -53,11 +51,11 @@ To verify the installation, clone the [vosk-api github repo](https://github.com/
 python test_microphone.py
 ```
 
-You will notice that `vosk-model-small-en-us-0.15.zip` will download. This model works well for most cases that one would have to use. However, if you notice that the accuracy for the model is unacceptable, you can download larger models [online](https://alphacephei.com/vosk/models) and tradeoff speed for accuracy. If the larger model is still unacceptable, you can create and train your own model by following the instructions at the bottom of the [Models page](https://alphacephei.com/vosk/models) of the official documentation. We will leave this exercise to the reader.
+You will notice that `vosk-model-small-en-us-0.15.zip` will download. This model works well for most cases that one would have to use, as the accuracy is high for the amount of storage necessary. However, if you notice that the accuracy of the model is unacceptable, you can download larger models [online](https://alphacephei.com/vosk/models) and tradeoff speed for accuracy. If the larger model is still unacceptable, you can create and train your own model by following the instructions at the bottom of the [Models page](https://alphacephei.com/vosk/models) of the official documentation. We will leave this exercise to the reader.
 
-## Making a Custom Speech Recogntion Script
+## Making a Custom Speech Recognition Script
 
-Now let's make a script that detects a set of key words. Create a new file with the editor of your choice in the directory of your choice. We recommend that you follow along step-by-step with the tutorial to understand the code more thoroughly, but if you are in a rush, the complete code is at the [bottom of the article.](#complete-code)
+Now let's make a script that detects a pre-specified set of keywords. Create a new file with the editor of your choice in the directory of your choice. We recommend that you follow along step-by-step with the tutorial to understand the code more thoroughly, but if you are in a rush, the complete code is at the [end of this section](#complete-code)
 
 We are first going to add our imports:
 
@@ -70,7 +68,7 @@ import json
 from vosk import Model, KaldiRecognizer, SetLogLevel
 ```
 
-Next, we define a queue that will store the microphone data and the callback function that is  required for `sd.RawInputStream` that handles adding the microphone data to the queue.
+Next, we define a queue that will store the microphone data and the callback function that is required for `sd.RawInputStream` that handles adding the microphone data to the queue.
 
 ```python
 q = queue.Queue()
@@ -104,7 +102,7 @@ special_words = {
 }
 ```
 
-Now we will do some initialization. Silence Vosk's logging, initialize the Vosk model with the language of your choice. See [models](https://alphacephei.com/vosk/models) for the correct model name. Finally, we set up the first available microphone as our `SoundDevice`.
+Now we will do some initialization. Silence Vosk's logging, and initialize the Vosk model with the language of your choice. See [models](https://alphacephei.com/vosk/models) for the correct model name. Finally, we set up the first available microphone as our `SoundDevice`.
 
 ```python
 # Turn off Vosk CLI logging feature (on by default)
@@ -170,9 +168,7 @@ else:
 
 ## Complete Code
 
-As promised, here is the code for you to copy-and-paste into your project!
-
-But, you know what's easier than having to copy and paste each revision of the code to this block, I will just attach my Github [here] *I didn't create a github repo for this yet, just a local repo. Will do it later :)*
+As promised, here is the code for you to copy and paste into your project!
 
 ```python
 import queue
@@ -285,6 +281,13 @@ Let us use this speech recognition code for a voice-activated chess game, one of
 pip install chess
 ```
 
+Another option is to use the conda installer as follows if the pip install command does not work. Please refer to the previous voice processing section for more details on conda installation. 
+
+```bash
+conda install chess
+```
+
+
 Here is some simple code to familiarize yourself with the library. There are many other functions that can be used to learn the state of the board and the game, and those can be found in the documentation linked below. 
 
 ```python
@@ -321,25 +324,7 @@ special_words = {
         "a":[],
         "b":["be", "the"],
         "c":["see", "sea", "she"],
-        "d":["de", "t"],
-        "e": ["he"],
-        "f": ["after", "as", "if"],
-        "g": ["gee"],
-        "h": ["is"],
-        "one":["won", "when"],
-        "two" : ["to", "too", "do"],
-        "three" : ["free"],
-        "four" : ["for", "thor"],
-        "five" : ["phi"],
-        "six" : [],
-        "seven" : [],
-        "eight" : [],
-        "knight" : ["night"],
-        "pawn" : ["on", "bon", "palm", "pollen", "point", "pine", "paul", "pom", "time"],
-        "bishop" : ["fisher", "should"],
-        "rook" : ["look", "rock"],
-        "queen" : ["green", "queen's", "clean"],
-        "king" : ["kim", "kill"]
+        #etc. (full dictionary included at the end)
     }
 ```
 
@@ -351,64 +336,14 @@ One approach for receiving the commands is by breaking down the intended move in
 # Compare our real-time guess with our special words dict
                     for word, errs in special_words.items():
                         if rtguess == word or rtguess in errs and prev_guess != rtguess:
-                            #print(f"COMMAND {word} DETECTED!")
-                            prev_guess = rtguess
-                            if rtguess != '':
-                                if i%3 == 0:
-                                    try:
-                                        piece = piece_dict[word]
-                                        command[(i%3)] = piece
-                                        print(f"COMMAND {word} DETECTED!")
-                                        i = i+1
-                                    except:
-                                        #print("Invalid piece name")
-                                        print('')
-                                
-                                        
-                                elif i%3 == 1:
-                                    #print(word)
-                                    if word in letter_list:
-                                        command[(i%3)] = word
-                                        print(f"COMMAND {word} DETECTED!")
-                                        i = i+1
-                                    else:
-                                        #print("invalid file name")
-                                        print('')
-
-                                        
-                    
-                                elif i%3 == 2:
-                                    try:
-                                        number = number_dict[word]
-                                        print(f"COMMAND {word} DETECTED!")
-                                        command[(i%3)] = number
-                                    
-                                        command_string = ""
-                                        command_string = command_string.join(command).replace(" ", "")
-                                        print(command_string)
-                                        board.push_san(command_string)
-                                        print(board)
-                                        
-                                        
-                                        #Switch turns
-                                        turn = not turn    
-                                        print("#" * 80)
-                                        if turn:
-                                            print("White to move")
-                                        else:
-                                            print("Black to move")
-                                        print("#" * 80)
-                                        
-                                        i = i+1
-                                        
-                                        #Clear command
-                                        command = ["", "", ""]
-                                        command_string = ""
-                                    except:
-                                        #print("invalid rank number")
-                                        print('')
+                                #check if the piece command word is valid    
+                            
+                                #check if the file command is valid      
+                                                                
+                                #check if the rank command is valid
+#(full code included at the end)
 ```
-The input is stored in the variable 'rtguess'. The code first loops through the dictionary called 'special_words', which contains a list of recognized chess commands and their possible spelling errors, as was defined previously.
+The user's input is stored in the variable 'rtguess'. The code first loops through the dictionary called 'special_words', which contains a list of recognized chess commands and their possible spelling errors. This full dictionary is included at the end for reference. 
 
 If the user input matches one of the recognized chess commands, or is a recognized spelling error of a command and is different from the previous guess, then the code proceeds to execute the corresponding action for that command.
 
@@ -463,7 +398,102 @@ R N B Q K B N R
 
 ## Wrapping Up
 
-Now you are on the road to becoming a master of speech recognition! From providing access to the disabled community to checking the weather, speech recognition has seemingly infinite applications and will only get faster and more accurate with time. We hope you learned something useful with this tutorial. Coding rules!
+Congratulations on embarking on the journey to master speech recognition! This incredible technology holds boundless potential, ranging from empowering the disabled community to effortlessly checking the weather and beyond. As time progresses, speech recognition will undoubtedly become even faster and more precise, opening up endless possibilities for its application. We sincerely hope that this tutorial has equipped you with valuable insights, enabling you to leverage the power of speech recognition with confidence. 
+
+
+## Chess Game Code 
+
+Integrate the chess code with the speech processing to get Voice Acivated Chess. This is a simple exercise and is left to the reader as such. The previous code with voice activation coupled with command detection and the chess engine is one of the ways that speech detection and processing can be used to enhance existing activities. 
+
+special_words = {
+        "a":["hay", "hey"],
+        "b":["be", "the"],
+        "c":["see", "sea", "she"],
+        "d":["de", "t"],
+        "e": ["he"],
+        "f": ["after", "as", "if"],
+        "g": ["gee"],
+        "h": ["is"],
+        "one":["won", "when"],
+        "two" : ["to", "too", "do"],
+        "three" : ["free"],
+        "four" : ["for", "thor"],
+        "five" : ["phi"],
+        "six" : [],
+        "seven" : [],
+        "eight" : [],
+        "knight" : ["night"],
+        "pawn" : ["on", "bon", "palm", "pollen", "point", "pine", "paul", "pom", "time"],
+        "bishop" : ["fisher", "should"],
+        "rook" : ["look", "rock"],
+        "queen" : ["green", "queen's", "clean"],
+        "king" : ["kim", "kill"]
+
+
+
+# Compare our real-time guess with our special words dict
+                    for word, errs in special_words.items():
+                        if rtguess == word or rtguess in errs and prev_guess != rtguess:
+                            #Check if the piece command word is valid    
+                            
+                            #print(f"COMMAND {word} DETECTED!")
+                            prev_guess = rtguess
+                            if rtguess != '':
+                                if i%3 == 0:
+                                    try:
+                                        piece = piece_dict[word]
+                                        command[(i%3)] = piece
+                                        print(f"COMMAND {word} DETECTED!")
+                                        i = i+1
+                                    except:
+                                        #print("Invalid piece name")
+                                        print('')
+                                
+                                #check if file command is valid      
+                                elif i%3 == 1:
+                                    #print(word)
+                                    if word in letter_list:
+                                        command[(i%3)] = word
+                                        print(f"COMMAND {word} DETECTED!")
+                                        i = i+1
+                                    else:
+                                        #print("invalid file name")
+                                        print('')
+
+                                        
+                                #check if rank command is valid
+                                elif i%3 == 2:
+                                    try:
+                                        number = number_dict[word]
+                                        print(f"COMMAND {word} DETECTED!")
+                                        command[(i%3)] = number
+                                    
+                                        command_string = ""
+                                        command_string = command_string.join(command).replace(" ", "")
+                                        print(command_string)
+                                        board.push_san(command_string)
+                                        print(board)
+                                        
+                                        
+                                        #Switch turns
+                                        turn = not turn    
+                                        print("#" * 80)
+                                        if turn:
+                                            print("White to move")
+                                        else:
+                                            print("Black to move")
+                                        print("#" * 80)
+                                        
+                                        i = i+1
+                                        
+                                        #Clear command
+                                        command = ["", "", ""]
+                                        command_string = ""
+                                    except:
+                                        #print("invalid rank number")
+                                        print('')
+```
+
 
 ## Further Reading and Resources
 
