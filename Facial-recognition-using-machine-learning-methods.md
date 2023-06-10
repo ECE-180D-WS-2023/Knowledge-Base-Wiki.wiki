@@ -23,7 +23,7 @@ Applying K-means into this dataset using Python and specifying that 5 clusters a
 
 <p align="center">
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_k.png" width="500">
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_l.png" width="250">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_l.png" width="300">
 </p>
 
 With the labeled data above, the model can now be used to recognize faces of Messi, M.Salah. C.Ronaldo, Suarez, and Neymar.
