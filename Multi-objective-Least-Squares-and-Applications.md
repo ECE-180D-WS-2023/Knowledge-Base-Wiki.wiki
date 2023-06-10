@@ -149,7 +149,7 @@ If $\hat{f}_k(x)$ is a high-order polynomial of x, then a large $\theta_k$ will 
 1) We want to fit the model $\hat{f}(x)$ to data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$, i.e. minimize the difference between our prediction and ground-truth.
 2) We want to keep $\theta_1, \theta_2, ..., \theta_p$ small to avoid over-fitting.
 
-**Method**: We can easily formulate this problem into a multi-objective least squares problem.
+**Method**: We can easily formulate this problem into a multi-objective least squares problem. (L2 Regularization)
 
 $$J_1(\theta) = \sum_{k=1}^{N}(\hat{f}(x^{(k)}) - y^{(k)})^2,\quad J_2(\theta) = \sum_{j=1}^{p}\theta_j^2$$
 
