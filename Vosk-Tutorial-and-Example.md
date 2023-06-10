@@ -405,6 +405,7 @@ Congratulations on embarking on the journey to master speech recognition! This i
 
 Integrate the chess code with the speech processing to get Voice Acivated Chess. This is a simple exercise and is left to the reader as such. The previous code with voice activation coupled with command detection and the chess engine is one of the ways that speech detection and processing can be used to enhance existing activities. 
 
+```python
 special_words = {
         "a":["hay", "hey"],
         "b":["be", "the"],
