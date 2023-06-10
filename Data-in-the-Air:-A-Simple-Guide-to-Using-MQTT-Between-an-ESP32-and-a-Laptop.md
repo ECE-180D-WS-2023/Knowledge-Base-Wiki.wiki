@@ -1,6 +1,6 @@
 ## Introduction
 
-A microcontroller is an integrated circuit designed to act as the brain of an embedded system. Currently, there are several types of microcontroller in the market, but the main focus of this article is a microcontroller called ESP32. The ESP32 is being extensively used by roboticists, students, and engineers in this era due to its ability to connect and exchange data with other sensors or software over the internet. This structure of connection is what is called the Internet of Things (IoT). This process is very important but intricate to develop, and this article covers a basic explanation and tutorial when it comes to establishing connections between IoT devices such as an ESP32 and a laptop.
+A microcontroller is an integrated circuit designed to act as the brain of an embedded system. Currently, there are several types of microcontroller in the market, but the main focus of this article is a microcontroller called ESP32. The ESP32 is being extensively used by roboticists, students, and engineers in this era due to its ability to connect and exchange data with other sensors or software over the internet. This structure of connection is what is called the Internet of Things (IoT). This process is very important but intricate to develop, and this article covers a basic explanation, the reason to use MQTT. and tutorial when it comes to establishing connections between IoT devices such as an ESP32 and a laptop.
 
 ## Wired vs. Wireless Communication
 
@@ -174,7 +174,7 @@ Received message 1 on topic test/topic with QoS 1
 
 This Wiki Article showed how to send a simple integer from an IoT device like the ESP32 to a laptop using a message protocol called MQTT. The codes shown in this tutorial can be extended in such a way that sensor/telemetry values like those outputted by IMU sensors can be sent from the ESP32 to the laptop for processing. At the same time, the tutorial above can also be extended to send data from a laptop to an ESP32 microcontroller.
 
-Ultimately, there are two ways when it comes to establishing a communication between two devices like an ESP32 and a laptop – wired and wireless. The choice between the two modes depends on the application, but the main deciding factors to consider are proximity and latency. However, as the world maximizes the usage of the Internet, wireless communication is being preferred than wired despite of the factors mentioned above. This is the reason why it is important to learn the basics of implementing this type of connection, and you just started by reading and following this article.
+Ultimately, there are two ways when it comes to establishing a communication between two devices like an ESP32 and a laptop – wired and wireless. The choice between the two modes depends on the application, but the main deciding factors to consider are proximity and latency. However, as the world maximizes the usage of the Internet, wireless communication is being preferred than wired despite of the factors mentioned above. Between the choice of wireless communication, MQTT is being used in some specific fields. This is the reason why it is important to learn the basics of implementing this type of connection, and you just started by reading and following this article.
 
 ## References
 
