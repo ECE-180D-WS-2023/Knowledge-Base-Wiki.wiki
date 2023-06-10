@@ -31,15 +31,21 @@ With the labeled data above, the model can now be used to recognize faces of Mes
 # Method 2: PCA (Principal component analysis)
 Principal Component Analysis (PCA) is a mathematical technique used for reducing the dimensionality of a dataset. It transforms a set of correlated variables into a new set of uncorrelated variables, called principal components, in order to capture the most important features of the data in a smaller dimension. Principal components are linear combinations of the original variables and can have no more dimensions than the original data. The result of this transformation is a new set of observations that retain the key features of the original data, but are expressed in a lower dimension for easier analysis. These new variables are uncorrelated, which makes them ideal for presenting the characteristics of the data in a simplified form.
 
+Real-world applications of PCA include data visualization, feature extraction, noise reduction, and image compression. A specific example of PCA is in spectroscopy data analysis. Spectroscopy is a scientific method used to study electromagnetic radiation which is the interaction of light with matter (Helmenstine, 2019). It uses wavelength and frequency to measure the light absorbed, emitted or dispersed by a matter. Because of this, it contains a large amount of variables. This is where PCA comes in as the said algorithm can take the complex data outputted by spectroscopy and do dimensional reduction and pattern recognition to it. PCA reduces dimensionality of data while preserving the majority of the variance. For this reason, a complicated n-dimensional data can be viewed in two- or three-dimensional representations. Thus, through PCA, scientists can detect trends and relationships in data like these, identifying the composition or quality of the matter. 
+
 # PCA application in facial recognition
 
 We can look at a simple example. The dataset used here is called” AT&T Database of Faces”
 
-[[https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_2.jpg|alt=octocat]]
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_2.jpg" width="500">
+</p>
 
 We extract the images from the dataset and each image is 64 by 64 image with pixels and each pixel is presented by a number. Above sixteen graphs give how these data look like.
- 
-[[https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_3.jpg|alt=octocat]]
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/sihao_3.jpg" width="500">
+</p>
 
 In this example, we apply PCA analysis to the entire data and print out the 30 most relevant features to the original data. We can see that the image with the most relevant variance of 26.88% is an image of a blurred human face. In face recognition systems, PCA is used to convert a face image into a low-dimensional representation called an eigenface. Eigenfaces capture the most important features of the face, such as the shape of the eyes, nose, mouth, and other facial features, and discard less important information, such as texture and illumination. When a new face image is presented for recognition, the system first converts it into the eigenface space and compares it with the eigenfaces of known faces. The recognition process involves finding the closest match between the new face image and the known faces. The face image that is closest to the new image is considered to be the recognized face. PCA is an effective face recognition technique because it reduces the dimensionality of the data while preserving the important features of the face, making the recognition process more efficient and accurate.
 
