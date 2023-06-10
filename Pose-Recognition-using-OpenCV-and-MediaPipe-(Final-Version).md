@@ -8,25 +8,37 @@ Human Pose Recognition is a computer vision task that involves identifying diffe
 
 ### OpenCV and MediaPipe
 
-[OpenCV](https://docs.opencv.org/4.x/d0/de3/tutorial_py_intro.html) is a python library designed to solve computer vision problems. It provides some image and video processing tools, such as object detection. For example, it can follow a blue object.
+[OpenCV](https://docs.opencv.org/4.x/d0/de3/tutorial_py_intro.html) is a Python library designed to solve computer vision problems. It provides some image and video processing tools, such as object detection. For example, it can follow a blue object.
 
 [MediaPipe](https://google.github.io/mediapipe/) is an open-source framework developed by Google which offers cross-platform, customizable Machine Learning solutions for live and streaming media. It provides several pre-trained models that can recognize face and body landmarks and track objects.
 
-### Objective
+## MediaPipe Limitations
 
-This tutorial will present how OpenCV and MediaPipe can be used to recognize different poses done with a body and face.
+Mediapipe is a powerful and versatile tool for real-time body pose estimation and tracking, but like any technology, it does have its limitations. One of the most significant limitations of Mediapipe Pose is its susceptibility to poor lighting conditions and occlusion. When the lighting is too dim or the body parts are obstructed by clothing or objects, Mediapipe Pose may struggle to accurately detect and track the pose.
+
+This limitation arises from the fact that Mediapipe Pose relies on the detection and tracking of individual body landmarks to estimate the pose. If one or more landmarks are not visible or obscured, the model may fail to detect the pose accurately. This can be especially problematic in situations where the body is not fully visible or is moving in complex ways that make it difficult to track all the landmarks.
+
+Despite these limitations, there are ways to mitigate the impact of poor lighting and occlusion on Mediapipe Pose. For example, using additional sensors such as depth cameras or infrared sensors can provide additional information to the model and improve its accuracy in low-light conditions. Additionally, we can find work around the limitations by trading off accuracy for practicality.
+
+## Tutorials
+
+Below are the two tutorials that will present how OpenCV and MediaPipe can be used to recognize different poses done with a body and face.
 
 <p align="center">
     <img width="598" alt="Screenshot_2023-02-08_at_6 26 04_PM" src="https://user-images.githubusercontent.com/74027562/225493676-96dbf95a-62d4-4463-b013-0fb91331c631.png">
 </p>
 
-# Steps to Follow
+## Example 1: Pose Detection
+
+This first example will walk you through everything, from setting up OpenCV and MediaPipe to classifying poses.
+
+### Steps to Follow
 
 1. Setting up OpenCV and MediaPipe
 2. Collecting Data, Training, and Evaluating the ML model
 3. Classify the poses
 
-# 1. Setting up OpenCV and MediaPipe
+### 1. Setting up OpenCV and MediaPipe
 
 First, we will need to install the dependencies:
 
@@ -62,9 +74,9 @@ OS is used to work with files.
 
 Numpy is used to work with arrays, lists, and matrices.
 
-# 2. Collecting Data, Training, and Evaluating the ML model
+### 2. Collecting Data, Training, and Evaluating the ML model
 
-### 1. Collecting Data
+#### Collecting Data
 
 ```python
 num_coords = len(results.pose_landmarks.landmark)+len(results.face_landmarks.landmark)
@@ -102,7 +114,7 @@ For those who are interested in knowing where those 501 landmarks come from, her
 
 “coords.csv” will allow to store all the landmarks collected and will be used as input to train the ML model.
 
-### Repeat n times
+#### Repeat n times
 
 n represents the number of classes/poses your model will be able to recognize.
 
@@ -195,7 +207,7 @@ The final step is to extract those same landmarks, store them all in a continuou
 
 📝 Check Code 1 (Appendix) for the full code.
 
-### 2. Training the ML model
+#### 2. Training the ML model
 
 ```python
 import pandas as pd
@@ -256,7 +268,7 @@ for algo, pipeline in pipelines.items():
 
 We train our four different models with our training data.
 
-### 3. Evaluating the ML model
+#### 3. Evaluating the ML model
 
 ```python
 from sklearn.metrics import accuracy_score
@@ -289,7 +301,7 @@ with open('body_language.pkl', 'rb') as f:
 
 Although you don’t have to save the model if you are running all the code above in one go, it is good practice not to waste computing power every time training the model if the data hasn’t changed.
 
-# 3. Classify the poses
+### 3. Classify the poses
 
 ```python
 # Make Detections
@@ -349,6 +361,9 @@ The function outputs all three classes (in my case “Happy”, “Sad”, and �
 <p align="center">
 <img src="https://user-images.githubusercontent.com/74027562/226072424-377ae7a8-08db-4360-90eb-2228e8196b6b.gif" alt="animated" />
 </p>
+
+## Example 2: Application in a Game
+
 
 
 ## Conclusion:
