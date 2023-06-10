@@ -364,7 +364,11 @@ In this example, we're trying to determine the aiming angle so that we can mimic
 
 Intuitively, to obtain the angle, we're going to use landmarks 12, 11, and 13, which represent the angle between the arm and the chest.
 
+![pose_tracking_full_body_landmarks](https://user-images.githubusercontent.com/74027562/225494330-971c0738-c0a8-419e-827a-a6f20f0f6862.png)
+
 Note that each landmark provides (x, y, z) coordinates, where positive z points out of the screen, positive y points upward, and positive x points to the right.
+
+
 
 We have written our 'calculate_angle' function, which takes two coordinate values for each point to compute the angle. Parallel to our real-life situation, we will examine the xz plane.
 
