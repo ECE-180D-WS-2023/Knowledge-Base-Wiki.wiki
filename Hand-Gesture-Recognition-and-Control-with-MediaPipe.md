@@ -1,6 +1,6 @@
 # Hand gesture recognition and control with MediaPipe
 ## Into to MediaPipe
-What is MediaPipe, and why do we care? MediaPipe is a computer vision framework originally developed by Google that is now open-source. It is cross-platform and can be used for object classification, face and hand detection, pose recognition, and much more. In this tutorial we're only going to cover the hand tracking aspect of MediaPipe, but the other models are implemented in a similar fashion.
+Welcome to the world of MediaPipe, an open-source computer vision framework initially created by Google. With its cross-platform capabilities, MediaPipe empowers developers to delve into object classification, face and hand detection, pose recognition, and beyond. While this tutorial focuses specifically on hand tracking, rest assured that the same principles can be applied to explore other exciting features within MediaPipe. So, let's dive into the fascinating realm of hand tracking and unleash its potential!
 ## Starting out
 _All code is displayed at the end. The identifiers #i refer to sections in the code that start at each #i_
 #1
@@ -26,7 +26,7 @@ python3 handTracking.py
 
 As you can see, the model does a good job of outlining the position of our hand with a somewhat noisy background. In the top left, the framerate hovers around 15, which is a good thing to consider before implementing our model into a computationally expensive game. For a smooth gaming experience, we ideally want our frame rate at 60, which means we would not be able to run our model on every frame given the current parameters. To fix this, we could try running the model on every 3rd or 4th frame. We'll try this later on to see the performance.
 ## Counting the number of fingers held up
-In this example, we're going to create create a short game that counts the number of fingers that the user has up and gives points if they hold up the right number of fingers. 
+Let's dive into the core of our exploration, where we discover an engaging game based on finger tracking. This immersive experience encourages users to count their raised fingers and rewards them with points for accurate counting. Get ready for an exciting journey that combines enjoyment and challenge as we delve deeper into the fascinating world of this captivating finger tracking game.
 
 We'll start off with similar code for setup
 #3
@@ -42,7 +42,8 @@ Here is a picture of the final game
 
 <div id="back"><div id="block"></div></div>
 
-In this example we're going to be using our hand's angle to control the direction of a green square. For this section we'll be using PyGame, which is a great python framework for creating 2d games. To start off let's import what we need and create our constants
+
+Let's embark on another exciting example where we harness the angle of our hand to control the movement of a vibrant green square. In this section, we'll utilize PyGame, a fantastic Python framework specifically designed for crafting 2D games. To kick things off, let's import the necessary dependencies and establish our essential constants.
 #6
 We import pygame now, and a few pygame constants for dealing with key values. In the section above we also defined our game screen's width and height, as well as our rectangle's maximum x and y values. Now let's start our game and our mediapipe model.
 #7
@@ -56,7 +57,7 @@ Running our program, here is what the output gives us:
 The square follows the movements of our hand pretty well! If you want a more responsive feel you may want to try increasing the speed of the square, but a slow speed looks a lot smoother for demo purposes.
 
 ## Conclusion
-In the examples above I've gone more in depth into the hand-tracking abilities of the framework, using features such as finger count and hand angle to control in-game elements. The MediaPipe library from Google is an excellent way to integrate gesture recognition in an app without requiring knowledge or experience with machine learning models. Hopefully you can discover more interesting ways to apply MediaPipe and the power of machine learning into your next project.
+In the preceding examples, I delved deeper into the hand-tracking capabilities of the framework, leveraging features like finger counting and hand angle to exert control over in-game elements. With the MediaPipe library developed by Google, you can seamlessly integrate gesture recognition into your applications without the need for extensive knowledge or experience with machine learning models. Let your creativity soar as you explore the myriad of fascinating possibilities to incorporate MediaPipe and the immense power of machine learning into your upcoming projects.
 ## Sources
 1. https://mediapipe.dev/
 2. https://realpython.com/pygame-a-primer/
