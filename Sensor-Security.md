@@ -83,17 +83,59 @@ Essentially, the attacker can place a long range ultra high frequency (UHF) tran
 
 Two hardware solutions have been proposed for this attack. The first is to add a switch for user to turn PKES on and off on their key fobs [4]. This can however defeat the purpose of the functionality in the case that the user's hands are full [4]. An alternative solution is to shield the key with a faraday cage that prevents communication out of the distance range of LF RFID [4]. This solution is more robust but can be more costly in materials.
 
+## Side Channel Attacks
+
+Side channel attacks exploit information leaked by a system during normal operation, such as
+power consumption, electromagnetic emissions, or timing data. By gathering enough of this type
+of data, a bad actor can potentially extract sensitive information such as secret keys or
+passwords. Side channel attacks take advantage of seemingly innocuous data to access encrypted
+information [3]. When we design technology, mathematical algorithms are translated to a
+combination of tangible physical events including timing, power, sound, and electromagnetic
+emissions. Since these events are a direct result of the system operations, attackers can decrypt
+hidden information by observing and analyzing this data. There are several types of side channel
+attacks; attacks can be invasive or non-invasive, and active or passive. The invasiveness refers to
+whether or not the attacker must access internal components (such as attaching a wire to a data
+bus) or relies exclusively on externally available data like power emissions. An active attack
+changes the way the device functions, while a passive attack simply gathers data without
+interfering with the device itself. All types of side channel attacks are dangerous, especially
+because they use information that’s unintentionally exposed.
+### Examples
+Researchers recently discovered a new side channel vulnerability in Intel CPUs which relies on
+the timing analysis of transient executions. Timing analysis enabled researchers to decipher
+system code [2]. Another more generic example involves analyzing the leakage and power
+consumption of CMOS devices; there is a direct relationship between the power consumption
+and the internal data of the device. Side channel attacks are particularly concerning because they
+can be performed with inexpensive equipment, and they exploit a vulnerability which cannot be
+completely eliminated as technology will always have some sort of measurable effect on its
+environment [4]. An additional instance of a side channel attack are acoustic side channel attacks
+on additive manufacturing systems. A team of researchers was able to recreate 3D printed
+designs through audio processing of the sounds emitted by a 3D printer without any other
+information about the designs [1]. This example demonstrates how side channel attacks use
+information that appears harmless. The sound a machine makes, the heat it gives off, and the
+timing of the power consumption often aren’t factors we necessarily take into account when
+designing for security, but we must be vigilant to vulnerabilities both in the digital and physical
+world.
+### Side Channel Attack Solutions
+There are several solutions to mitigate the dangers of side channel attacks, such as blocking
+electromagnetic emissions, adding noise into power leakage, and shielding. By lining equipment
+with signal attenuating materials such as copper or steel, electromagnetic emissions can be
+blocked so that bad actors cannot use them to decrypt sensitive information [4]. This is referred
+to as shielding, and is currently the most effective solution to block side channel events.
+Additionally, adding artificial noise to power emissions makes it more difficult for the attacker to
+analyze the information. This method is not foolproof, however, as certain types of side channel
+attacks that analyze traces of power consumption can eliminate the noise through analysis.
+
 # Conclusion: Designing with Security in Mind
 
 By examining these case studies, it is clear that sensor security is an important factor to keep in mind when engineering devices. 
 
 Common solutions include [6]:
-* Sensor shielding
+* Sensor shielding (as seen above relating to side channel attacks)
 * Detection mechanisms for filtering concerning behavior
 * Randomization: if components behave somewhat randomly, attackers cannot exploit their behavior
 * Utilizing higher quality materials or adding additional sensors to detect adverse behavior, which comes with a cost tradeoff
 
-In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. Incorporating security features in early design stages can help to build a stronger foundation at the ground level. This has potential to make all the difference in improving security trends and safety for all users. 
+In the past, security has been overlooked when priorities are focused on performance and cost. However, as the number of devices and systems multiplies, security is an increasing concern across the board. There is an abundance of data available and bad actors can easily use it for nefarious purposes. Additionally, as technology improves, we must be creative and strive to consider new possible vulnerabilities. Incorporating security features in early design stages can help to build a stronger foundation at the ground level. This has potential to make all the difference in improving security trends and safety for all users.
 
 # Sources
 **Apple Watch Sensors:**
@@ -115,3 +157,21 @@ In the past, security has been overlooked when priorities are focused on perform
 6. N. Sehatbakhsh, "Secure Computing Systems: CPS & Sensor Security", *UCLA*, 2023, Available: https://drive.google.com/file/d/1VQkfBYRugJO1EUfes2m-aTbm_TvBTBq_/view 
 
 7. Chipkin, "How safe is your car?", *Chipkin*, 2019, Available: https://store.chipkin.com/articles/how-safe-is-your-car-only-7-out-of-237-cars-tested-could-not-be-hacked
+
+**Sidechannel Attacks**
+
+8. Al Faruque, Mohammad Abdullah, et al. “Acoustic Side-Channel Attacks on Additive
+Manufacturing Systems.” IEEE Xplore, 1 Apr. 2016,
+ieeexplore.ieee.org/document/7479068.
+
+9. Grad, Peter, and Tech Xplore. “New Side-Channel Attack Vulnerability Found in Intel
+CPU.” Techxplore.com, 21 Apr. 2023,
+techxplore.com/news/2023-04-side-channel-vulnerability-intel-cpu.html. Accessed 28 Apr. 2023.
+
+10. Standaert, François-Xavier. “Introduction to Side-Channel Attacks.” Integrated Circuits
+and Systems, 9 Dec. 2009, pp. 27–42, https://doi.org/10.1007/978-0-387-71829-3_2.
+Accessed 18 Jan. 2021.
+
+11. Zhang, Alex . “What Is a Side-Channel Attack? | Vulnerabilities & Countermeasures.”
+Blog.enconnex.com, 21 Mar. 2021,
+blog.enconnex.com/what-is-a-side-channel-attack-vulnerabilities-and-countermeasures. Accessed 28 Apr. 2023.
