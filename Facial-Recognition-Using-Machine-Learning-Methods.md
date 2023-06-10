@@ -14,7 +14,7 @@ K-means clustering is widely used across diverse fields to detect patterns and c
 
 The algorithm provides multiple benefits, including its straightforward nature, effortless implementation, and adaptability to extensive datasets (Jain, 2010). Nonetheless, one complication in using K-means clustering is identifying the proper number clusters k as the value of k may depend on the dataset. Pre-specifying the value of k involves research and analysis of the dataset.
 
-# K-means clustering application in Facial Recognition
+# K-means Clustering Application in Facial Recognition
 In facial recognition, data is contained in each individual’s face. With K-means clustering, similar facial data are attempted to be grouped together into k clusters. The way it works is that for each individual, data is collected from each person’s face and grouped into k clusters, resulting in each cluster representing a specific person.
 
 Yasser Chihab’s “Face Recognition using K-means clustering” showed a good example of using K-means clustering in facial recognition. The dataset comprises 75 pictures of 5 football players (Messi, M.Salah. C.Ronaldo, Suarez, and Neymar). The dataset contains 15 pictures per player taken in different positions. A data extractor is used to convert these pictures into a format for training the K-means algorithm which is typically into a multidimensional array. For this specific application, data is stored in a 128 dimension vector representing each player’s faces.
@@ -33,7 +33,7 @@ Principal Component Analysis (PCA) is a mathematical technique used for reducing
 
 Real-world applications of PCA include data visualization, feature extraction, noise reduction, and image compression. A specific example of PCA is in spectroscopy data analysis. Spectroscopy is a scientific method used to study electromagnetic radiation which is the interaction of light with matter (Helmenstine, 2019). It uses wavelength and frequency to measure the light absorbed, emitted or dispersed by a matter. Because of this, it contains a large amount of variables. This is where PCA comes in as the said algorithm can take the complex data outputted by spectroscopy and do dimensional reduction and pattern recognition to it. PCA reduces dimensionality of data while preserving the majority of the variance. For this reason, a complicated n-dimensional data can be viewed in two- or three-dimensional representations. Thus, through PCA, scientists can detect trends and relationships in data like these, identifying the composition or quality of the matter. 
 
-# PCA application in Facial Recognition
+# PCA Application in Facial Recognition
 Principal Component Analysis (PCA), a technique often utilized in facial recognition, finds substantial use with the AT&T Database of Faces. The database, featuring a wide variety of facial expressions and details under diverse lighting conditions, is a rich resource for these systems. By applying PCA to the AT&T Database of Faces, the system can extract the principal components that represent the most variance within the images - these might be certain features like the distance between the eyes, the size of the nose, the shape of the cheeks, etc.
 
 <p align="center">
