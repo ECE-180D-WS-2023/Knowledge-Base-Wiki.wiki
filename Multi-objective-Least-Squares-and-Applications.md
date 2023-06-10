@@ -1,4 +1,5 @@
-Author: **Bruce Qu**
+Author: **Bruce Qu** 
+Revisions by: **Neil Kane**
 
 ## Introduction
 
@@ -29,13 +30,13 @@ Before we start, we need to review some fundamental concepts that we will use la
 
 In this section, we will briefly go over the least square problem, how we can solve this type of problem, and its solution.
 
-**Problem**. Given $A \in \mathbb{R}^{m\times n}$ and $B \in \mathbb{R}^{m}$, find a vector $x \in \mathbb{R}^n$ that minimizes
+**Problem**: Given $A \in \mathbb{R}^{m\times n}$ and $B \in \mathbb{R}^{m}$, find a vector $x \in \mathbb{R}^n$ that minimizes
 
 $$||Ax-b||^2=\sum_{i=1}^{m}(\sum_{j=1}^{n}A_{ij}x_j-b_i)^2$$
 
 The term "least squares" comes from the summation of squares of a function $$\sum_{j=1}^{n}A_{ij}x_j-b_i$$
 
-**Example**. For example, let
+**Example**: For example, let
 
 $$A = 
 \begin{bmatrix}
@@ -63,7 +64,7 @@ $$
 
 The solution is $(\hat{x}_1, \hat{x}_2) = (1/3, -1/3)$.
 
-**Summary**. In general, we formulate a least squares problem in the following format.
+**Summary**: In general, we formulate a least squares problem in the following format.
 
 Find any $\hat{x}$ that satisfies $||A\hat{x} - b|| \leq ||Ax-b||$ for all $x$
 
@@ -72,7 +73,7 @@ $$\text{Find any } \hat{x} \enspace \text{that satisfies} \enspace ||A\hat{x} - 
 To make it more compact, let $\hat{r} = A\hat{x} -b$ be the *residual* vector. A perfect solution for this problem will minimize $\hat{r}$ to 0. If $\hat{r} \neq 0$, then $\hat{x}$ is a least squares approximate solution of the set of equations.
 
 
-**Solution**. If we assume that $A$ has linearly independent columns, then the vector 
+**Solution**: If we assume that $A$ has linearly independent columns, then the vector 
 
 $$\begin{align*}
 \hat{x} &= (A^TA)^{-1}A^Tb \\
@@ -81,7 +82,7 @@ $$\begin{align*}
 
 Note that this is the unique solution of the least squares problem $\text{minimize} \enspace ||Ax-b||^2$
 
-**Proof**. There are many ways to prove that the previous answer is the correct solution to a general least squares problem. To accommodate readers who are not familiar with basic linear algebra, we will approach the solution from a calculus perspective.
+**Proof**: There are many ways to prove that the previous answer is the correct solution to a general least squares problem. To accommodate readers who are not familiar with basic linear algebra, we will approach the solution from a calculus perspective.
 
 Keep in mind that we want to minimize the function $$f(x) = ||Ax-b||^2=\sum_{i=1}^{m}(\sum_{j=1}^{n}A_{ij}x_j-b_i)^2$$
 
@@ -108,7 +109,7 @@ $$ \textnormal{minimize} \quad J = \lambda_1||A_1x-b_1||^2 + ... + \lambda_n||A_
 
 In general, the coefficients $\lambda_1, ..., \lambda_n$ are positive values, and they express the relative importance of different objectives. An extreme example is $\lambda_1 = 1, \lambda_{2}, ..., \lambda_{n} = 0$, which simplifies this problem to a single-objective least squares problem.
 
-**Solution**. Assuming all $\lambda$ s are all positive, we can slightly rewrite the objective.
+**Solution**: Assuming all $\lambda$ s are all positive, we can slightly rewrite the objective.
 
 $$ \begin{aligned}
 \textnormal{minimize} \quad J &= \lVert\sqrt{\lambda_{1}}A_1x-\sqrt{\lambda_1}b_1 \rVert^2 + ... + \lVert\sqrt{\lambda_{n}}A_nx-\sqrt{\lambda_n}b_n \rVert^2\\
@@ -137,9 +138,9 @@ $$\hat{x} = (\lambda_1A_1^TA_1+...+\lambda_kA_k^TA_k)^{-1}(\lambda_1A_1^Tb_1+...
 
 ## Regularized data fitting
 
-**Motivation** Ocaam’s Razor highlights the idea that simple explanations are better than more complex ones. This same concept is often applied to the models that we try to determine using techniques like least squares. Sometimes the resulting values for our mapping can be too “complex” and in this regard we would like to penalize this in some way. Thus this motivates the idea of regularization which is one of the most widely used cases of multi objective least squares. Specifically we want to add another quantity, namely the actual parameters that we are solving for. There are many options here such as taking absolute values or squaring them like in least squares (for those that are familiar these are often called L1 and L2 regularizers) but in essence we prefer smaller (simpler) models over more larger (complex) ones. As a final added benefit the closed form solution of least squares for linear cases relies on linearly independent columns and adding L2 regularization is a simple way to ensure this criteria is always met. We can now leverage the solution presented in the previous section to explore an example of regularized data fitting.
+**Motivation**: Occam's Razor highlights the idea that simple explanations are better than more complex ones. This same concept is often applied to the models that we try to determine using techniques like least squares. Sometimes the resulting values for our mapping can be too “complex” and in this regard we would like to penalize this in some way. Thus this motivates the idea of regularization which is one of the most widely used cases of multi objective least squares. Specifically we want to add another quantity, namely the actual parameters that we are solving for. There are many options here such as taking absolute values or squaring them like in least squares (for those that are familiar these are often called L1 and L2 regularizers) but in essence we prefer smaller (simpler) models over more larger (complex) ones. As a final added benefit the closed form solution of least squares for linear cases relies on linearly independent columns and adding L2 regularization is a simple way to ensure this criteria is always met. We can now leverage the solution presented in the previous section to explore an example of regularized data fitting.
 
-**Problem**. We have data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$ and model
+**Problem**: We have data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$ and model
  $$\hat{f}(x)=\theta_1f_1(x)+...+\theta_pf_p(x)$$
 
 If $\hat{f}_k(x)$ is a high-order polynomial of x, then a large $\theta_k$ will amplify the perturbations in $x$. This will result in a large variance in $\hat{f}(x)$, hence an overfitted model. We will later see how this is useful in image deblurring.
@@ -148,7 +149,7 @@ If $\hat{f}_k(x)$ is a high-order polynomial of x, then a large $\theta_k$ will 
 1) We want to fit the model $\hat{f}(x)$ to data points $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), (x^{(3)}, y^{(3)}), ..., (x^{(N)}, y^{(N)})$, i.e. minimize the difference between our prediction and ground-truth.
 2) We want to keep $\theta_1, \theta_2, ..., \theta_p$ small to avoid over-fitting.
 
-**Method**. We can easily formulate this problem into a multi-objective least squares problem.
+**Method**: We can easily formulate this problem into a multi-objective least squares problem.
 
 $$J_1(\theta) = \sum_{k=1}^{N}(\hat{f}(x^{(k)}) - y^{(k)})^2,\quad J_2(\theta) = \sum_{j=1}^{p}\theta_j^2$$
 
@@ -187,7 +188,7 @@ A_2 =
 $$
 
 
-**Solution**. Similar to the previous multi-objective least squares problem:
+**Solution**: Similar to the previous multi-objective least squares problem:
 
 $$\hat{x} = (A_1^TA_1 + \lambda A_2^TA_2)^{-1}(A_1^Ty^d)$$
 
@@ -248,7 +249,7 @@ end
     <div class="caption"> Fig.2 Deblurred images </div>
 </div>
 
-**Analysis**. In the above code, we used Fast Fourier Transform and Inverse Fast Fourier Transform to help us deblur the image. This is out of the scope of this wiki. We notice that when $\lambda = 10^{-6}$, the deblurred image looks like a mosaic image. It's similar to "overfitting" in regression problems as this cost function disregards the variance of pixel differences. On the other hand, when $\lambda = 1$, the cost function penalizes any abrupt changes in neighboring pixel values, resulting in a "smoothed" image.
+**Analysis**: In the above code, we used Fast Fourier Transform and Inverse Fast Fourier Transform to help us deblur the image. This is out of the scope of this wiki. We notice that when $\lambda = 10^{-6}$, the deblurred image looks like a mosaic image. It's similar to "overfitting" in regression problems as this cost function disregards the variance of pixel differences. On the other hand, when $\lambda = 1$, the cost function penalizes any abrupt changes in neighboring pixel values, resulting in a "smoothed" image.
 
 ***
 
