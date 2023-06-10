@@ -358,7 +358,7 @@ The function outputs all three classes (in my case “Happy”, “Sad”, and �
 <img src="https://user-images.githubusercontent.com/74027562/226072424-377ae7a8-08db-4360-90eb-2228e8196b6b.gif" alt="animated" />
 </p>
 
-## Example 2: MediaPipe Application in a Game
+## Tutorial 2: MediaPipe Application in a Game
 
 In this example, we're trying to determine the aiming angle so that we can mimic the action in a shooting game. Not only that, this example will also highlight MediaPipe's limitations and the workaround.
 
@@ -413,7 +413,7 @@ This time, we will use landmarks 0 and 15, representing the nose and left wrist,
 
 ## Conclusion:
 
-Hopefully, this tutorial has provided some explanations of the significance of Pose Recognition in today's fast-paced, sensor-driven society. Using OpenCV and Google's MediaPipe, the tutorial demonstrated how to classify different poses and output their probabilities. If this topic interests you, there are several other potential areas of exploration, including movement classification (which involves classifying poses over consecutive frames) or even counting people in a room.
+Hopefully, this tutorial has provided some explanations of the significance of Pose Recognition in today's fast-paced, sensor-driven society. Using OpenCV and Google's MediaPipe, the tutorial demonstrated how to classify different poses and output their probabilities. If this topic interests you, there are several other potential areas of exploration, including movement classification (which involves classifying poses over consecutive frames) or even counting people in a room. Like any other technology, MediaPipe also has its limitations. However, as demonstrated in the last example, there are workarounds available, even if they may go against our intuition at times. 
 <br/><br/>
 <br/><br/>
 **********************References:**********************
