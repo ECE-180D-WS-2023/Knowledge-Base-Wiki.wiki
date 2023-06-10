@@ -35,6 +35,10 @@ Notice that it's not always the case that the nearest neighbors agree on the lab
 ## Real-World Example
 The fundamental concept of KNN should now be clear, so it’s time to move on to see KNN implemented in a real-world classification task. Here we demonstrate using the MiniPlaces dataset, which consists of various images of different places such as playground and bedroom. In order to calculate an effective distance between two images, we can first get the RGB values at each pixel, calculate their distance using L2-Norm, and then take an averaged sum.
 
+<img width="500" alt="wiki_article_fig_3" src="https://github.com/CSAILVision/miniplaces/teaser.jpg">
+
+Figure 3
+
 There are two kinds of classification tasks for this dataset: binary classification (indoor and outdoor) and multi-class classification (the actual scene classes such as playground). In the first task, KNN was able to achieve an accuracy of 69.5% when using the nearest 8 neighbors to determine the label. This is a relatively promising result. However, KNN is only able to predict with 14.9% accuracy in the multi-class classification task, showing that the algorithm may be too simple and straightforward to handle more complex cases.
 
 ## Discussion
