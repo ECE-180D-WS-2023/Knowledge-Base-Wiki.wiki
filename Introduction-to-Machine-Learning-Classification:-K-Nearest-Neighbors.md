@@ -35,7 +35,7 @@ Notice that it's not always the case that the nearest neighbors agree on the lab
 ## Real-World Example
 The fundamental concept of KNN should now be clear, so it’s time to move on to see KNN implemented in a real-world classification task. Here we demonstrate using the MiniPlaces dataset, which consists of various images of different places such as playground and bedroom. In order to calculate an effective distance between two images, we can first get the RGB values at each pixel, calculate their distance using L2-Norm, and then take an averaged sum.
 
-<img width="500" alt="wiki_article_fig_3" src="https://github.com/CSAILVision/miniplaces/teaser.jpg">
+<img width="500" alt="wiki_article_fig_3" src="https://github.com/CSAILVision/miniplaces/blob/master/teaser.jpg?raw=true">
 
 Figure 3
 
