@@ -22,7 +22,7 @@ Yasser Chihab’s “Face Recognition using K-means clustering” showed a good 
 Applying K-means into this dataset using Python and specifying that 5 clusters are needed for each player, the following scatter plot with 5 centroids represents the clustering of the faces. In this scatter plot, the smaller circles are the data points while the big 5 circles are the centroids for each cluster or player – labeled from 0 to 5.
 
 <p align="center">
-<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_k.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_k.png" width="500">
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_l.png" width="250">
 </p>
 
