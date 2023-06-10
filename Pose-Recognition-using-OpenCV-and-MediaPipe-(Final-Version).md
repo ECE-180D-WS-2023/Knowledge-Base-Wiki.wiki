@@ -20,17 +20,13 @@ This limitation arises from the fact that Mediapipe Pose relies on the detection
 
 Despite these limitations, there are ways to mitigate the impact of poor lighting and occlusion on Mediapipe Pose. For example, using additional sensors such as depth cameras or infrared sensors can provide additional information to the model and improve its accuracy in low-light conditions. Additionally, we can find work around the limitations by trading off accuracy for practicality.
 
-## Tutorials
+## Tutorial 1: Installation and Pose Classification Examples
 
-Below are the two tutorials that will present how OpenCV and MediaPipe can be used to recognize different poses done with a body and face.
+This tutorial will present how OpenCV and MediaPipe can be used to recognize different poses done with a body and face.
 
 <p align="center">
     <img width="598" alt="Screenshot_2023-02-08_at_6 26 04_PM" src="https://user-images.githubusercontent.com/74027562/225493676-96dbf95a-62d4-4463-b013-0fb91331c631.png">
 </p>
-
-## Example 1: Pose Detection
-
-This first example will walk you through everything, from setting up OpenCV and MediaPipe to classifying poses.
 
 ### Steps to Follow
 
@@ -364,11 +360,25 @@ The function outputs all three classes (in my case “Happy”, “Sad”, and �
 
 ## Example 2: Application in a Game
 
+In this example, we're trying to determine the aiming angle so that we can mimic the action in a shooting game.
 
+Intuitively, to obtain the angle, we're going to use landmarks 12, 11, and 13, which represent the angle between the arm and the chest.
+
+Note that each landmark provides (x, y, z) coordinates, where positive z points out of the screen, positive y points upward, and positive x points to the right.
+
+We have written our 'calculate_angle' function, which takes two coordinate values for each point to compute the angle. Parallel to our real-life situation, we will examine the xz plane.
+
+As you can see, the measurement is not accurate. This is due to the inaccuracy of the z-values. MediaPipe does not provide the precise depth value for each of the landmarks, meaning it does not accurately indicate how far you are from the screen.
+
+Please note that I was wearing long sleeves, and the landmarks are glitching. This leads to another problem: if the landmarks are blocked, MediaPipe will have a hard time estimating poses.
+
+So, what's the workaround for these two problems? We are going against our intuition.
+
+This time, we will use landmarks 0 and 15, representing the nose and left wrist, respectively. To obtain an angle, we need a third point. This will be an imaginary point 'x' that extends straight down from our nose landmark. We will now examine the 2D angle between the wrist, nose, and x. This means that we no longer need to know how far or close we are to the screen."
 
 ## Conclusion:
 
-Hopefully, this tutorial has provided some explanations on the significance of Pose Recognition in today's fast-paced, sensor-driven society. Using OpenCV and Google's MediaPipe, the tutorial demonstrated how to classify different poses and output their probabilities. If this topic interests you, there are several other potential areas of exploration, including movement classification (which involves classifying poses over consecutive frames) or even counting people in a room.
+Hopefully, this tutorial has provided some explanations of the significance of Pose Recognition in today's fast-paced, sensor-driven society. Using OpenCV and Google's MediaPipe, the tutorial demonstrated how to classify different poses and output their probabilities. If this topic interests you, there are several other potential areas of exploration, including movement classification (which involves classifying poses over consecutive frames) or even counting people in a room.
 <br/><br/>
 <br/><br/>
 **********************References:**********************
