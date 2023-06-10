@@ -1,4 +1,4 @@
-<p>Keaton Smith March 22, 2023</p>
+# <p>Keaton Smith March 22, 2023</p>
 <p>Basic Game Development in Unity</p>
 <p>Introduction:</p>
 <p>Unity is a free, industry proven cross-platform game engine whose powerful 3d-modeling software makes game development simple. With its user-friendly editor, you can create professional looking games easily, regardless of your level of experience or genre of interest. This article will familiarize you with the Unity editor and teach you the basic skills you need to start making your own game. For more information on each section, refer to the appendix or references.</p>
@@ -11,6 +11,7 @@
 <li><a href="#_page5_x72.00_y530.97">Music</a></li>
 <li><a href="#_page6_x72.00_y173.82">User-Input</a></li>
 <li><a href="#_page6_x72.00_y669.40">Collisions</a></li>
+<li><a href="#_page6_x72.00_y669.40">Scripting</a></li>
 <li><a href="#_page7_x72.00_y654.23">Rendering</a></li>
 <li><a href="#_page8_x72.00_y101.09">References</a></li>
 <li><a href="#_page8_x72.00_y512.36">Appendix</a></li>
@@ -66,6 +67,7 @@
 <p>In the above picture you can see the warning: “...Assets\Spawner.cs(19,11): …”. This gives you the particular script, line (19), and character index (11), to which the warning refers.</p>
 <p><a name="_page3_x72.00_y279.34"></a>3. GameObjects and Components</p>
 <p>This section will cover the basics of creating objects, materials, and prefabs with a demonstration.</p>
+In Unity Engine, GameObjects are the fundamental building blocks that comprise every object or item in a game. Initially, a GameObject is empty with only a name and a position in the scene space. However, the GameObject class is highly versatile as different components can be added that wildly change the GameObjects functionality. For example, you can add a Mesh Filter and Mesh render component, which gives the GameObject a 3D shape and renders it. From here you could assign a Material, to give the object a certain material. If you want to detect collisions with the object, you can add a box collider component. There are also components that make the object a camera or a light source or a camera or a text box. One key component that you can assign is a script. By assigning a script to the object, you can make a script that manipulates the object or even the whole scene itself. This is just a sampling of the many components you can add to GameObjects.
 <ol>
 <li><strong>Prefabs</strong></li>
 </ol>
@@ -132,6 +134,112 @@
 <p><em>Void OnTriggerEnter (Collider other) { // you code goes here} [Runs once when the target enters] Void OnTriggerStay (Collider other) { // you code goes here} [Runs once per frame while inside] Void OnTriggerExit( Collider other) { // you code goes here} [Runs once upon target exiting]</em></p>
 <p><em>See the Collisions section in the Appendix for an example.</em></p>
 <ol start="8">
+<li>Scripting</li>
+
+Scripts play a crucial role in Unity Game Development as they enable you to implement various functionalities ranging from user interfaces to core game logic. Similar to additional components for GameObjects, scripts provide a means to extend the functionality of GameObjects beyond what is offered by the default components in the Add Component menu. Typically, scripts are written in C#.
+
+
+When you create a new script from the Add Component menu and open it in a code editor, you'll notice that the script name is accompanied by the class MonoBehaviour. This signifies that the Script component is a subclass of MonoBehaviour. MonoBehavior is a class in Unity that provides the basic functionalities and manipulations that default components can do. In addition, in a new script, there are two empty functions called Start() and Update(). The Start function is invoked once during a scene's loading and can be utilized to initialize the script variable. Update is called once per frame. Update is where you can do real-time manipulation of the game based on things such as the time, game state, or player actions.
+
+
+Countless different functionalities are provided by C#, Unity, and the Monobehavior class, but only a few useful ones will be discussed. Often in games, you need to be able to obtain and update a GameObjects position in world space. To get a GameObjects position, you can use the keyword transform.position and assign it to a new variable of type Vector3. Similarly, assigning a new position to a GameObject is done by assigning transform.position with new Vector3 with the updated coordinates. Another method is to call transform.translate() which takes a Vector3 as input. This translates the object from its current position by a number of units in each direction specified by the input. 
+
+
+Sometimes during development, you need to dynamically add new or remove GameObjects to the scene based on player interactions or time. This could be spawning or killing an enemy for example. To do so from within a script, use the Instantiate() function. It takes the name of a Prefab game object, like the one discussed in the Prefab section, as an input, and makes a copy of it. There are also additional arguments that can be used to give it a new position, rotation, or parent. To delete an object, you can call the Destroy() function with the GameObject as the argument.
+
+
+Another useful scripting functionality is getting access to other GameObjects or components. To get access to a component of the GameObject the script is attached to, you can call GetComponent<name of component>(). This is useful if you want to access or change an object's color, shape, or component along those lines. To get access to another GameObject in the scene, call GameObject.Find("name of object") or GameObject.FindWithTag("name of tag"). If you are accessing multiple game objects with the same tag, use GameObject.FindGameObjectWithTag(“name of tag”), which returns a list of all objects with that tag. This is useful for things like iterating through all enemies in a game to update their positions.
+
+
+A specific case of this is obtaining a script attached from one GameObject from another script. Often in a game, you might have multiple scripts running and you need to pass variables or manipulate one script from another. First, call GameObject.Find() to get the GameObject the script is attached to. From here, you then call on the GameObject (GameObject Variable).GetComponent<name of script> to get the script and assign it to a type name of the script. From here you can access a variable of the other script by calling the script.(variable name).
+
+To create a new script, right click in the Assets window **> Create > C# Script.** 
+
+
+Select the appropriate GameObject from the Hierarchy window and drag your script into the Inspector window. 
+
+
+For example, let's try to manipulate a textbox from a script using all of the above tools. Starting off with a fresh 3D Unity project, add a Canvas game object to your scene by right-clicking the hierarchy menu and clicking **UI>Canvas**.
+
+
+Then we have to add a text box. To do this right click the hierarchy menu and click **UI>Legacy>Text** and call the game object TextDisplay. 
+
+
+Next, let's add a second GameObject that's not a child of the canvas by clicking the hierarchy menu and going to Create Empty Game Object. Rename it to TextUpdater by going to the Inspector menu. If done correctly, the hierarchy menu should look like this:
+
+![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/heirarchy.PNG)    
+
+Now, create two scripts, one called counter and one called TextBox. Drag the counter into the Inspector menu or TextUpdater and TextBox into TextDisplay.
+
+Open the counter in your code editor, and add these lines:
+
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    public class counter : MonoBehaviour
+    {
+      public int count=0;
+      // Start is called before the first frame update
+      void Start()
+      {
+          count=0;
+      }
+
+      // Update is called once per frame
+      void Update()
+      {
+          count++;
+      }
+    }
+
+This script simply counts up and will be used to fill the text box.
+
+Next, open up TextBox in your editor. First, we need to declare our class variables. Add these lines right above the start() function:
+
+    public Text currentText;
+    public string updateText;
+    public GameObject TextUpdater;
+    counter updater;
+
+currentText is a variable of type Text that holds the text of our box. updateText is a string that holds what the text box should be updated to. TextUpdater is going to be the TextUpdater game object, and updater is the same type as the name of our counter script and will hold the counter script. 
+
+Next in start(), we need to initialize our variables using GameObject.Find() and getComponent<> to locate the correct GameObjects and components:
+
+    void Start()
+    {
+        //This locates  the textDisplay gameobject and gets text component
+        currentText=GameObject.Find("TextDisplay").GetComponent<Text>();
+        
+        //This locates the textUpdater game object with the counter script and gets the counter script component
+        TextUpdater=GameObject.Find("TextUpdater");
+        updater=TextUpdater.GetComponent<counter>();
+
+        //This initializes the text box
+        currentText.text="NULL";
+
+        //This sets the text to the count variable in the counter counter script
+        updateText=updater.count.ToString();
+    }
+
+Finally, in Update, we need to update currentText.text with the most recent value of the count variable in counter.To make it interesting, let's try to change the position of the textbox based on the value of the counter. We are going to use transform.Translate() to update the position of the TextDisplay gameObject. We have to define a Vector3 to set how far to move the object. Add these line to Update:
+
+    void Update()
+    {
+        //get most recent value of count and assign it to the text of the text box
+        updateText=updater.count.ToString();
+        currentText.text=updateText;
+        if(updater.count>100)
+        {
+            transform.Translate(new Vector3(10f,10f,10f));
+        }
+    }
+
+If everything was done correctly, when you press play in the Unity Editor you should see this:
+
+![](https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/ezgif.com-video-to-gif.gif)
+
 <li>Rendering</li>
 </ol>
 <p><a name="_page7_x72.00_y654.23"></a>To create an executable file follow these steps:</p>
@@ -139,22 +247,24 @@
 <li>Select the platform you want to build from the platform list under <em>File &gt; Build Settings.</em></li>
 <li>Validate the build list.</li>
 <li>Configure any build setting requirements for your specific platform and click Build.</li>
+<ol>
 <li>References</li>
-</ol>
-<p><a name="_page8_x72.00_y101.09"></a><a href="https://docs.unity3d.com/Manual/index.html">Unity Documentation</a>: <a href="https://docs.unity3d.com/Manual/index.html">https://docs.unity3d.com/Manual/index.html</a></p>
-<p><a href="https://learn.unity.com/tutorials">Learn Unity Tutorials</a>: <a href="https://learn.unity.com/tutorials">https://learn.unity.com/tutorials</a></p>
-<p><a href="https://docs.unity3d.com/ScriptReference/">Unity Scripting Documentation</a>: <a href="https://docs.unity3d.com/ScriptReference/">https://docs.unity3d.com/ScriptReference/</a></p>
+<li>
+<li><a name="_page8_x72.00_y101.09"></a><a href="https://docs.unity3d.com/Manual/index.html">Unity Documentation</a>: <a href="https://docs.unity3d.com/Manual/index.html">https://docs.unity3d.com/Manual/index.html</a></li>
+<li><a href="https://learn.unity.com/tutorials">Learn Unity Tutorials</a>: <a href="https://learn.unity.com/tutorials">https://learn.unity.com/tutorials</a></li>
+<li><a href="https://docs.unity3d.com/ScriptReference/">Unity Scripting Documentation</a>: <a href="https://docs.unity3d.com/ScriptReference/">https://docs.unity3d.com/ScriptReference/</a></p>
 <p><a href="https://gamedevbeginner.com/how-to-play-audio-in-unity-with-examples/">How to play audio in Unity (with examples)</a>: <a href="https://gamedevbeginner.com/how-to-play-audio-in-unity-with-examples/">https://gamedevbeginner.com/how-to-play-audio-in-unity-with-examples/</a></p>
-<p><a href="https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html">Splash</a>: <a href="https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html">https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html</a></p>
-<p><a href="https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%20simplest%20method,also%20included%20in%20Console%20class">C# Basic Input and Output</a>: <a href="https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%">https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%</a> 20simplest%20method,also%20included%20in%20Console%20class</p>
-<p><a href="https://www.youtube.com/watch?v=HwT6QyOA80E">Speech recognition Tutorial for Unity3D 5</a>: <a href="https://www.youtube.com/watch?v=HwT6QyOA80E">https://www.youtube.com/watch?v=HwT6QyOA80E</a></p>
-<p><a href="https://www.youtube.com/watch?v=CSn0hENOIT0">Mini Unity Tutorial - How To Use TRIGGERS To Do Things</a>: <a href="https://www.youtube.com/watch?v=CSn0hENOIT0">https://www.youtube.com/watch?v=CSn0hENOIT0</a></p>
-<p><a href="https://www.youtube.com/watch?v=m0fjrQkaES4">Colliders as Triggers - Unity Official Tutorials</a>: <a href="https://www.youtube.com/watch?v=m0fjrQkaES4">https://www.youtube.com/watch?v=m0fjrQkaES4</a> <a href="https://www.youtube.com/watch?v=gh4k0Q1Pl7E&list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&index=6">MAKING BEAT SABER IN 10 MIN - Unity Challenge</a>: <a href="https://www.youtube.com/watch?v=gh4k0Q1Pl7E&list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&in">https://www.youtube.com/watch?v=gh4k0Q1Pl7E&amp;list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&amp;in</a> dex=6</p>
-<p><a href="https://www.youtube.com/watch?v=KlWPedIvwuw">Make Object Transparent in Unity 2022! | 1 Minute Tutorial</a>: <a href="https://www.youtube.com/watch?v=KlWPedIvwuw">https://www.youtube.com/watch?v=KlWPedIvwuw</a></p>
-<p><a href="https://www.youtube.com/watch?v=29vyEOgsW8s">How to Add Voice Recognition to Your Game - Unity Tutorial</a>: <a href="https://www.youtube.com/watch?v=29vyEOgsW8s">https://www.youtube.com/watch?v=29vyEOgsW8s</a></p>
-<p><a href="https://www.youtube.com/watch?v=0z-6lxL_sS4">How To Use Input.GetKey in Unity&#39;s New Input System | Unity Tutorial</a>: <a href="https://www.youtube.com/watch?v=0z-6lxL%5C_sS4">https://www.youtube.com/watch?v=0z-6lxL\_sS4</a></p>
-<p><a href="https://www.youtube.com/watch?v=rMlcwtoui4I">Input System Interactions Explained | Press, Hold, Tap, SlowTap, MultiTap - Unity</a>: <a href="https://www.youtube.com/watch?v=rMlcwtoui4I">https://www.youtube.com/watch?v=rMlcwtoui4I</a></p>
-<p><a href="https://www.youtube.com/watch?v=DMUZfVSYJfs">Input System Action Types Explained | Value, Passthrough, Button - Unity</a>: <a href="https://www.youtube.com/watch?v=DMUZfVSYJfs">https://www.youtube.com/watch?v=DMUZfVSYJfs</a></p>
+<li><a href="https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html">Splash</a>: <a href="https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html">https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsSplashScreen.html</a></p>
+<li><a href="https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%20simplest%20method,also%20included%20in%20Console%20class">C# Basic Input and Output</a>: <a href="https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%">https://www.programiz.com/csharp-programming/basic-input-output#:~:text=In%20C%23%2C%20the%</a> 20simplest%20method,also%20included%20in%20Console%20class</li>
+<li><a href="https://www.youtube.com/watch?v=HwT6QyOA80E">Speech recognition Tutorial for Unity3D 5</a>: <a href="https://www.youtube.com/watch?v=HwT6QyOA80E">https://www.youtube.com/watch?v=HwT6QyOA80E</a></li>
+<li><a href="https://www.youtube.com/watch?v=CSn0hENOIT0">Mini Unity Tutorial - How To Use TRIGGERS To Do Things</a>: <a href="https://www.youtube.com/watch?v=CSn0hENOIT0">https://www.youtube.com/watch?v=CSn0hENOIT0</a></li>
+<li><a href="https://www.youtube.com/watch?v=m0fjrQkaES4">Colliders as Triggers - Unity Official Tutorials</a>: <a href="https://www.youtube.com/watch?v=m0fjrQkaES4">https://www.youtube.com/watch?v=m0fjrQkaES4</a> <a href="https://www.youtube.com/watch?v=gh4k0Q1Pl7E&list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&index=6">MAKING BEAT SABER IN 10 MIN - Unity Challenge</a>: <a href="https://www.youtube.com/watch?v=gh4k0Q1Pl7E&list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&in">https://www.youtube.com/watch?v=gh4k0Q1Pl7E&amp;list=PLT7FCiOIP0K0MvP9qpW-1tz3yqkOJFx2r&amp;in</a> dex=6</li>
+<li><a href="https://www.youtube.com/watch?v=KlWPedIvwuw">Make Object Transparent in Unity 2022! | 1 Minute Tutorial</a>: <a href="https://www.youtube.com/watch?v=KlWPedIvwuw">https://www.youtube.com/watch?v=KlWPedIvwuw</a></li>
+<li><a href="https://www.youtube.com/watch?v=29vyEOgsW8s">How to Add Voice Recognition to Your Game - Unity Tutorial</a>: <a href="https://www.youtube.com/watch?v=29vyEOgsW8s">https://www.youtube.com/watch?v=29vyEOgsW8s</a></li>
+<li><a href="https://www.youtube.com/watch?v=0z-6lxL_sS4">How To Use Input.GetKey in Unity&#39;s New Input System | Unity Tutorial</a>: <a href="https://www.youtube.com/watch?v=0z-6lxL%5C_sS4">https://www.youtube.com/watch?v=0z-6lxL\_sS4</a></;i>
+<li><a href="https://www.youtube.com/watch?v=rMlcwtoui4I">Input System Interactions Explained | Press, Hold, Tap, SlowTap, MultiTap - Unity</a>: <a href="https://www.youtube.com/watch?v=rMlcwtoui4I">https://www.youtube.com/watch?v=rMlcwtoui4I</a></li>
+<li><a href="https://www.youtube.com/watch?v=DMUZfVSYJfs">Input System Action Types Explained | Value, Passthrough, Button - Unity</a>: <a href="https://www.youtube.com/watch?v=DMUZfVSYJfs">https://www.youtube.com/watch?v=DMUZfVSYJfs</a></li>
+</ol>
 <ol start="10">
 <li>Appendix</li>
 </ol>
@@ -206,20 +316,6 @@
 <li>Add the Sprite Renderer component to your GameObject from the Inspector.</li>
 <li>Drag your image from the assets folder into the correct field under the script component attached to your GameObject after locking the inspector window.</li>
 </ol>
-<p>Scripting</p>
-<p>To create a new script, <strong>right click in the Assets window &gt; Create &gt; C# Script.</strong></p>
-<p>Select the appropriate GameObject from the Hierarchy window and drag your script into the Inspector window.</p>
-<p>Find Spawner.cs <a href="https://github.com/Keatonms/180D">here</a> for an example of a script that spawns targets and moves them towards the player camera.<img src="Aspose.Words.65edb1f7-055f-4c71-9702-4b6b5f8e72fe.022.jpeg" alt=""></p>
-<p>“Spawner.cs”</p>
-<p>To implement this script follow the following steps:<img src="Aspose.Words.65edb1f7-055f-4c71-9702-4b6b5f8e72fe.023.jpeg" alt=""></p>
-<ol>
-<li>Create an empty GameObject in the Hierarchy window</li>
-<li>Drag the script to GameObject’s Inspector window</li>
-<li>Drag the prefab from the Assets window into the Spawner section of the Inspector window as shown:</li>
-</ol>
-<p>To assign a GameObject to a specific layer use:</p>
-<p><a name="_page12_x72.00_y680.23"></a><em>gameObject.layer = LayerMask.NameToLayer(“Name of Layer”);</em></p>
-<p>Include the script asset as a component of its GameObject and include the above line in the void Start() function. Ensure <em>using UnityEngine;</em> is at the top of your script.</p>
 <p>User Input</p>
 <p><strong>Custom Key Mappings</strong></p>
 <ol>
