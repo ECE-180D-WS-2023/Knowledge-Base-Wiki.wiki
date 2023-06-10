@@ -3,13 +3,17 @@ Author: **Bruce Qu**
 ## Introduction
 
 This is an introductory article designed to provide readers with some basic programming background to the multi-objective least squares problem. The Table of Contents:
-
+* What is Least Squares?
 * Why would you care?
 * Preliminaries
 * Multi-objective least squares
 * Regularized data fitting
 * An interesting Application
 * Conclusion
+
+## What is Least Squares?
+
+Before diving into the in depth mathematics let’s take a few steps back and understand from a high level what least squares is. From its name the idea is to minimize the sum of the squares of some quantity. Specifically this quantity is generally some metric that we want to penalize or in other words we prefer quantities that are smaller over those that are larger. In this way the end goal becomes to find certain parameters that give us the least sum of squares or simply least squares. These quantities are usually things like the distance between data points and our line (our hyperplane in higher dimensions). The fundamental idea being to determine some mapping between data points in one dimension with outputs in another.
 
 ## Why would you care?
 
