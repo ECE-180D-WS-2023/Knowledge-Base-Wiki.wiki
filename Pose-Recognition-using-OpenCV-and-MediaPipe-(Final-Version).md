@@ -364,13 +364,32 @@ In this example, we're trying to determine the aiming angle so that we can mimic
 
 Intuitively, to obtain the angle, we're going to use landmarks 12, 11, and 13, which represent the angle between the arm and the chest.
 
-![pose_tracking_full_body_landmarks](https://user-images.githubusercontent.com/74027562/225494330-971c0738-c0a8-419e-827a-a6f20f0f6862.png)
+<p align="center">
+<img src="https://user-images.githubusercontent.com/74027562/225494330-971c0738-c0a8-419e-827a-a6f20f0f6862.png"
+</p>
 
 Note that each landmark provides (x, y, z) coordinates, where positive z points out of the screen, positive y points upward, and positive x points to the right.
 
-
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/right-hand-rule.png" width="200" height="250">
+</p>
 
 We have written our 'calculate_angle' function, which takes two coordinate values for each point to compute the angle. Parallel to our real-life situation, we will examine the xz plane.
+
+```python
+def calculate_angle(a,b,c):
+    a = np.array(a) # first
+    b = np.array(b) # mid
+    c = np.array(c) # end
+
+    radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
+    angle = radians*180.0//np.pi
+```
+Below is the result of this implementation:
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/xz.gif" alt="animated" />
+</p>
 
 As you can see, the measurement is not accurate. This is due to the inaccuracy of the z-values. MediaPipe does not provide the precise depth value for each of the landmarks, meaning it does not accurately indicate how far you are from the screen.
 
@@ -378,7 +397,19 @@ Please note that I was wearing long sleeves, and the landmarks are glitching. Th
 
 So, what's the workaround for these two problems? We are going against our intuition.
 
-This time, we will use landmarks 0 and 15, representing the nose and left wrist, respectively. To obtain an angle, we need a third point. This will be an imaginary point 'x' that extends straight down from our nose landmark. We will now examine the 2D angle between the wrist, nose, and x. This means that we no longer need to know how far or close we are to the screen."
+This time, we will use landmarks 0 and 15, representing the nose and left wrist, respectively. To obtain an angle, we need a third point. This will be an imaginary point 'x' that extends straight down from our nose landmark. We will now examine the 2D angle between the wrist, nose, and x. This means that we no longer need to know how far or close we are to the screen.
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/hand-drawn.png" width="500" height="200" />
+</p>
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/new-method.png" width="450" height="300" />
+</p>
+
+<p align="center">
+<img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/kanchanith/demo.gif" alt="animated" />
+</p>
 
 ## Conclusion:
 
@@ -396,6 +427,8 @@ Hopefully, this tutorial has provided some explanations of the significance of P
 [https://www.youtube.com/watch?v=We1uB79Ci-w](https://www.youtube.com/watch?v=We1uB79Ci-w)
 
 [https://www.youtube.com/watch?v=doDUihpj6ro&t=6050s](https://www.youtube.com/watch?v=doDUihpj6ro&t=6050s)
+
+[AI Pose Estimation with Python and MediaPipe | Plus AI Gym Tracker Project](https://youtu.be/06TE_U21FK4)
 
 **Appendix:**
 
@@ -570,4 +603,82 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
 
 cap.release()
 cv2.destroyAllWindows()
+```
+Aiming Angle Code:
+
+```python
+import mediapipe as mp
+import cv2 as cv
+import numpy as np
+
+mp_drawing = mp.solutions.drawing_utils # give drawing utilities
+mp_pose = mp.solutions.pose # import pose estimation model
+
+def calculate_angle(a,b,c):
+    a = np.array(a) # first
+    b = np.array(b) # mid
+    c = np.array(c) # end
+
+    radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
+    angle = radians*180.0//np.pi
+    
+    return angle
+
+# Video Feed
+cap = cv.VideoCapture(0)
+# Setup mediapipe instance
+with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as pose:
+    while cap.isOpened():
+        ret, frame = cap.read()
+        
+        # recolor image to RGB
+        image = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
+
+        # flip image horizontally
+        image = cv.flip(image, 1)
+
+        # set flag
+        image.flags.writeable = False
+
+        # make detection
+        results = pose.process(image)
+
+        # recolor image back to BGR
+        image.flags.writeable = True
+        image = cv.cvtColor(image, cv.COLOR_RGB2BGR)
+
+        # extract landmarks
+        try:
+            landmarks = results.pose_landmarks.landmark
+            
+            # get coordinates
+            nose = [landmarks[mp_pose.PoseLandmark.NOSE.value].x, landmarks[mp_pose.PoseLandmark.NOSE.value].y]
+            right_wrist = [landmarks[mp_pose.PoseLandmark.RIGHT_WRIST.value].x, landmarks[mp_pose.PoseLandmark.RIGHT_WRIST.value].y]
+            # first = [960/1920.0,10/1080.0]
+            mid = [nose[0], right_wrist[1] + 300/1080.0]
+            mid_frame = [960, mid[1] * 1080]
+            print(nose[1])
+
+            # calculate angles
+            angle = calculate_angle(nose, mid, right_wrist)
+            print(angle)
+
+            # visualize angle
+            cv.putText(image, "x", tuple(np.multiply(mid, [1920, 1080]).astype(int)), cv.FONT_HERSHEY_SIMPLEX, 3, (255,255,0), 3, cv.LINE_AA)
+            cv.putText(image, "o", tuple(np.multiply(nose, [1920, 1080]).astype(int)), cv.FONT_HERSHEY_SIMPLEX, 3, (255,255,0), 3, cv.LINE_AA)
+            cv.line(image, tuple(np.multiply(nose, [1920, 1080]).astype(int)), tuple(np.multiply(mid, [1920, 1080]).astype(int)), (255,255,0), 3)
+            cv.line(image, tuple(np.multiply(right_wrist, [1920, 1080]).astype(int)), tuple(np.multiply(mid, [1920, 1080]).astype(int)), (255,255,0), 3)
+            cv.putText(image, str(angle), (960,540), cv.FONT_HERSHEY_SIMPLEX, 2, (255,255,0), 2, cv.LINE_AA)
+            
+        except:
+            pass
+
+        cv.imshow('Mediapipe Feed', image) #(1920x1080)
+        # print(cv.getWindowImageRect("Mediapipe Feed")) # to get the dimension of webcam
+
+        if cv.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    cap.release()
+    cv.destroyAllWindows()
 ```
