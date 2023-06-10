@@ -10,6 +10,17 @@ Unsupervised learning is a type of machine learning technique in which the model
 <img src="https://github.com/ECE-180D-WS-2023/Knowledge-Base-Wiki/blob/main/Images/jnmp/kmeans_j.jpg" width="800">
 </p>
 
+K-means clustering is widely used across diverse fields to detect patterns and categorize related data points. Typical real-world applications of the K-means algorithm encompasses image segmentation, customer segmentation, anomaly detection, and document clustering. To dive in deeper, consider one of these examples – customer segmentation. It is used to divide a company's customer data into subsets based on common attributes, including demographics, purchasing habits, or preferences, allowing them to create customized marketing strategies and enhance customer satisfaction (Punj, 1983). For example, using customer segmentation, a company can collect data on a customer's location. K-means can come in to find one cluster consisting predominantly of people living in cold areas and recommend cold weather clothes such as puffer jackets.
+
+The algorithm provides multiple benefits, including its straightforward nature, effortless implementation, and adaptability to extensive datasets (Jain, 2010). Nonetheless, one complication in using K-means clustering is identifying the proper number clusters k as the value of k may depend on the dataset. Pre-specifying the value of k involves research and analysis of the dataset.
+
+# K-means clustering application in Facial Recognition
+In facial recognition, data is contained in each individual’s face. With K-means clustering, similar facial data are attempted to be grouped together into k clusters. The way it works is that for each individual, data is collected from each person’s face and grouped into k clusters, resulting in each cluster representing a specific person.
+
+Yasser Chihab’s “Face Recognition using K-means clustering” showed a good example of using K-means clustering in facial recognition. The dataset comprises 75 pictures of 5 football players (Messi, M.Salah. C.Ronaldo, Suarez, and Neymar). The dataset contains 15 pictures per player taken in different positions. A data extractor is used to convert these pictures into a format for training the K-means algorithm which is typically into a multidimensional array. For this specific application, data is stored in a 128 dimension vector representing each player’s faces.
+
+Applying K-means into this dataset using Python and specifying that 5 clusters are needed for each player, the following scatter plot with 5 centroids represents the clustering of the faces. In this scatter plot, the smaller circles are the data points while the big 5 circles are the centroids for each cluster or player – labeled from 0 to 5.
+
 
 # Method 2: PCA (Principal component analysis)
 Principal Component Analysis (PCA) is a mathematical technique used for reducing the dimensionality of a dataset. It transforms a set of correlated variables into a new set of uncorrelated variables, called principal components, in order to capture the most important features of the data in a smaller dimension. Principal components are linear combinations of the original variables and can have no more dimensions than the original data. The result of this transformation is a new set of observations that retain the key features of the original data, but are expressed in a lower dimension for easier analysis. These new variables are uncorrelated, which makes them ideal for presenting the characteristics of the data in a simplified form.
