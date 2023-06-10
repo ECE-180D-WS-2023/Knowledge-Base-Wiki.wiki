@@ -64,10 +64,16 @@ By integrating PCA and K-Means, it's possible to segment all the images into ten
 
 In summary, Principal Component Analysis (PCA) and K-Means are two techniques commonly used in facial recognition systems. PCA can reduce the dimensionality of a face image and retain important features, and can convert a high-dimensional face image into a low-dimensional representation called eigenface, which captures the most important features of a face. K-Means is used to cluster similar faces and perform the actual recognition process. When a new face image is presented for recognition, the system compares it with the eigenfaces of known faces and assigns it to the category that matches the closest.
 
-The combination of PCA and K-Means provides an effective and efficient solution for face recognition. the dimensionality reduction provided by PCA helps to reduce the complexity of the recognition process, while the clustering provided by K-Means helps to group similar faces and perform the actual recognition.
+The combination of PCA and K-Means provides an effective and efficient solution for face recognition. The dimensionality reduction provided by PCA helps to reduce the complexity of the recognition process, while the clustering provided by K-Means helps to group similar faces and perform the actual recognition.
 
 Reference
-1.	Kasikrit Damkliang. 2020. AT&T database of faces. https://www.kaggle.com/datasets/kasikrit/att-database-of-faces
-2.	Education Ecosystem.2018. Understanding K-means Clustering in Machine Learning. https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1
-3.	UCLA M148 by Professor Lara Dolecek
-4.      Related code: https://github.com/WHarden/wiki_code/blob/main/wiki_code.ipynb
+1. Arvai, Kervin. “K-Means Clustering in Python: A Practical Guide.” Real Python, Real Python, 30 Jan. 2023, https://realpython.com/k-means-clustering-python/. 
+2. Chihab, Yasser. “Face Recognition Using K-Means Clustering.” Medium, Analytics Vidhya, 13 Feb. 2020, https://medium.com/analytics-vidhya/face-recognition-using-k-means-clustering-127c462e02f2. 
+3. Education Ecosystem. “Understanding K-Means Clustering in Machine Learning.” Medium, 12 Sept. 2018, towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1. 
+4. Helmenstine, Anne Marie. “What Spectroscopy Is and How It’s Different from Spectrometry.” ThoughtCo, 13 Sept. 2019, www.thoughtco.com/definition-of-spectroscopy-605676. 
+5. Damkliang, Kasikrit. “AT&T Database of Faces.” Kaggle, 17 Dec. 2019, www.kaggle.com/datasets/kasikrit/att-database-of-faces. 
+6. Jain, Anil K. “Data Clustering: 50 Years beyond K-Means.” Pattern Recognition Letters, vol. 31, no. 8, 2010, pp. 651–666., https://doi.org/10.1016/j.patrec.2009.09.011. 
+7. Punj, Girish, and David W. Stewart. “Cluster Analysis in Marketing Research: Review and Suggestions For Application.” Journal of Marketing Research, vol. 20, no. 2, 1983, p. 134., https://doi.org/10.2307/3151680.
+UCLA M148 by Professor Lara Dolecek
+
+_Related code: https://github.com/WHarden/wiki_code/blob/main/wiki_code.ipynb_
